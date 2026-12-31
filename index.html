@@ -299,6 +299,57 @@
 <button id="backButton" onclick="showTab('home')">
     ⬅️ Back to Home
 </button>
+ <!-- PASSPORT PHOTO MAKER -->
+
+<section id="passport-tools" style="display:none;">
+
+    <h2>🪪 Passport Photo Maker</h2>
+    <p>अपनी पासपोर्ट साइज फोटो बनाएं।</p>
+
+    <div class="tool-card">
+
+        <h3>📷 फोटो चुनें</h3>
+        <input type="file" id="passportImage" accept="image/*">
+
+        <br><br>
+
+        <h3>📏 फोटो का साइज</h3>
+        <select id="passportSize">
+            <option value="3.5,4.5">India Passport (3.5 × 4.5 cm)</option>
+            <option value="2,2">2 × 2 inch</option>
+            <option value="3,4">3 × 4 cm</option>
+            <option value="4,6">4 × 6 cm</option>
+        </select>
+
+        <br><br>
+
+        <h3>🎨 बैकग्राउंड कलर</h3>
+        <select id="passportBg">
+            <option value="white">White</option>
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+        </select>
+
+        <br><br>
+
+        <h3>📄 शीट का साइज</h3>
+        <select id="passportSheet">
+            <option value="4x6">4 × 6 inch</option>
+            <option value="a4">A4 Sheet</option>
+            <option value="single">Single Photo</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="makePassportPhoto()">
+            Create Passport Photo
+        </button>
+
+        <p id="passportStatus"></p>
+
+    </div>
+
+</section>   
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
     <button onclick="showTab('home')">🏠<span>Home</span></button>
