@@ -230,20 +230,59 @@
 <p id="resizeStatus"></p>   
     </div>
 
-    <div class="tool-card">
-        <h3>✂️ Photo Cropper</h3>
-        <p>फोटो को Crop करें।</p>
-        <input type="file" accept="image/*">
-        <button>Crop Photo</button>
-    </div>
+  <div class="tool-card">
+    <h3>✂️ Photo Cropper</h3>
 
-    <div class="tool-card">
-        <h3>🔄 Image Converter</h3>
-        <p>फोटो को JPG और PNG में बदलें।</p>
-        <input type="file" accept="image/*">
-        <button>Convert Image</button>
-    </div>
+    <p>फोटो चुनें और अपनी पसंद से Crop करें।</p>
 
+    <input type="file" id="cropImage" accept="image/*">
+
+    <br><br>
+
+    <img id="cropPreview" style="max-width:100%; display:none;">
+
+    <br><br>
+
+    <label>Crop Ratio:</label>
+
+    <select id="cropRatio">
+        <option value="NaN">Free</option>
+        <option value="1">1:1</option>
+        <option value="0.75">3:4</option>
+        <option value="1.333333">4:3</option>
+        <option value="1.777778">16:9</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="cropPhoto()">Crop & Download</button>
+
+    <p id="cropStatus"></p>
+</div>  
+
+   <div class="tool-card">
+    <h3>🔄 Image Converter</h3>
+
+    <p>फोटो को JPG, PNG या WEBP में बदलें।</p>
+
+    <input type="file" id="convertImage" accept="image/*">
+
+    <br><br>
+
+    <label>Select Format:</label>
+
+    <select id="convertFormat">
+        <option value="image/jpeg">JPG</option>
+        <option value="image/png">PNG</option>
+        <option value="image/webp">WEBP</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="convertImage()">Convert & Download</button>
+
+    <p id="convertStatus"></p>
+</div> 
 </section> 
     <!-- ABOUT SECTION -->
 <section class="about-section" id="about">
