@@ -725,7 +725,7 @@ function convertImage() {
 
     reader.readAsDataURL(file);
 }
-function makePassportPhoto() {
+async function makePassportPhoto() {
 
     const input = document.getElementById("passportImage");
     const size = document.getElementById("passportSize").value;
@@ -734,15 +734,35 @@ function makePassportPhoto() {
     const status = document.getElementById("passportStatus");
 
     if (!input.files.length) {
-        status.innerText = "पहले अपनी फोटो चुनें!";
+        status.innerText = "पहले फोटो चुनें!";
         return;
     }
 
-    const file = input.files[0];
-    const reader = new FileReader();
+    status.innerText = "फोटो तैयार हो रही है...";
 
-    reader.onload = function(event) {
+    try {
 
+        let file = input.files[0];
+
+        // HEIC / HEIF conversion
+        if (/\.hei[cf]$/i.test(file.name) ||
+            file.type === "image/heic" ||
+            file.type === "image/heif") {
+
+            if (typeof heic2any !== "function") {
+                throw new Error("HEIC converter लोड नहीं हुआ।");
+            }
+
+            let converted = await heic2any({
+                blob: file,
+                toType: "image/jpeg",
+                quality: 0.95
+            });
+
+            file = Array.isArray(converted) ? converted[0] : converted;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
         const img = new Image();
 
         img.onload = function() {
@@ -788,45 +808,50 @@ function makePassportPhoto() {
                 red: "#ffcccc"
             };
 
-            ctx.fillStyle = colors[bg];
+            ctx.fillStyle = colors[bg] || "#ffffff";
             ctx.fillRect(0, 0, sheetWidth, sheetHeight);
 
-        const gap = sheet === "single" ? 0 : 25;    
-            const columns = Math.max(
-                1,
-                Math.floor((sheetWidth + gap) / (width + gap))
-            );
+            const gap = sheet === "single" ? 0 : 25;
 
-            const rows = Math.max(
-                1,
-                Math.floor((sheetHeight + gap) / (height + gap))
-            );
+            const columns = sheet === "single" ? 1 :
+                Math.floor((sheetWidth + gap) / (width + gap));
+
+            const rows = sheet === "single" ? 1 :
+                Math.floor((sheetHeight + gap) / (height + gap));
+
+            const totalWidth = columns * width + (columns - 1) * gap;
+            const totalHeight = rows * height + (rows - 1) * gap;
+
+            const startX = Math.floor((sheetWidth - totalWidth) / 2);
+            const startY = Math.floor((sheetHeight - totalHeight) / 2);
 
             for (let row = 0; row < rows; row++) {
-
                 for (let col = 0; col < columns; col++) {
 
-                    const x = gap + col * (width + gap);
-                    const y = gap + row * (height + gap);
+                    const x = startX + col * (width + gap);
+                    const y = startY + row * (height + gap);
 
-                    if (x + width <= sheetWidth &&
-                        y + height <= sheetHeight) {
+                    // फोटो को सही अनुपात में फिट करें
+                    const scale = Math.max(width / img.width, height / img.height);
+                    const sw = width / scale;
+                    const sh = height / scale;
+                    const sx = (img.width - sw) / 2;
+                    const sy = (img.height - sh) / 2;
 
-                        ctx.drawImage(
-                            img,
-                            x,
-                            y,
-                            width,
-                            height
-                        );
-                    }
+                    ctx.drawImage(
+                        img,
+                        sx, sy, sw, sh,
+                        x, y, width, height
+                    );
                 }
             }
 
             canvas.toBlob(function(blob) {
 
+                URL.revokeObjectURL(imageUrl);
+
                 if (!blob) {
-                    status.innerText = "फोटो बनाने में समस्या हुई!";
+                    status.innerText = "फोटो डाउनलोड नहीं हो सकी!";
                     return;
                 }
 
@@ -837,17 +862,22 @@ function makePassportPhoto() {
                 link.download = "passport-photo.jpg";
                 link.click();
 
-                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                setTimeout(() => URL.revokeObjectURL(url), 3000);
 
-                status.innerText =
-                    "Passport Photo तैयार है! डाउनलोड चेक करें।";
+                status.innerText = "Passport Photo सफलतापूर्वक तैयार है!";
 
             }, "image/jpeg", 0.95);
-
         };
 
-        img.src = event.target.result;
-    };
+        img.onerror = function() {
+            URL.revokeObjectURL(imageUrl);
+            status.innerText = "फोटो खुल नहीं सकी। दूसरी फोटो चुनें।";
+        };
 
-    reader.readAsDataURL(file);
+        img.src = imageUrl;
+
+    } catch (error) {
+        console.error(error);
+        status.innerText = "फोटो बनाने में समस्या हुई: " + error.message;
+    }
 }
