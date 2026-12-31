@@ -725,3 +725,129 @@ function convertImage() {
 
     reader.readAsDataURL(file);
 }
+function makePassportPhoto() {
+
+    const input = document.getElementById("passportImage");
+    const size = document.getElementById("passportSize").value;
+    const sheet = document.getElementById("passportSheet").value;
+    const bg = document.getElementById("passportBg").value;
+    const status = document.getElementById("passportStatus");
+
+    if (!input.files.length) {
+        status.innerText = "पहले अपनी फोटो चुनें!";
+        return;
+    }
+
+    const file = input.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            let width, height;
+
+            if (size === "3.5,4.5") {
+                width = 413;
+                height = 531;
+            } else if (size === "2,2") {
+                width = 600;
+                height = 600;
+            } else if (size === "3,4") {
+                width = 354;
+                height = 472;
+            } else {
+                width = 472;
+                height = 709;
+            }
+
+            let sheetWidth, sheetHeight;
+
+            if (sheet === "4x6") {
+                sheetWidth = 1200;
+                sheetHeight = 1800;
+            } else if (sheet === "a4") {
+                sheetWidth = 2480;
+                sheetHeight = 3508;
+            } else {
+                sheetWidth = width;
+                sheetHeight = height;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = sheetWidth;
+            canvas.height = sheetHeight;
+
+            const ctx = canvas.getContext("2d");
+
+            const colors = {
+                white: "#ffffff",
+                blue: "#87ceeb",
+                red: "#ffcccc"
+            };
+
+            ctx.fillStyle = colors[bg];
+            ctx.fillRect(0, 0, sheetWidth, sheetHeight);
+
+            const gap = 25;
+            const columns = Math.max(
+                1,
+                Math.floor((sheetWidth + gap) / (width + gap))
+            );
+
+            const rows = Math.max(
+                1,
+                Math.floor((sheetHeight + gap) / (height + gap))
+            );
+
+            for (let row = 0; row < rows; row++) {
+
+                for (let col = 0; col < columns; col++) {
+
+                    const x = gap + col * (width + gap);
+                    const y = gap + row * (height + gap);
+
+                    if (x + width <= sheetWidth &&
+                        y + height <= sheetHeight) {
+
+                        ctx.drawImage(
+                            img,
+                            x,
+                            y,
+                            width,
+                            height
+                        );
+                    }
+                }
+            }
+
+            canvas.toBlob(function(blob) {
+
+                if (!blob) {
+                    status.innerText = "फोटो बनाने में समस्या हुई!";
+                    return;
+                }
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "passport-photo.jpg";
+                link.click();
+
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+                status.innerText =
+                    "Passport Photo तैयार है! डाउनलोड चेक करें।";
+
+            }, "image/jpeg", 0.95);
+
+        };
+
+        img.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
