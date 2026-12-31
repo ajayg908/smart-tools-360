@@ -827,19 +827,253 @@ async function makePassportPhoto() {
 
             for (let row = 0; row < rows; row++) {
                 for (let col = 0; col < columns; col++) {
+async function makePassportPhoto() {
+
+    const input = document.getElementById("passportImage");
+    const size = document.getElementById("passportSize").value;
+    const sheet = document.getElementById("passportSheet").value;
+    const bg = document.getElementById("passportBg").value;
+    const status = document.getElementById("passportStatus");
+
+    if (!input.files.length) {
+        status.innerText = "पहले फोटो चुनें!";
+        return;
+    }
+
+    status.innerText = "फोटो तैयार हो रही है...";
+
+    let imageUrl = null;
+
+    try {
+
+        let file = input.files[0];
+
+        // HEIC conversion
+        if (/\.hei[cf]$/i.test(file.name) ||
+            file.type === "image/heic" ||
+            file.type === "image/heif") {
+
+            if (typeof heic2any !== "function") {
+                throw new Error("HEIC converter लोड नहीं हुआ।");
+            }
+
+            let converted = await heic2any({
+                blob: file,
+                toType: "image/jpeg",
+                quality: 0.95
+            });
+
+            file = Array.isArray(converted) ? converted[0] : converted;
+        }
+
+        imageUrl = URL.createObjectURL(file);
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            // Processing image
+            const work = document.createElement("canvas");
+
+            const factor = Math.min(
+                1,
+                1200 / Math.max(img.width, img.height)
+            );
+
+            work.width = Math.round(img.width * factor);
+            work.height = Math.round(img.height * factor);
+
+            const wctx = work.getContext("2d");
+
+            wctx.drawImage(img, 0, 0, work.width, work.height);
+
+            const imageData = wctx.getImageData(
+                0, 0, work.width, work.height
+            );
+
+            const data = imageData.data;
+            const w = work.width;
+            const h = work.height;
+            const total = w * h;
+
+            // Sample background from four corners
+            let samples = [];
+
+            const corners = [
+                0,
+                w - 1,
+                (h - 1) * w,
+                h * w - 1
+            ];
+
+            corners.forEach(i => {
+                samples.push([
+                    data[i * 4],
+                    data[i * 4 + 1],
+                    data[i * 4 + 2]
+                ]);
+            });
+
+            const reference = [0, 0, 0];
+
+            samples.forEach(s => {
+                reference[0] += s[0] / 4;
+                reference[1] += s[1] / 4;
+                reference[2] += s[2] / 4;
+            });
+
+            // Background color
+            const colors = {
+                white: [255, 255, 255],
+                blue: [70, 150, 235],
+                red: [230, 70, 70]
+            };
+
+            const target = colors[bg] || colors.white;
+
+            // Flood fill connected background pixels
+            const visited = new Uint8Array(total);
+            const queue = new Int32Array(total);
+
+            let head = 0;
+            let tail = 0;
+
+            function addPixel(i) {
+
+                if (i < 0 || i >= total || visited[i]) return;
+
+                const p = i * 4;
+
+                const r = data[p];
+                const g = data[p + 1];
+                const b = data[p + 2];
+
+                const dr = r - reference[0];
+                const dg = g - reference[1];
+                const db = b - reference[2];
+
+                const distance = Math.sqrt(
+                    dr * dr + dg * dg + db * db
+                );
+
+                if (distance < 85) {
+                    visited[i] = 1;
+                    queue[tail++] = i;
+                }
+            }
+
+            // Start from image edges
+            for (let x = 0; x < w; x++) {
+                addPixel(x);
+                addPixel((h - 1) * w + x);
+            }
+
+            for (let y = 0; y < h; y++) {
+                addPixel(y * w);
+                addPixel(y * w + w - 1);
+            }
+
+            while (head < tail) {
+
+                const i = queue[head++];
+
+                const p = i * 4;
+
+                data[p] = target[0];
+                data[p + 1] = target[1];
+                data[p + 2] = target[2];
+
+                const x = i % w;
+                const y = Math.floor(i / w);
+
+                if (x > 0) addPixel(i - 1);
+                if (x < w - 1) addPixel(i + 1);
+                if (y > 0) addPixel(i - w);
+                if (y < h - 1) addPixel(i + w);
+            }
+
+            wctx.putImageData(imageData, 0, 0);
+
+            // Photo dimensions
+            let width, height;
+
+            if (size === "3.5,4.5") {
+                width = 413;
+                height = 531;
+            } else if (size === "2,2") {
+                width = 600;
+                height = 600;
+            } else if (size === "3,4") {
+                width = 354;
+                height = 472;
+            } else {
+                width = 472;
+                height = 709;
+            }
+
+            let sheetWidth, sheetHeight;
+
+            if (sheet === "4x6") {
+                sheetWidth = 1200;
+                sheetHeight = 1800;
+            } else if (sheet === "a4") {
+                sheetWidth = 2480;
+                sheetHeight = 3508;
+            } else {
+                sheetWidth = width;
+                sheetHeight = height;
+            }
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = sheetWidth;
+            canvas.height = sheetHeight;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, sheetWidth, sheetHeight);
+
+            const gap = sheet === "single" ? 0 : 25;
+
+            const columns = sheet === "single" ? 1 :
+                Math.max(1, Math.floor(
+                    (sheetWidth + gap) / (width + gap)
+                ));
+
+            const rows = sheet === "single" ? 1 :
+                Math.max(1, Math.floor(
+                    (sheetHeight + gap) / (height + gap)
+                ));
+
+            const startX = Math.floor(
+                (sheetWidth - columns * width - (columns - 1) * gap) / 2
+            );
+
+            const startY = Math.floor(
+                (sheetHeight - rows * height - (rows - 1) * gap) / 2
+            );
+
+            for (let row = 0; row < rows; row++) {
+
+                for (let col = 0; col < columns; col++) {
 
                     const x = startX + col * (width + gap);
                     const y = startY + row * (height + gap);
 
-                    // फोटो को सही अनुपात में फिट करें
-                    const scale = Math.max(width / img.width, height / img.height);
+                    const scale = Math.max(
+                        width / work.width,
+                        height / work.height
+                    );
+
                     const sw = width / scale;
                     const sh = height / scale;
-                    const sx = (img.width - sw) / 2;
-                    const sy = (img.height - sh) / 2;
+
+                    const sx = (work.width - sw) / 2;
+                    const sy = (work.height - sh) / 2;
 
                     ctx.drawImage(
-                        img,
+                        work,
                         sx, sy, sw, sh,
                         x, y, width, height
                     );
@@ -851,7 +1085,7 @@ async function makePassportPhoto() {
                 URL.revokeObjectURL(imageUrl);
 
                 if (!blob) {
-                    status.innerText = "फोटो डाउनलोड नहीं हो सकी!";
+                    status.innerText = "फोटो तैयार नहीं हुई!";
                     return;
                 }
 
@@ -864,20 +1098,23 @@ async function makePassportPhoto() {
 
                 setTimeout(() => URL.revokeObjectURL(url), 3000);
 
-                status.innerText = "Passport Photo सफलतापूर्वक तैयार है!";
+                status.innerText = "फोटो तैयार हो गई!";
 
             }, "image/jpeg", 0.95);
         };
 
         img.onerror = function() {
             URL.revokeObjectURL(imageUrl);
-            status.innerText = "फोटो खुल नहीं सकी। दूसरी फोटो चुनें।";
+            status.innerText = "फोटो खुल नहीं सकी!";
         };
 
         img.src = imageUrl;
 
     } catch (error) {
+
+        if (imageUrl) URL.revokeObjectURL(imageUrl);
+
         console.error(error);
-        status.innerText = "फोटो बनाने में समस्या हुई: " + error.message;
+        status.innerText = "Error: " + error.message;
     }
 }
