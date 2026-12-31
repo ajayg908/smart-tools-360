@@ -397,6 +397,9 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
     if (tab === "pdf") {
         pdfSection.style.display = "block";
     }
+  if (tab === "passport") {
+    passportSection.style.display = "block";
+}  
    if (tab === "photo") {
     photoSection.style.display = "block";
 } 
