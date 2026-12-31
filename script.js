@@ -552,7 +552,7 @@ function showTab(tab) {
         passport: [
             document.getElementById("passport-tools")
         ],
-
+qr: document.getElementById("qr-tools"),
         calculators: [
             document.getElementById("calculators")
         ],
