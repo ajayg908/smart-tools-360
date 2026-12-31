@@ -370,6 +370,7 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
     ];
 
     const pdfSection = document.getElementById("pdf-tools");
+    const photoSection = document.getElementById("photo-tools");
     const calculatorSection = document.getElementById("calculators");
     const aboutSection = document.getElementById("about");
 
