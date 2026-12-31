@@ -562,3 +562,161 @@ function resizePhoto() {
 
     reader.readAsDataURL(file);
 }
+// PHOTO CROPPER
+
+let photoCropper = null;
+
+document.getElementById("cropImage").addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+    const preview = document.getElementById("cropPreview");
+    const status = document.getElementById("cropStatus");
+
+    if (!file) return;
+
+    if (photoCropper) {
+        photoCropper.destroy();
+        photoCropper = null;
+    }
+
+    if (preview.dataset.url) {
+        URL.revokeObjectURL(preview.dataset.url);
+    }
+
+    const url = URL.createObjectURL(file);
+
+    preview.dataset.url = url;
+    preview.src = url;
+    preview.style.display = "block";
+
+    preview.onload = function() {
+
+        photoCropper = new Cropper(preview, {
+            viewMode: 1,
+            dragMode: "move",
+            autoCropArea: 0.8,
+            responsive: true,
+            aspectRatio: NaN
+        });
+
+        status.innerText = "अब फोटो पर Crop Area चुनें।";
+    };
+
+});
+
+document.getElementById("cropRatio").addEventListener("change", function() {
+
+    if (photoCropper) {
+        photoCropper.setAspectRatio(Number(this.value));
+    }
+
+});
+
+function cropPhoto() {
+
+    const status = document.getElementById("cropStatus");
+
+    if (!photoCropper) {
+        status.innerText = "पहले फोटो चुनें!";
+        return;
+    }
+
+    const canvas = photoCropper.getCroppedCanvas();
+
+    if (!canvas) {
+        status.innerText = "Crop नहीं हो पाया!";
+        return;
+    }
+
+    canvas.toBlob(function(blob) {
+
+        if (!blob) {
+            status.innerText = "Download तैयार नहीं हुआ!";
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "cropped-photo.jpg";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.innerText = "Photo Crop सफल हुआ!";
+
+    }, "image/jpeg", 0.95);
+
+}
+
+
+// IMAGE CONVERTER
+
+function convertImage() {
+
+    const input = document.getElementById("convertImage");
+    const format = document.getElementById("convertFormat").value;
+    const status = document.getElementById("convertStatus");
+
+    if (!input.files.length) {
+        status.innerText = "पहले फोटो चुनें!";
+        return;
+    }
+
+    const file = input.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = img.width;
+            canvas.height = img.height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(img, 0, 0);
+
+            canvas.toBlob(function(blob) {
+
+                if (!blob) {
+                    status.innerText = "Conversion असफल हुआ!";
+                    return;
+                }
+
+                const extension = format === "image/jpeg" ? "jpg" :
+                                  format === "image/png" ? "png" : "webp";
+
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "converted-photo." + extension;
+
+                link.click();
+
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                status.innerText = "Image Conversion सफल हुआ!";
+
+            }, format, 0.95);
+
+        };
+
+        img.onerror = function() {
+            status.innerText = "यह फोटो पढ़ी नहीं जा सकी!";
+        };
+
+        img.src = event.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+}
