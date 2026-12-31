@@ -77,7 +77,42 @@
 
     </div>
 </main>
+<section class="calculator-section" id="calculators">
+    <h2>Smart Calculators</h2>
 
+    <div class="calculator-box">
+        <h3>🎂 Age Calculator</h3>
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+        <button onclick="calculateAge()">Calculate Age</button>
+        <p id="ageResult"></p>
+    </div>
+
+    <div class="calculator-box">
+        <h3>📊 Percentage Calculator</h3>
+        <input type="number" id="obtained" placeholder="Obtained Marks">
+        <input type="number" id="total" placeholder="Total Marks">
+        <button onclick="calculatePercentage()">Calculate</button>
+        <p id="percentageResult"></p>
+    </div>
+
+    <div class="calculator-box">
+        <h3>🧾 GST Calculator</h3>
+        <input type="number" id="amount" placeholder="Enter Amount">
+        <input type="number" id="gstRate" placeholder="GST Rate (%)">
+        <button onclick="calculateGST()">Calculate GST</button>
+        <p id="gstResult"></p>
+    </div>
+
+    <div class="calculator-box">
+        <h3>🏦 EMI Calculator</h3>
+        <input type="number" id="loan" placeholder="Loan Amount (₹)">
+        <input type="number" id="interest" placeholder="Annual Interest Rate (%)">
+        <input type="number" id="years" placeholder="Loan Duration (Years)">
+        <button onclick="calculateEMI()">Calculate EMI</button>
+        <p id="emiResult"></p>
+    </div>
+</section>
 <footer>
     <p>© 2026 Smart Tools 360</p>
     <p>One App. All Digital Solutions.</p>
