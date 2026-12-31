@@ -411,3 +411,56 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
 
 // Open Home by default
 showTab("home");
+// PHOTO COMPRESSOR
+
+function compressPhoto() {
+
+    const fileInput = document.getElementById("compressImage");
+    const quality = document.getElementById("compressQuality").value;
+    const status = document.getElementById("compressStatus");
+
+    if (!fileInput.files.length) {
+        status.innerText = "Please select a photo first!";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = img.width;
+            canvas.height = img.height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(img, 0, 0);
+
+            canvas.toBlob(function(blob) {
+
+                const link = document.createElement("a");
+
+                link.href = URL.createObjectURL(blob);
+                link.download = "compressed-photo.jpg";
+
+                link.click();
+
+                status.innerText = "Photo compressed successfully!";
+
+            }, "image/jpeg", Number(quality));
+
+        };
+
+        img.src = event.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+}
