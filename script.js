@@ -137,3 +137,222 @@ function calculateEMI() {
         " | Total Interest: ₹" + totalInterest.toFixed(2) +
         " | Total Payment: ₹" + totalPayment.toFixed(2);
 }
+// PDF.JS WORKER SETUP
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+// DOWNLOAD HELPER
+function downloadPDF(data, filename, type = "application/pdf") {
+    const blob = new Blob([data], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// PDF MERGE
+async function mergePDF() {
+    const files = document.getElementById("mergeFiles").files;
+    const result = document.getElementById("mergeResult");
+
+    if (files.length < 2) {
+        result.innerText = "Please select at least 2 PDF files.";
+        return;
+    }
+
+    try {
+        const merged = await PDFLib.PDFDocument.create();
+
+        for (const file of files) {
+            const bytes = await file.arrayBuffer();
+            const pdf = await PDFLib.PDFDocument.load(bytes);
+            const pages = await merged.copyPages(
+                pdf, pdf.getPageIndices()
+            );
+            pages.forEach(page => merged.addPage(page));
+        }
+
+        const output = await merged.save();
+        downloadPDF(output, "Merged-PDF.pdf");
+        result.innerText = "PDF files merged successfully!";
+    } catch (error) {
+        result.innerText = "Error: PDF could not be merged.";
+    }
+}
+
+// PDF SPLIT - EXTRACT ONE PAGE
+async function splitPDF() {
+    const file = document.getElementById("splitFile").files[0];
+    const pageNumber = Number(
+        document.getElementById("splitPage").value
+    );
+    const result = document.getElementById("splitResult");
+
+    if (!file || !Number.isInteger(pageNumber) || pageNumber < 1) {
+        result.innerText = "Select PDF and enter a valid page number.";
+        return;
+    }
+
+    try {
+        const pdf = await PDFLib.PDFDocument.load(
+            await file.arrayBuffer()
+        );
+
+        if (pageNumber > pdf.getPageCount()) {
+            result.innerText = "This page does not exist.";
+            return;
+        }
+
+        const outputPDF = await PDFLib.PDFDocument.create();
+        const [page] = await outputPDF.copyPages(
+            pdf, [pageNumber - 1]
+        );
+
+        outputPDF.addPage(page);
+
+        const output = await outputPDF.save();
+        downloadPDF(output, "Extracted-Page.pdf");
+
+        result.innerText = "Page extracted successfully!";
+    } catch (error) {
+        result.innerText = "Unable to split this PDF.";
+    }
+}
+
+// PDF COMPRESS / RE-SAVE
+async function compressPDF() {
+    const file = document.getElementById("compressFile").files[0];
+    const result = document.getElementById("compressResult");
+
+    if (!file) {
+        result.innerText = "Please select a PDF file.";
+        return;
+    }
+
+    try {
+        const pdf = await PDFLib.PDFDocument.load(
+            await file.arrayBuffer()
+        );
+
+        const output = await pdf.save({
+            useObjectStreams: true
+        });
+
+        downloadPDF(output, "Optimized-PDF.pdf");
+
+        result.innerText =
+            "Optimized file downloaded. Size reduction is not guaranteed.";
+    } catch (error) {
+        result.innerText = "Unable to process this PDF.";
+    }
+}
+
+// PDF TO IMAGE
+async function pdfToImage() {
+    const file = document.getElementById("pdfImageFile").files[0];
+    const result = document.getElementById("pdfImageResult");
+
+    if (!file) {
+        result.innerText = "Please select a PDF file.";
+        return;
+    }
+
+    try {
+        const bytes = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({
+            data: new Uint8Array(bytes)
+        }).promise;
+
+        result.innerText = "Converting pages...";
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.5 });
+
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({
+                canvasContext: context,
+                viewport: viewport
+            }).promise;
+
+            const blob = await new Promise(resolve =>
+                canvas.toBlob(resolve, "image/png")
+            );
+
+            if (!blob) throw new Error("Image conversion failed");
+
+            downloadPDF(
+                await blob.arrayBuffer(),
+                "PDF-Page-" + i + ".png",
+                "image/png"
+            );
+        }
+
+        result.innerText = "All PDF pages converted to images!";
+    } catch (error) {
+        result.innerText = "Unable to convert this PDF.";
+    }
+}
+
+// IMAGE TO PDF
+async function imageToPDF() {
+    const files = document.getElementById("imageFiles").files;
+    const result = document.getElementById("imagePDFResult");
+
+    if (!files.length) {
+        result.innerText = "Please select images.";
+        return;
+    }
+
+    try {
+        const pdf = await PDFLib.PDFDocument.create();
+
+        for (const file of files) {
+            const bytes = await file.arrayBuffer();
+            let image;
+
+            if (file.type === "image/jpeg") {
+                image = await pdf.embedJpg(bytes);
+            } else if (file.type === "image/png") {
+                image = await pdf.embedPng(bytes);
+            } else {
+                continue;
+            }
+
+            const page = pdf.addPage([
+                image.width,
+                image.height
+            ]);
+
+            page.drawImage(image, {
+                x: 0,
+                y: 0,
+                width: image.width,
+                height: image.height
+            });
+        }
+
+        if (pdf.getPageCount() === 0) {
+            result.innerText = "Please select JPG or PNG images.";
+            return;
+        }
+
+        const output = await pdf.save();
+        downloadPDF(output, "Images-to-PDF.pdf");
+
+        result.innerText = "PDF created successfully!";
+    } catch (error) {
+        result.innerText = "Unable to create PDF.";
+    }
+}
