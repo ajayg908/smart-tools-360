@@ -319,6 +319,53 @@
             <option value="3,4">3 × 4 cm</option>
             <option value="4,6">4 × 6 cm</option>
         </select>
+       <!-- QR TOOLS SECTION -->
+<section id="qr-tools" style="display:none;">
+
+    <h2>📱 QR Code Tools</h2>
+    <p>अपना QR Code बनाएं और स्कैन करें।</p>
+
+    <div class="tool-card">
+        <h3>🔳 QR Code Generator</h3>
+
+        <input
+            type="text"
+            id="qrText"
+            placeholder="नाम, मोबाइल नंबर या वेबसाइट लिखें"
+        >
+
+        <br><br>
+
+        <button onclick="generateQR()">
+            Generate QR Code
+        </button>
+
+        <div id="qrResult" style="margin:20px;"></div>
+
+        <button onclick="downloadQR()">
+            Download QR Code
+        </button>
+    </div>
+
+    <br>
+
+    <div class="tool-card">
+        <h3>📷 QR Code Scanner</h3>
+
+        <div id="qr-reader" style="width:100%;"></div>
+
+        <h3 id="qrScanResult"></h3>
+
+        <button onclick="startQRScanner()">
+            Start Scanner
+        </button>
+
+        <button onclick="stopQRScanner()">
+            Stop Scanner
+        </button>
+    </div>
+
+</section> 
 
         <br><br>
 
