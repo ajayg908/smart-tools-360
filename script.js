@@ -382,6 +382,7 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
     pdfSection.style.display = "none";
     calculatorSection.style.display = "none";
     aboutSection.style.display = "none";
+   photoSection.style.display = "none"; 
 
     // Show selected section
     if (tab === "home") {
@@ -393,6 +394,9 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
     if (tab === "pdf") {
         pdfSection.style.display = "block";
     }
+   if (tab === "photo") {
+    photoSection.style.display = "block";
+} 
 
     if (tab === "calculators") {
         calculatorSection.style.display = "grid";
