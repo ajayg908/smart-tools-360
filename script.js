@@ -359,63 +359,52 @@ async function imageToPDF() {
 // BOTTOM NAVIGATION
 
 function showTab(tab) {
-const passportSection = document.getElementById("passport-tools");    
- passportSection.style.display = "none";
-    localStorage.setItem("smartToolsTab", tab);   
-const backButton = document.getElementById("backButton");
 
-backButton.style.display = tab === "home" ? "none" : "inline-block";
-    const homeItems = [
-        document.querySelector(".header"),
-        document.querySelector(".hero"),
-        document.querySelector(".container"),
-        document.querySelector("footer")
-    ];
+    localStorage.setItem("smartToolsTab", tab);
 
-    const pdfSection = document.getElementById("pdf-tools");
-    const photoSection = document.getElementById("photo-tools");
-    const calculatorSection = document.getElementById("calculators");
-    const aboutSection = document.getElementById("about");
+    const sections = {
+        home: [
+            document.querySelector(".header"),
+            document.querySelector(".hero"),
+            document.querySelector(".container"),
+            document.querySelector("footer")
+        ],
+        pdf: [document.getElementById("pdf-tools")],
+        photo: [document.getElementById("photo-tools")],
+        passport: [document.getElementById("passport-tools")],
+        calculators: [document.getElementById("calculators")],
+        about: [document.getElementById("about")]
+    };
 
     // Hide all sections
-    homeItems.forEach(item => {
-        if (item) item.style.display = "none";
+    Object.values(sections).flat().forEach(section => {
+        if (section) section.style.display = "none";
     });
 
-    pdfSection.style.display = "none";
-    calculatorSection.style.display = "none";
-    aboutSection.style.display = "none";
-   photoSection.style.display = "none"; 
-
     // Show selected section
-    if (tab === "home") {
-        homeItems.forEach(item => {
-            if (item) item.style.display = "";
-        });
-    }
+    (sections[tab] || sections.home).forEach(section => {
+        if (section) {
+            section.style.display = "";
+        }
+    });
 
-    if (tab === "pdf") {
-        pdfSection.style.display = "block";
-    }
-  if (tab === "passport") {
-    passportSection.style.display = "block";
-}  
-   if (tab === "photo") {
-    photoSection.style.display = "block";
-} 
-
+    // Calculator display
     if (tab === "calculators") {
-        calculatorSection.style.display = "grid";
+        document.getElementById("calculators").style.display = "grid";
     }
 
-    if (tab === "about") {
-        aboutSection.style.display = "block";
+    // Back button
+    const backButton = document.getElementById("backButton");
+
+    if (backButton) {
+        backButton.style.display =
+            tab === "home" ? "none" : "inline-block";
     }
 
     window.scrollTo(0, 0);
 }
 
-// Open Home by default
+// Open saved tab
 const savedTab = localStorage.getItem("smartToolsTab") || "home";
 showTab(savedTab);
 // PHOTO COMPRESSOR
