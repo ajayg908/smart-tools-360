@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #172b4d;
+}
+
+.header {
+    background: #1455c0;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffd43b;
+}
+
+.language {
+    background: white;
+    color: #1455c0;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1455c0, #3988ef);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.tool-card {
+    background: white;
+    padding: 24px 12px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.tool-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #1455c0;
+}
+
+.tool-card p {
+    font-size: 13px;
+    color: #68778d;
+}
+
+footer {
+    background: #102d58;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+@media (min-width: 700px) {
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
