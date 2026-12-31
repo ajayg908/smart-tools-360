@@ -1,22 +1,111 @@
-// =====================================
-// SMART TOOLS 360 - COMPLETE SCRIPT
-// =====================================
+// ============================================
+// SMART TOOLS 360 - COMPLETE JAVASCRIPT
+// ============================================
 
 
-// =====================================
-// SEARCH TOOLS
-// =====================================
+// ============================================
+// 1. HOME NAVIGATION
+// ============================================
+
+let currentTab = "home";
+
+function showTab(tab) {
+
+    const header = document.querySelector(".header");
+    const hero = document.querySelector(".hero");
+    const home = document.querySelector(".container");
+    const footer = document.querySelector("footer");
+    const backButton = document.getElementById("backButton");
+
+    const sections = {
+        pdf: document.getElementById("pdf-tools"),
+        photo: document.getElementById("photo-tools"),
+        passport: document.getElementById("passport-tools"),
+        qr: document.getElementById("qr-tools"),
+        calculators: document.getElementById("calculators"),
+        text: document.getElementById("text-tools"),
+        about: document.getElementById("about")
+    };
+
+    if (tab === "poster" || tab === "ai") {
+        alert(
+            tab === "poster"
+                ? "Poster Maker is coming soon!"
+                : "AI Tools are coming soon!"
+        );
+        return;
+    }
+
+    if (tab !== "home" && tab !== "about" && !sections[tab]) {
+        tab = "home";
+    }
+
+    currentTab = tab;
+
+    // Header always visible
+    if (header) header.style.display = "flex";
+
+    // Hide all sections
+    if (hero) hero.style.display = "none";
+    if (home) home.style.display = "none";
+    if (footer) footer.style.display = "none";
+
+    Object.values(sections).forEach(section => {
+        if (section) section.style.display = "none";
+    });
+
+    // Show selected section
+    if (tab === "home") {
+
+        if (hero) hero.style.display = "block";
+        if (home) home.style.display = "block";
+        if (footer) footer.style.display = "block";
+
+    } else if (tab === "about") {
+
+        sections.about.style.display = "block";
+
+    } else {
+
+        sections[tab].style.display = "block";
+    }
+
+    // Back button
+    if (backButton) {
+        backButton.style.display =
+            tab === "home" ? "none" : "inline-block";
+    }
+
+    try {
+        localStorage.setItem("smartToolsTab", tab);
+    } catch (error) {
+        console.log("Storage unavailable");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ============================================
+// 2. SEARCH TOOLS
+// ============================================
 
 const searchBox = document.querySelector(".hero input");
 
 if (searchBox) {
+
     searchBox.addEventListener("input", function () {
 
         const searchText = searchBox.value.toLowerCase().trim();
 
-        const toolCards = document.querySelectorAll(".tool-card");
+        const toolCards = document.querySelectorAll(
+            ".tools-grid .tool-card"
+        );
 
-        toolCards.forEach(function (card) {
+        toolCards.forEach(card => {
 
             const toolName = card.innerText.toLowerCase();
 
@@ -26,12 +115,13 @@ if (searchBox) {
         });
 
     });
+
 }
 
 
-// =====================================
-// AGE CALCULATOR
-// =====================================
+// ============================================
+// 3. AGE CALCULATOR
+// ============================================
 
 function calculateAge() {
 
@@ -43,26 +133,29 @@ function calculateAge() {
         return;
     }
 
-    const birth = new Date(dob + "T00:00:00");
+    const birthDate = new Date(dob + "T00:00:00");
     const today = new Date();
 
-    if (birth > today) {
-        result.innerText = "Future date is not valid.";
+    if (birthDate > today) {
+        result.innerText = "Date of birth cannot be in the future.";
         return;
     }
 
-    let years = today.getFullYear() - birth.getFullYear();
-    let months = today.getMonth() - birth.getMonth();
-    let days = today.getDate() - birth.getDate();
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
 
     if (days < 0) {
+
         months--;
 
-        days += new Date(
+        const previousMonth = new Date(
             today.getFullYear(),
             today.getMonth(),
             0
-        ).getDate();
+        );
+
+        days += previousMonth.getDate();
     }
 
     if (months < 0) {
@@ -71,30 +164,31 @@ function calculateAge() {
     }
 
     result.innerText =
-        years + " Years, " +
-        months + " Months, " +
-        days + " Days";
+        `Age: ${years} Years, ${months} Months, ${days} Days`;
 }
 
 
-// =====================================
-// PERCENTAGE CALCULATOR
-// =====================================
+// ============================================
+// 4. PERCENTAGE CALCULATOR
+// ============================================
 
 function calculatePercentage() {
 
-    const obtainedInput = document.getElementById("obtained");
-    const totalInput = document.getElementById("total");
+    const obtained = Number(
+        document.getElementById("obtained").value
+    );
+
+    const total = Number(
+        document.getElementById("total").value
+    );
+
     const result = document.getElementById("percentageResult");
 
-    const obtained = Number(obtainedInput.value);
-    const total = Number(totalInput.value);
-
     if (
-        obtainedInput.value === "" ||
-        totalInput.value === "" ||
-        obtained < 0 ||
+        document.getElementById("obtained").value === "" ||
+        document.getElementById("total").value === "" ||
         total <= 0 ||
+        obtained < 0 ||
         obtained > total
     ) {
         result.innerText = "Please enter valid marks.";
@@ -108,26 +202,24 @@ function calculatePercentage() {
 }
 
 
-// =====================================
-// GST CALCULATOR
-// =====================================
+// ============================================
+// 5. GST CALCULATOR
+// ============================================
 
 function calculateGST() {
 
     const amountInput = document.getElementById("amount");
-    const rateInput = document.getElementById("gstRate");
-    const result = document.getElementById("gstResult");
 
     const amount = Number(amountInput.value);
-    const rate = Number(rateInput.value);
 
-    if (
-        amountInput.value === "" ||
-        rateInput.value === "" ||
-        amount < 0 ||
-        rate < 0
-    ) {
-        result.innerText = "Please enter valid amount and GST rate.";
+    const rate = Number(
+        document.getElementById("gstRate").value
+    );
+
+    const result = document.getElementById("gstResult");
+
+    if (amountInput.value === "" || amount < 0) {
+        result.innerText = "Please enter a valid amount.";
         return;
     }
 
@@ -135,66 +227,70 @@ function calculateGST() {
     const total = amount + gst;
 
     result.innerText =
-        "GST Amount: ₹" + gst.toFixed(2) +
-        " | Total Amount: ₹" + total.toFixed(2);
+        `GST Amount: ₹${gst.toFixed(2)} | Total: ₹${total.toFixed(2)}`;
 }
 
 
-// =====================================
-// EMI CALCULATOR
-// =====================================
+// ============================================
+// 6. EMI CALCULATOR
+// ============================================
 
 function calculateEMI() {
 
     const loanInput = document.getElementById("loan");
     const interestInput = document.getElementById("interest");
     const yearsInput = document.getElementById("years");
-    const result = document.getElementById("emiResult");
 
     const loan = Number(loanInput.value);
-    const interest = Number(interestInput.value);
+    const annualInterest = Number(interestInput.value);
     const years = Number(yearsInput.value);
+
+    const result = document.getElementById("emiResult");
 
     if (
         loanInput.value === "" ||
         interestInput.value === "" ||
         yearsInput.value === "" ||
         loan <= 0 ||
-        interest < 0 ||
+        annualInterest < 0 ||
         years <= 0
     ) {
         result.innerText = "Please enter valid loan details.";
         return;
     }
 
-    const monthlyRate = interest / 12 / 100;
+    const monthlyRate = annualInterest / 12 / 100;
     const months = years * 12;
 
     let emi;
 
     if (monthlyRate === 0) {
+
         emi = loan / months;
+
     } else {
-        emi = loan * monthlyRate *
-            Math.pow(1 + monthlyRate, months) /
-            (Math.pow(1 + monthlyRate, months) - 1);
+
+        const power = Math.pow(1 + monthlyRate, months);
+
+        emi =
+            loan * monthlyRate * power / (power - 1);
     }
 
     const totalPayment = emi * months;
     const totalInterest = totalPayment - loan;
 
     result.innerText =
-        "Monthly EMI: ₹" + emi.toFixed(2) +
-        " | Total Interest: ₹" + totalInterest.toFixed(2) +
-        " | Total Payment: ₹" + totalPayment.toFixed(2);
+        `Monthly EMI: ₹${emi.toFixed(2)}
+         Total Interest: ₹${totalInterest.toFixed(2)}
+         Total Payment: ₹${totalPayment.toFixed(2)}`;
 }
 
 
-// =====================================
-// PDF WORKER SETUP
-// =====================================
+// ============================================
+// 7. PDF.JS SETUP
+// ============================================
 
-if (window.pdfjsLib) {
+if (typeof pdfjsLib !== "undefined") {
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -202,49 +298,50 @@ if (window.pdfjsLib) {
 }
 
 
-// =====================================
-// DOWNLOAD HELPER
-// =====================================
+// ============================================
+// PDF DOWNLOAD HELPER
+// ============================================
 
-function downloadPDF(data, filename, type = "application/pdf") {
+function downloadPDF(bytes, fileName) {
 
-    const blob = new Blob([data], { type });
+    const blob = new Blob(
+        [bytes],
+        { type: "application/pdf" }
+    );
 
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = filename;
+    link.download = fileName;
 
     document.body.appendChild(link);
+
     link.click();
+
     link.remove();
 
-    setTimeout(function () {
-        URL.revokeObjectURL(url);
-    }, 3000);
-
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 
-// =====================================
-// PDF MERGE
-// =====================================
+// ============================================
+// 8. MERGE PDF
+// ============================================
 
 async function mergePDF() {
 
-    const files = document.getElementById("mergeFiles").files;
-    const result = document.getElementById("mergeResult");
-
-    if (files.length < 2) {
-        result.innerText = "Please select at least 2 PDF files.";
-        return;
-    }
-
     try {
 
-        const merged = await PDFLib.PDFDocument.create();
+        const files = document.getElementById("mergeFiles").files;
+
+        if (files.length < 2) {
+            alert("Please select at least two PDF files.");
+            return;
+        }
+
+        const mergedPDF = await PDFLib.PDFDocument.create();
 
         for (const file of files) {
 
@@ -252,153 +349,151 @@ async function mergePDF() {
 
             const pdf = await PDFLib.PDFDocument.load(bytes);
 
-            const pages = await merged.copyPages(
+            const pages = await mergedPDF.copyPages(
                 pdf,
                 pdf.getPageIndices()
             );
 
-            pages.forEach(page => merged.addPage(page));
-
+            pages.forEach(page => mergedPDF.addPage(page));
         }
 
-        const output = await merged.save();
+        const result = await mergedPDF.save();
 
-        downloadPDF(output, "Merged-PDF.pdf");
+        downloadPDF(result, "merged.pdf");
 
-        result.innerText = "PDF files merged successfully!";
+        document.getElementById("mergeResult").innerText =
+            "PDF files merged successfully!";
 
     } catch (error) {
 
+        alert("Unable to merge PDF. Please check your files.");
         console.error(error);
 
-        result.innerText = "Error: PDF could not be merged.";
-
     }
-
 }
 
 
-// =====================================
-// PDF SPLIT
-// =====================================
+// ============================================
+// 9. SPLIT PDF
+// ============================================
 
 async function splitPDF() {
 
-    const file = document.getElementById("splitFile").files[0];
-
-    const pageNumber = Number(
-        document.getElementById("splitPage").value
-    );
-
-    const result = document.getElementById("splitResult");
-
-    if (!file || !Number.isInteger(pageNumber) || pageNumber < 1) {
-        result.innerText = "Select PDF and enter a valid page number.";
-        return;
-    }
-
     try {
 
-        const pdf = await PDFLib.PDFDocument.load(
-            await file.arrayBuffer()
+        const file = document.getElementById("splitFile").files[0];
+
+        const pageNumber = Number(
+            document.getElementById("splitPage").value
         );
 
-        if (pageNumber > pdf.getPageCount()) {
-            result.innerText = "This page does not exist.";
+        if (!file || !pageNumber || pageNumber < 1) {
+            alert("Select a PDF and enter a valid page number.");
             return;
         }
 
-        const outputPDF = await PDFLib.PDFDocument.create();
+        const bytes = await file.arrayBuffer();
 
-        const [page] = await outputPDF.copyPages(
-            pdf,
+        const sourcePDF = await PDFLib.PDFDocument.load(bytes);
+
+        const totalPages = sourcePDF.getPageCount();
+
+        if (pageNumber > totalPages) {
+            alert("Page number is greater than total PDF pages.");
+            return;
+        }
+
+        const newPDF = await PDFLib.PDFDocument.create();
+
+        const [page] = await newPDF.copyPages(
+            sourcePDF,
             [pageNumber - 1]
         );
 
-        outputPDF.addPage(page);
+        newPDF.addPage(page);
 
-        const output = await outputPDF.save();
+        const result = await newPDF.save();
 
-        downloadPDF(output, "Extracted-Page.pdf");
+        downloadPDF(result, "split-page.pdf");
 
-        result.innerText = "Page extracted successfully!";
+        document.getElementById("splitResult").innerText =
+            "Page extracted successfully!";
 
     } catch (error) {
 
+        alert("Unable to split PDF.");
         console.error(error);
 
-        result.innerText = "Unable to split this PDF.";
-
     }
-
 }
 
 
-// =====================================
-// PDF COMPRESS
-// =====================================
+// ============================================
+// 10. COMPRESS / OPTIMIZE PDF
+// ============================================
 
 async function compressPDF() {
 
-    const file = document.getElementById("compressFile").files[0];
-
-    const result = document.getElementById("compressResult");
-
-    if (!file) {
-        result.innerText = "Please select a PDF file.";
-        return;
-    }
-
     try {
 
-        const pdf = await PDFLib.PDFDocument.load(
-            await file.arrayBuffer()
-        );
+        const file = document.getElementById("compressFile").files[0];
 
-        const output = await pdf.save({
+        if (!file) {
+            alert("Please select a PDF file.");
+            return;
+        }
+
+        const bytes = await file.arrayBuffer();
+
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+
+        const compressedBytes = await pdf.save({
             useObjectStreams: true
         });
 
-        downloadPDF(output, "Optimized-PDF.pdf");
+        downloadPDF(compressedBytes, "optimized.pdf");
 
-        result.innerText =
-            "Optimized file downloaded. Size reduction is not guaranteed.";
+        document.getElementById("compressResult").innerText =
+            "PDF optimized. Image-heavy files may not shrink significantly.";
 
     } catch (error) {
 
+        alert("Unable to optimize PDF.");
         console.error(error);
 
-        result.innerText = "Unable to process this PDF.";
-
     }
-
 }
 
 
-// =====================================
-// PDF TO IMAGE
-// =====================================
+// ============================================
+// 11. PDF TO IMAGE
+// ============================================
 
 async function pdfToImage() {
 
-    const file = document.getElementById("pdfImageFile").files[0];
-
-    const result = document.getElementById("pdfImageResult");
-
-    if (!file) {
-        result.innerText = "Please select a PDF file.";
-        return;
-    }
-
     try {
+
+        const file = document.getElementById("pdfImageFile").files[0];
+
+        if (!file) {
+            alert("Please select a PDF file.");
+            return;
+        }
+
+        if (typeof pdfjsLib === "undefined") {
+            alert("PDF library is not loaded.");
+            return;
+        }
 
         const bytes = await file.arrayBuffer();
 
         const pdf = await pdfjsLib.getDocument({
-            data: new Uint8Array(bytes)
+            data: bytes
         }).promise;
 
-        result.innerText = "Converting pages...";
+        const result = document.getElementById("pdfImageResult");
+
+        result.innerHTML = "";
 
         for (let i = 1; i <= pdf.numPages; i++) {
 
@@ -420,51 +515,49 @@ async function pdfToImage() {
                 viewport: viewport
             }).promise;
 
-            const blob = await new Promise(resolve => {
-                canvas.toBlob(resolve, "image/png");
-            });
+            const image = document.createElement("img");
 
-            if (!blob) {
-                throw new Error("Image conversion failed");
-            }
+            image.src = canvas.toDataURL("image/jpeg", 0.9);
 
-            downloadPDF(
-                await blob.arrayBuffer(),
-                "PDF-Page-" + i + ".png",
-                "image/png"
-            );
+            image.style.width = "100%";
+            image.style.marginTop = "12px";
 
+            const download = document.createElement("a");
+
+            download.href = image.src;
+            download.download = `pdf-page-${i}.jpg`;
+            download.innerText = `Download Page ${i}`;
+
+            download.style.display = "block";
+            download.style.margin = "10px 0";
+
+            result.appendChild(image);
+            result.appendChild(download);
         }
-
-        result.innerText = "All PDF pages converted to images!";
 
     } catch (error) {
 
+        alert("Unable to convert PDF to image.");
         console.error(error);
 
-        result.innerText = "Unable to convert this PDF.";
-
     }
-
 }
 
 
-// =====================================
-// IMAGE TO PDF
-// =====================================
+// ============================================
+// 12. IMAGE TO PDF
+// ============================================
 
 async function imageToPDF() {
 
-    const files = document.getElementById("imageFiles").files;
-
-    const result = document.getElementById("imagePDFResult");
-
-    if (!files.length) {
-        result.innerText = "Please select images.";
-        return;
-    }
-
     try {
+
+        const files = document.getElementById("imageFiles").files;
+
+        if (!files.length) {
+            alert("Please select images.");
+            return;
+        }
 
         const pdf = await PDFLib.PDFDocument.create();
 
@@ -474,18 +567,22 @@ async function imageToPDF() {
 
             let image;
 
-            if (file.type === "image/jpeg") {
-
-                image = await pdf.embedJpg(bytes);
-
-            } else if (file.type === "image/png") {
+            if (file.type === "image/png") {
 
                 image = await pdf.embedPng(bytes);
 
+            } else if (
+                file.type === "image/jpeg" ||
+                file.type === "image/jpg"
+            ) {
+
+                image = await pdf.embedJpg(bytes);
+
             } else {
 
-                continue;
+                const converted = await convertFileToJPG(file);
 
+                image = await pdf.embedJpg(converted);
             }
 
             const page = pdf.addPage([
@@ -499,385 +596,213 @@ async function imageToPDF() {
                 width: image.width,
                 height: image.height
             });
-
         }
 
-        if (pdf.getPageCount() === 0) {
-            result.innerText = "Please select JPG or PNG images.";
-            return;
-        }
+        const result = await pdf.save();
 
-        const output = await pdf.save();
+        downloadPDF(result, "images-to-pdf.pdf");
 
-        downloadPDF(output, "Images-to-PDF.pdf");
-
-        result.innerText = "PDF created successfully!";
+        document.getElementById("imagePDFResult").innerText =
+            "PDF created successfully!";
 
     } catch (error) {
 
+        alert("Unable to convert images to PDF.");
         console.error(error);
 
-        result.innerText = "Unable to create PDF.";
-
     }
-
 }
 
 
-// =====================================
-// BOTTOM NAVIGATION
-// =====================================
+// ============================================
+// IMAGE TO JPG HELPER
+// ============================================
 
-// =====================================
-// BOTTOM NAVIGATION
-// =====================================
+function convertFileToJPG(file) {
 
-function showTab(tab) {
+    return new Promise((resolve, reject) => {
 
-    localStorage.setItem("smartToolsTab", tab);
-
-    const sections = {
-
-        home: [
-            document.querySelector(".header"),
-            document.querySelector(".hero"),
-            document.querySelector(".container"),
-            document.querySelector("footer")
-        ],
-
-        pdf: [
-            document.getElementById("pdf-tools")
-        ],
-
-        photo: [
-            document.getElementById("photo-tools")
-        ],
-
-        passport: [
-            document.getElementById("passport-tools")
-        ],
-
-        qr: [
-            document.getElementById("qr-tools")
-        ],
-
-        calculators: [
-            document.getElementById("calculators")
-        ],
-
-        about: [
-            document.getElementById("about")
-        ]
-
-    };
-
-    Object.values(sections).flat().forEach(section => {
-
-        if (section) {
-            section.style.display = "none";
-        }
-
-    });
-
-    const selectedSection = sections[tab] || sections.home;
-
-    selectedSection.forEach(section => {
-
-        if (section) {
-            section.style.display = "";
-        }
-
-    });
-
-    if (tab === "calculators") {
-
-        const calculatorSection =
-            document.getElementById("calculators");
-
-        if (calculatorSection) {
-            calculatorSection.style.display = "grid";
-        }
-
-    }
-
-    const backButton = document.getElementById("backButton");
-
-    if (backButton) {
-
-        backButton.style.display =
-            tab === "home" ? "none" : "inline-block";
-
-    }
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// OPEN SAVED TAB
-
-const savedTab = localStorage.getItem("smartToolsTab") || "home";
-
-showTab(savedTab);
-
-// =====================================
-// PHOTO COMPRESSOR
-// =====================================
-
-function compressPhoto() {
-
-    const fileInput = document.getElementById("compressImage");
-
-    const quality = document.getElementById("compressQuality").value;
-
-    const status = document.getElementById("compressStatus");
-
-    if (!fileInput.files.length) {
-        status.innerText = "Please select a photo first!";
-        return;
-    }
-
-    const file = fileInput.files[0];
-
-    const reader = new FileReader();
-
-    reader.onload = function (event) {
-
-        const img = new Image();
-
-        img.onload = function () {
-
-            const canvas = document.createElement("canvas");
-
-            canvas.width = img.width;
-            canvas.height = img.height;
-
-            const ctx = canvas.getContext("2d");
-
-            ctx.drawImage(img, 0, 0);
-
-            canvas.toBlob(function (blob) {
-
-                if (!blob) {
-                    status.innerText = "Photo compression failed!";
-                    return;
-                }
-
-                const url = URL.createObjectURL(blob);
-
-                const link = document.createElement("a");
-
-                link.href = url;
-                link.download = "compressed-photo.jpg";
-
-                link.click();
-
-                setTimeout(() => URL.revokeObjectURL(url), 3000);
-
-                status.innerText = "Photo compressed successfully!";
-
-            }, "image/jpeg", Number(quality));
-
-        };
-
-        img.onerror = function () {
-            status.innerText = "Photo could not be opened!";
-        };
-
-        img.src = event.target.result;
-
-    };
-
-    reader.readAsDataURL(file);
-
-}
-
-
-// =====================================
-// PHOTO RESIZER
-// =====================================
-
-function resizePhoto() {
-
-    const fileInput = document.getElementById("resizeImage");
-
-    const widthInput = document.getElementById("resizeWidth");
-
-    const heightInput = document.getElementById("resizeHeight");
-
-    const keepRatio = document.getElementById("keepRatio");
-
-    const status = document.getElementById("resizeStatus");
-
-    if (!fileInput.files.length) {
-        status.innerText = "Please select a photo!";
-        return;
-    }
-
-    const file = fileInput.files[0];
-
-    const reader = new FileReader();
-
-    reader.onload = function (event) {
-
-        const img = new Image();
-
-        img.onload = function () {
-
-            let width = Number(widthInput.value);
-
-            let height = Number(heightInput.value);
-
-            if (!width && !height) {
-                status.innerText = "Please enter Width or Height!";
-                return;
-            }
-
-            if (keepRatio.checked) {
-
-                const ratio = img.width / img.height;
-
-                if (width && !height) {
-
-                    height = Math.round(width / ratio);
-
-                } else if (height && !width) {
-
-                    width = Math.round(height * ratio);
-
-                } else if (width && height) {
-
-                    height = Math.round(width / ratio);
-
-                }
-
-            } else {
-
-                if (!width || !height) {
-                    status.innerText = "Enter both Width and Height!";
-                    return;
-                }
-
-            }
-
-            if (
-                width <= 0 ||
-                height <= 0 ||
-                width > 10000 ||
-                height > 10000
-            ) {
-                status.innerText = "Enter valid dimensions up to 10000 px!";
-                return;
-            }
-
-            const canvas = document.createElement("canvas");
-
-            canvas.width = width;
-            canvas.height = height;
-
-            const ctx = canvas.getContext("2d");
-
-            ctx.drawImage(img, 0, 0, width, height);
-
-            canvas.toBlob(function (blob) {
-
-                if (!blob) {
-                    status.innerText = "Photo resize failed!";
-                    return;
-                }
-
-                const url = URL.createObjectURL(blob);
-
-                const link = document.createElement("a");
-
-                link.href = url;
-                link.download = "resized-photo.jpg";
-
-                link.click();
-
-                setTimeout(() => URL.revokeObjectURL(url), 3000);
-
-                status.innerText = "Photo resized successfully!";
-
-            }, "image/jpeg", 0.95);
-
-        };
-
-        img.onerror = function () {
-            status.innerText = "Photo could not be opened!";
-        };
-
-        img.src = event.target.result;
-
-    };
-
-    reader.readAsDataURL(file);
-
-}
-
-
-// =====================================
-// PHOTO CROPPER
-// =====================================
-
-let photoCropper = null;
-
-const cropImageInput = document.getElementById("cropImage");
-
-if (cropImageInput) {
-
-    cropImageInput.addEventListener("change", function (event) {
-
-        const file = event.target.files[0];
-
-        const preview = document.getElementById("cropPreview");
-
-        const status = document.getElementById("cropStatus");
-
-        if (!file) return;
-
-        if (photoCropper) {
-
-            photoCropper.destroy();
-
-            photoCropper = null;
-
-        }
-
-        if (preview.dataset.url) {
-            URL.revokeObjectURL(preview.dataset.url);
-        }
+        const image = new Image();
 
         const url = URL.createObjectURL(file);
 
-        preview.dataset.url = url;
+        image.onload = function () {
 
-        preview.src = url;
+            const canvas = document.createElement("canvas");
 
-        preview.style.display = "block";
+            canvas.width = image.width;
+            canvas.height = image.height;
 
-        preview.onload = function () {
+            const context = canvas.getContext("2d");
 
-            if (typeof Cropper === "undefined") {
-                status.innerText = "Cropper library लोड नहीं हुई!";
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+
+            context.drawImage(image, 0, 0);
+
+            canvas.toBlob(blob => {
+
+                URL.revokeObjectURL(url);
+
+                if (!blob) {
+                    reject(new Error("Image conversion failed"));
+                    return;
+                }
+
+                blob.arrayBuffer().then(resolve).catch(reject);
+
+            }, "image/jpeg", 0.92);
+        };
+
+        image.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error("Image loading failed"));
+        };
+
+        image.src = url;
+
+    });
+
+}
+
+
+// ============================================
+// 13. PHOTO COMPRESSOR
+// ============================================
+
+async function compressPhoto() {
+
+    const file = document.getElementById("compressImage").files[0];
+
+    if (!file) {
+        alert("Please select a photo.");
+        return;
+    }
+
+    try {
+
+        const image = await loadImage(file);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = image.width;
+        canvas.height = image.height;
+
+        canvas.getContext("2d").drawImage(image, 0, 0);
+
+        canvas.toBlob(blob => {
+
+            if (!blob) {
+                alert("Photo compression failed.");
                 return;
             }
 
-            photoCropper = new Cropper(preview, {
+            downloadImageBlob(blob, "compressed-photo.jpg");
 
-                viewMode: 1,
+        }, "image/jpeg", 0.65);
 
-                dragMode: "move",
+    } catch (error) {
 
-                autoCropArea: 0.8,
+        alert("Unable to compress photo.");
+        console.error(error);
 
-                responsive: true,
+    }
+}
 
-                aspectRatio: NaN
 
-            });
+// ============================================
+// 14. PHOTO RESIZER
+// ============================================
 
-            status.innerText = "अब फोटो पर Crop Area चुनें।";
+async function resizePhoto() {
+
+    const file = document.getElementById("resizeImage").files[0];
+
+    const width = Number(
+        document.getElementById("resizeWidth").value
+    );
+
+    const height = Number(
+        document.getElementById("resizeHeight").value
+    );
+
+    if (!file || width <= 0 || height <= 0) {
+        alert("Select photo and enter valid dimensions.");
+        return;
+    }
+
+    try {
+
+        const image = await loadImage(file);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        canvas.getContext("2d").drawImage(
+            image,
+            0,
+            0,
+            width,
+            height
+        );
+
+        canvas.toBlob(blob => {
+
+            if (blob) {
+                downloadImageBlob(blob, "resized-photo.jpg");
+            }
+
+        }, "image/jpeg", 0.92);
+
+    } catch (error) {
+
+        alert("Unable to resize photo.");
+        console.error(error);
+
+    }
+}
+
+
+// ============================================
+// 15. PHOTO CROPPER
+// ============================================
+
+let cropper = null;
+
+const cropInput = document.getElementById("cropImage");
+const cropPreview = document.getElementById("cropPreview");
+const cropRatio = document.getElementById("cropRatio");
+
+if (cropInput && cropPreview) {
+
+    cropInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+
+        cropPreview.src = URL.createObjectURL(file);
+
+        cropPreview.style.display = "block";
+
+        cropPreview.onload = function () {
+
+            if (typeof Cropper !== "undefined") {
+
+                cropper = new Cropper(cropPreview, {
+                    aspectRatio: NaN,
+                    viewMode: 1,
+                    autoCropArea: 0.8
+                });
+
+            }
 
         };
 
@@ -885,509 +810,540 @@ if (cropImageInput) {
 
 }
 
+if (cropRatio) {
 
-const cropRatioInput = document.getElementById("cropRatio");
+    cropRatio.addEventListener("change", function () {
 
-if (cropRatioInput) {
+        if (cropper) {
 
-    cropRatioInput.addEventListener("change", function () {
+            const ratio = this.value === "NaN"
+                ? NaN
+                : Number(this.value);
 
-        if (photoCropper) {
-            photoCropper.setAspectRatio(Number(this.value));
+            cropper.setAspectRatio(ratio);
         }
 
     });
 
 }
 
-
 function cropPhoto() {
 
-    const status = document.getElementById("cropStatus");
-
-    if (!photoCropper) {
-        status.innerText = "पहले फोटो चुनें!";
+    if (!cropper) {
+        alert("Please upload a photo first.");
         return;
     }
 
-    const canvas = photoCropper.getCroppedCanvas();
+    const canvas = cropper.getCroppedCanvas();
 
     if (!canvas) {
-        status.innerText = "Crop नहीं हो पाया!";
+        alert("Unable to crop photo.");
         return;
     }
 
-    canvas.toBlob(function (blob) {
+    canvas.toBlob(blob => {
 
-        if (!blob) {
-            status.innerText = "Download तैयार नहीं हुआ!";
-            return;
+        if (blob) {
+            downloadImageBlob(blob, "cropped-photo.jpg");
         }
-
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "cropped-photo.jpg";
-
-        link.click();
-
-        setTimeout(() => URL.revokeObjectURL(url), 3000);
-
-        status.innerText = "Photo Crop सफल हुआ!";
 
     }, "image/jpeg", 0.95);
 
 }
 
 
-// =====================================
-// IMAGE CONVERTER
-// =====================================
+// ============================================
+// 16. IMAGE FORMAT CONVERTER
+// ============================================
 
-function convertImage() {
+async function convertImage() {
 
-    const input = document.getElementById("convertImage");
+    const file = document.getElementById("convertImage").files[0];
 
     const format = document.getElementById("convertFormat").value;
 
-    const status = document.getElementById("convertStatus");
-
-    if (!input.files.length) {
-        status.innerText = "पहले फोटो चुनें!";
+    if (!file) {
+        alert("Please select an image.");
         return;
     }
 
-    const file = input.files[0];
+    try {
 
-    const reader = new FileReader();
+        const image = await loadImage(file);
 
-    reader.onload = function (event) {
+        const canvas = document.createElement("canvas");
 
-        const img = new Image();
+        canvas.width = image.width;
+        canvas.height = image.height;
 
-        img.onload = function () {
+        canvas.getContext("2d").drawImage(image, 0, 0);
 
-            const canvas = document.createElement("canvas");
+        canvas.toBlob(blob => {
 
-            canvas.width = img.width;
-            canvas.height = img.height;
+            if (!blob) {
+                alert("Image conversion failed.");
+                return;
+            }
 
-            const ctx = canvas.getContext("2d");
+            const extension = format.split("/")[1];
 
-            ctx.drawImage(img, 0, 0);
+            downloadImageBlob(
+                blob,
+                "converted-image." + extension
+            );
 
-            canvas.toBlob(function (blob) {
+        }, format, 0.92);
 
-                if (!blob) {
-                    status.innerText = "Conversion असफल हुआ!";
-                    return;
-                }
+    } catch (error) {
 
-                const extension =
-                    format === "image/jpeg" ? "jpg" :
-                    format === "image/png" ? "png" : "webp";
+        alert("Unable to convert image.");
+        console.error(error);
 
-                const url = URL.createObjectURL(blob);
+    }
+}
 
-                const link = document.createElement("a");
 
-                link.href = url;
+// ============================================
+// IMAGE HELPER FUNCTIONS
+// ============================================
 
-                link.download = "converted-photo." + extension;
+function loadImage(file) {
 
-                link.click();
+    return new Promise((resolve, reject) => {
 
-                setTimeout(() => URL.revokeObjectURL(url), 3000);
+        const image = new Image();
 
-                status.innerText = "Image Conversion सफल हुआ!";
+        const url = URL.createObjectURL(file);
 
-            }, format, 0.95);
-
+        image.onload = function () {
+            URL.revokeObjectURL(url);
+            resolve(image);
         };
 
-        img.onerror = function () {
-            status.innerText = "यह फोटो पढ़ी नहीं जा सकी!";
+        image.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error("Image could not be loaded"));
         };
 
-        img.src = event.target.result;
+        image.src = url;
 
-    };
-
-    reader.readAsDataURL(file);
+    });
 
 }
 
 
-// =====================================
-// AI PASSPORT PHOTO MAKER
-// =====================================
+function downloadImageBlob(blob, fileName) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = fileName;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+}
+
+
+// ============================================
+// 17. PASSPORT PHOTO MAKER
+// ============================================
+
+let selfieSegmentation = null;
+
+let passportPhotoImage = null;
+
+const passportInput = document.getElementById("passportImage");
+
+if (passportInput) {
+
+    passportInput.addEventListener("change", async function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        try {
+
+            let imageFile = file;
+
+            if (
+                file.type === "image/heic" ||
+                file.type === "image/heif" ||
+                file.name.toLowerCase().endsWith(".heic") ||
+                file.name.toLowerCase().endsWith(".heif")
+            ) {
+
+                if (typeof heic2any === "undefined") {
+                    alert("HEIC converter is not loaded.");
+                    return;
+                }
+
+                const converted = await heic2any({
+                    blob: file,
+                    toType: "image/jpeg",
+                    quality: 0.95
+                });
+
+                imageFile = Array.isArray(converted)
+                    ? converted[0]
+                    : converted;
+            }
+
+            passportPhotoImage = await loadImage(imageFile);
+
+            document.getElementById("passportStatus").innerText =
+                "Photo uploaded successfully!";
+
+        } catch (error) {
+
+            alert("Unable to load photo.");
+            console.error(error);
+
+        }
+
+    });
+
+}
+
 
 async function makePassportPhoto() {
 
-    const input = document.getElementById("passportImage");
-    const size = document.getElementById("passportSize").value;
-    const sheet = document.getElementById("passportSheet").value;
-    const bg = document.getElementById("passportBg").value;
     const status = document.getElementById("passportStatus");
 
-    if (!input.files.length) {
-        status.innerText = "पहले फोटो चुनें!";
+    if (!passportPhotoImage) {
+        alert("Please upload a photo first.");
         return;
     }
 
-    if (typeof SelfieSegmentation === "undefined") {
-        status.innerText = "AI लाइब्रेरी लोड नहीं हुई। पेज Refresh करें।";
-        return;
-    }
-
-    status.innerText = "AI से फोटो तैयार हो रही है, कृपया प्रतीक्षा करें...";
-
-    let imageUrl = null;
-    let segmentation = null;
+    status.innerText = "Processing photo... Please wait.";
 
     try {
 
-        let file = input.files[0];
+        const size = document.getElementById("passportSize").value;
 
-        // HEIC / HEIF SUPPORT
+        const background = document.getElementById("passportBg").value;
 
-        if (
-            /\.hei[cf]$/i.test(file.name) ||
-            file.type === "image/heic" ||
-            file.type === "image/heif" ||
-            file.type === "image/heic-sequence" ||
-            file.type === "image/heif-sequence"
-        ) {
+        const sheet = document.getElementById("passportSheet").value;
 
-            if (typeof heic2any !== "function") {
-                throw new Error("HEIC converter लोड नहीं हुआ।");
-            }
-
-            const converted = await heic2any({
-                blob: file,
-                toType: "image/jpeg",
-                quality: 0.95
-            });
-
-            file = Array.isArray(converted) ? converted[0] : converted;
-
-        }
-
-        imageUrl = URL.createObjectURL(file);
-
-        const img = new Image();
-
-        await new Promise((resolve, reject) => {
-
-            img.onload = resolve;
-            img.onerror = reject;
-            img.src = imageUrl;
-
-        });
-
-        // AI SEGMENTATION
-
-        segmentation = new SelfieSegmentation({
-
-            locateFile: (file) =>
-                `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
-
-        });
-
-        segmentation.setOptions({
-            modelSelection: 0
-        });
-
-        const results = await new Promise((resolve, reject) => {
-
-            const timer = setTimeout(() => {
-                reject(new Error("AI प्रोसेसिंग में समय लग रहा है।"));
-            }, 60000);
-
-            segmentation.onResults((result) => {
-                clearTimeout(timer);
-                resolve(result);
-            });
-
-            segmentation.send({
-                image: img
-            }).catch(reject);
-
-        });
-
-        if (!results.segmentationMask) {
-            throw new Error("AI व्यक्ति की पहचान नहीं कर पाया।");
-        }
-
-        // IMAGE DIMENSIONS
-
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-
-        // CREATE PERSON MASK
-
-        const personCanvas = document.createElement("canvas");
-
-        personCanvas.width = w;
-        personCanvas.height = h;
-
-        const personCtx = personCanvas.getContext("2d");
-
-        personCtx.drawImage(img, 0, 0, w, h);
-
-        personCtx.globalCompositeOperation = "destination-in";
-
-        personCtx.drawImage(
-            results.segmentationMask,
-            0,
-            0,
-            w,
-            h
-        );
-
-        personCtx.globalCompositeOperation = "source-over";
-
-        // TARGET BACKGROUND COLORS
-
-        const colors = {
-
-            white: "#ffffff",
-            blue: "#4682dc",
-            red: "#e64646"
-
+        const dimensions = {
+            "3.5x4.5": [413, 531],
+            "2x2": [600, 600],
+            "3x4": [354, 472],
+            "4x6": [472, 709]
         };
 
-        const targetColor = colors[bg] || "#ffffff";
+        const [width, height] = dimensions[size];
 
-        // PHOTO SIZE
+        const photoCanvas = await createPassportCanvas(
+            passportPhotoImage,
+            width,
+            height,
+            background
+        );
 
-        let width;
-        let height;
+        if (sheet === "single") {
 
-        if (size === "3.5,4.5") {
+            photoCanvas.toBlob(blob => {
 
-            width = 413;
-            height = 531;
+                downloadImageBlob(blob, "passport-photo.jpg");
 
-        } else if (size === "2,2") {
+                status.innerText = "Passport photo created!";
 
-            width = 600;
-            height = 600;
+            }, "image/jpeg", 0.95);
 
-        } else if (size === "3,4") {
-
-            width = 354;
-            height = 472;
-
-        } else {
-
-            width = 472;
-            height = 709;
-
+            return;
         }
 
-        // SHEET SIZE
+        let sheetCanvas = document.createElement("canvas");
 
-        let sheetWidth;
-        let sheetHeight;
+        const ctx = sheetCanvas.getContext("2d");
+
+        const margin = 30;
+        const gap = 20;
+
+        let columns;
+        let rows;
 
         if (sheet === "4x6") {
 
-            sheetWidth = 1200;
-            sheetHeight = 1800;
-
-        } else if (sheet === "a4") {
-
-            sheetWidth = 2480;
-            sheetHeight = 3508;
+            columns = 2;
+            rows = 2;
 
         } else {
 
-            sheetWidth = width;
-            sheetHeight = height;
+            columns = 3;
+            rows = 4;
 
         }
 
-        // CREATE OUTPUT CANVAS
+        sheetCanvas.width =
+            margin * 2 + columns * width + (columns - 1) * gap;
 
-        const canvas = document.createElement("canvas");
-
-        canvas.width = sheetWidth;
-        canvas.height = sheetHeight;
-
-        const ctx = canvas.getContext("2d");
+        sheetCanvas.height =
+            margin * 2 + rows * height + (rows - 1) * gap;
 
         ctx.fillStyle = "#ffffff";
 
         ctx.fillRect(
             0,
             0,
-            sheetWidth,
-            sheetHeight
+            sheetCanvas.width,
+            sheetCanvas.height
         );
-
-        // PHOTO GAP AND LAYOUT
-
-        const gap = sheet === "single" ? 0 : 25;
-
-        const columns = sheet === "single" ? 1 :
-            Math.max(
-                1,
-                Math.floor(
-                    (sheetWidth + gap) / (width + gap)
-                )
-            );
-
-        const rows = sheet === "single" ? 1 :
-            Math.max(
-                1,
-                Math.floor(
-                    (sheetHeight + gap) / (height + gap)
-                )
-            );
-
-        const totalWidth =
-            columns * width + (columns - 1) * gap;
-
-        const totalHeight =
-            rows * height + (rows - 1) * gap;
-
-        const startX = Math.floor(
-            (sheetWidth - totalWidth) / 2
-        );
-
-        const startY = Math.floor(
-            (sheetHeight - totalHeight) / 2
-        );
-
-        // DRAW EACH PHOTO
 
         for (let row = 0; row < rows; row++) {
 
             for (let col = 0; col < columns; col++) {
 
-                const x = startX + col * (width + gap);
-                const y = startY + row * (height + gap);
-
-                // BACKGROUND COLOR
-
-                ctx.fillStyle = targetColor;
-
-                ctx.fillRect(
-                    x,
-                    y,
-                    width,
-                    height
-                );
-
-                // FIT IMAGE
-
-                const scale = Math.max(
-                    width / w,
-                    height / h
-                );
-
-                const sw = width / scale;
-                const sh = height / scale;
-
-                const sx = (w - sw) / 2;
-                const sy = (h - sh) / 2;
-
-                // DRAW PERSON WITH TRANSPARENT BACKGROUND
-
                 ctx.drawImage(
-                    personCanvas,
-                    sx,
-                    sy,
-                    sw,
-                    sh,
-                    x,
-                    y,
-                    width,
-                    height
+                    photoCanvas,
+                    margin + col * (width + gap),
+                    margin + row * (height + gap)
                 );
 
             }
 
         }
 
-        // DOWNLOAD JPG
+        sheetCanvas.toBlob(blob => {
 
-        const blob = await new Promise(resolve => {
+            downloadImageBlob(blob, "passport-photo-sheet.jpg");
 
-            canvas.toBlob(
-                resolve,
-                "image/jpeg",
-                0.95
-            );
+            status.innerText = "Passport photo sheet created!";
 
-        });
-
-        if (!blob) {
-            throw new Error("फोटो डाउनलोड तैयार नहीं हुई।");
-        }
-
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "passport-photo.jpg";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => {
-            URL.revokeObjectURL(url);
-        }, 3000);
-
-        status.innerText = "आपकी पासपोर्ट फोटो तैयार हो गई!";
+        }, "image/jpeg", 0.95);
 
     } catch (error) {
 
+        status.innerText = "Photo creation failed.";
+
+        alert("Unable to create passport photo.");
+
         console.error(error);
-
-        status.innerText = "फोटो तैयार नहीं हुई: " + error.message;
-
-    } finally {
-
-        if (imageUrl) {
-            URL.revokeObjectURL(imageUrl);
-        }
-
-        if (segmentation && segmentation.close) {
-            segmentation.close();
-        }
 
     }
 
 }
-// =====================================
-// QR CODE GENERATOR AND SCANNER
-// =====================================
 
-// QR CODE GENERATOR
+
+async function createPassportCanvas(image, width, height, background) {
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+
+    const outputRatio = width / height;
+
+    const imageRatio = image.width / image.height;
+
+    let sx = 0;
+    let sy = 0;
+    let sw = image.width;
+    let sh = image.height;
+
+    if (imageRatio > outputRatio) {
+
+        sw = image.height * outputRatio;
+
+        sx = (image.width - sw) / 2;
+
+    } else {
+
+        sh = image.width / outputRatio;
+
+        sy = (image.height - sh) / 2;
+
+    }
+
+    ctx.fillStyle = background;
+
+    ctx.fillRect(0, 0, width, height);
+
+    // Best-effort background segmentation
+    if (typeof SelfieSegmentation !== "undefined") {
+
+        try {
+
+            const segmentation = new SelfieSegmentation({
+
+                locateFile: file =>
+                    `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+
+            });
+
+            segmentation.setOptions({
+                modelSelection: 1
+            });
+
+            const maskCanvas = document.createElement("canvas");
+
+            maskCanvas.width = image.width;
+            maskCanvas.height = image.height;
+
+            const maskContext = maskCanvas.getContext("2d");
+
+            const maskResult = await new Promise((resolve, reject) => {
+
+                let finished = false;
+
+                segmentation.onResults(results => {
+
+                    if (!finished) {
+
+                        finished = true;
+
+                        resolve(results);
+
+                    }
+
+                });
+
+                try {
+
+                    const sendResult = segmentation.send({
+                        image: image
+                    });
+
+                    if (
+                        sendResult &&
+                        typeof sendResult.catch === "function"
+                    ) {
+                        sendResult.catch(reject);
+                    }
+
+                } catch (error) {
+
+                    reject(error);
+
+                }
+
+                setTimeout(() => {
+
+                    if (!finished) {
+                        reject(new Error("Segmentation timed out"));
+                    }
+
+                }, 20000);
+
+            });
+
+            maskContext.drawImage(
+                maskResult.segmentationMask,
+                0,
+                0,
+                image.width,
+                image.height
+            );
+
+            const personCanvas = document.createElement("canvas");
+
+            personCanvas.width = image.width;
+            personCanvas.height = image.height;
+
+            const personContext = personCanvas.getContext("2d");
+
+            personContext.drawImage(image, 0, 0);
+
+            personContext.globalCompositeOperation = "destination-in";
+
+            personContext.drawImage(maskCanvas, 0, 0);
+
+            ctx.drawImage(
+                personCanvas,
+                sx,
+                sy,
+                sw,
+                sh,
+                0,
+                0,
+                width,
+                height
+            );
+
+            await segmentation.close();
+
+        } catch (error) {
+
+            console.warn(
+                "Background removal unavailable; using original photo.",
+                error
+            );
+
+            ctx.fillStyle = background;
+
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.drawImage(
+                image,
+                sx,
+                sy,
+                sw,
+                sh,
+                0,
+                0,
+                width,
+                height
+            );
+
+        }
+
+    } else {
+
+        ctx.drawImage(
+            image,
+            sx,
+            sy,
+            sw,
+            sh,
+            0,
+            0,
+            width,
+            height
+        );
+
+    }
+
+    return canvas;
+
+}
+
+
+// ============================================
+// 18. QR CODE GENERATOR
+// ============================================
+
+let qrCodeObject = null;
+
 function generateQR() {
 
     const text = document.getElementById("qrText").value.trim();
+
     const result = document.getElementById("qrResult");
 
-    if (text === "") {
-        alert("कृपया कुछ लिखें!");
+    if (!text) {
+        alert("Please enter text or URL.");
         return;
     }
 
     if (typeof QRCode === "undefined") {
-        alert("QR Code Library लोड नहीं हुई। पेज Refresh करें।");
+        alert("QR library is not loaded.");
         return;
     }
 
     result.innerHTML = "";
 
-    new QRCode(result, {
+    qrCodeObject = new QRCode(result, {
         text: text,
         width: 220,
         height: 220,
@@ -1395,208 +1351,380 @@ function generateQR() {
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
     });
+
 }
 
 
-// DOWNLOAD QR CODE
 function downloadQR() {
 
     const result = document.getElementById("qrResult");
 
+    const image = result.querySelector("img");
+
     const canvas = result.querySelector("canvas");
-    const img = result.querySelector("img");
 
-    if (canvas) {
+    let imageURL = "";
 
-        const link = document.createElement("a");
-        link.download = "Smart-Tools-QR.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
+    if (image && image.src) {
 
-    } else if (img && img.src) {
+        imageURL = image.src;
 
-        const link = document.createElement("a");
-        link.download = "Smart-Tools-QR.png";
-        link.href = img.src;
-        link.click();
+    } else if (canvas) {
 
-    } else {
+        imageURL = canvas.toDataURL("image/png");
 
-        alert("पहले QR Code बनाएं!");
     }
+
+    if (!imageURL) {
+        alert("Please generate QR code first.");
+        return;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = imageURL;
+    link.download = "smart-tools-qr.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
 }
 
 
-// QR CODE SCANNER
-let qrScanner = null;
+// ============================================
+// 19. QR CODE SCANNER
+// ============================================
+
+let html5QrCode = null;
 
 async function startQRScanner() {
 
     const result = document.getElementById("qrScanResult");
 
     if (typeof Html5Qrcode === "undefined") {
-        alert("Scanner Library लोड नहीं हुई। पेज Refresh करें।");
+
+        alert("QR scanner library is not loaded.");
         return;
+
     }
 
     try {
 
-        if (qrScanner) {
-            await stopQRScanner();
+        if (!html5QrCode) {
+
+            html5QrCode = new Html5Qrcode("qr-reader");
+
         }
 
-        qrScanner = new Html5Qrcode("qr-reader");
+        if (html5QrCode.isScanning) {
+            return;
+        }
 
-        await qrScanner.start(
+        result.innerText = "Starting camera...";
+
+        await html5QrCode.start(
+
             { facingMode: "environment" },
+
             {
                 fps: 10,
-                qrbox: { width: 250, height: 250 }
+                qrbox: {
+                    width: 220,
+                    height: 220
+                }
             },
 
-            function (decodedText) {
+            decodedText => {
 
-                result.innerText = "QR Result: " + decodedText;
+                result.innerText = "Scanned: " + decodedText;
 
                 stopQRScanner();
 
+            },
+
+            errorMessage => {
+                // Normal scanning attempts may report no QR found.
             }
+
         );
 
-        result.innerText = "QR Code स्कैन करें...";
+        result.innerText = "Camera started. Scan a QR code.";
 
     } catch (error) {
 
-        result.innerText = "Camera चालू नहीं हो पाया। अनुमति दें।";
+        result.innerText = "Camera could not start.";
+
+        alert(
+            "Please allow camera permission and open the website using HTTPS."
+        );
+
         console.error(error);
 
     }
+
 }
 
 
-// STOP QR SCANNER
 async function stopQRScanner() {
 
-    if (qrScanner) {
+    if (html5QrCode && html5QrCode.isScanning) {
 
         try {
 
-            if (qrScanner.isScanning) {
-                await qrScanner.stop();
-            }
+            await html5QrCode.stop();
 
-            qrScanner.clear();
-            qrScanner = null;
+            html5QrCode.clear();
 
         } catch (error) {
 
-            console.error(error);
+            console.error("Scanner stop error:", error);
 
         }
+
     }
+
 }
-// =====================================
-// TEXT TOOLS
-// =====================================
+
+
+// ============================================
+// 20. TEXT TOOLS
+// ============================================
 
 const textInput = document.getElementById("textInput");
 
 if (textInput) {
-textInput.addEventListener("input", updateTextStats);
+
+    textInput.addEventListener("input", updateTextStats);
+
 }
+
 
 function updateTextStats() {
-const text = document.getElementById("textInput").value;
-const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-const characters = text.length;
 
-document.getElementById("textStats").innerText =
-    "Words: " + words + " | Characters: " + characters;
+    const text = document.getElementById("textInput").value;
 
-}
+    const words = text.trim()
+        ? text.trim().split(/\s+/).length
+        : 0;
 
-function convertUppercase() {
-const input = document.getElementById("textInput");
-input.value = input.value.toUpperCase();
-updateTextStats();
-}
+    let characters;
 
-function convertLowercase() {
-const input = document.getElementById("textInput");
-input.value = input.value.toLowerCase();
-updateTextStats();
-}
+    if (typeof Intl.Segmenter !== "undefined") {
 
-function removeExtraSpaces() {
-const input = document.getElementById("textInput");
-input.value = input.value.trim().replace(/\s+/g, " ");
-updateTextStats();
-}
+        const segmenter = new Intl.Segmenter(
+            undefined,
+            { granularity: "grapheme" }
+        );
 
-function clearText() {
-document.getElementById("textInput").value = "";
-updateTextStats();
-}
+        characters = Array.from(
+            segmenter.segment(text)
+        ).length;
 
-function downloadTextPDF() {
-const text = document.getElementById("textInput").value.trim();
+    } else {
 
-if (!text) {
-    alert("पहले कुछ टेक्स्ट लिखें!");
-    return;
-}
+        characters = Array.from(text).length;
 
-if (typeof PDFLib === "undefined") {
-    alert("PDF Library लोड नहीं हुई। पेज Refresh करें।");
-    return;
-}
-
-createTextPDF(text);
-
-}
-
-async function createTextPDF(text) {
-try {
-const pdfDoc = await PDFLib.PDFDocument.create();
-const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
-const page = pdfDoc.addPage([595, 842]);
-
-    const lines = text.split("\n");
-    let y = 800;
-
-    for (const line of lines) {
-        if (y < 40) {
-            alert("टेक्स्ट बहुत लंबा है। अभी केवल एक PDF पेज बनाया जाएगा।");
-            break;
-        }
-
-        page.drawText(line.substring(0, 100), {
-            x: 40,
-            y: y,
-            size: 12,
-            font: font
-        });
-
-        y -= 20;
     }
 
-    const pdfBytes = await pdfDoc.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "Smart-Tools-Text.pdf";
-    link.click();
-
-    URL.revokeObjectURL(url);
-
-} catch (error) {
-    alert("PDF बनाने में समस्या आई।");
-    console.error(error);
-}
+    document.getElementById("textStats").innerText =
+        `Words: ${words} | Characters: ${characters} | शब्द: ${words} | अक्षर: ${characters}`;
 
 }
-// =====================================
-// END OF SMART TOOLS 360 SCRIPT
-// =====================================
+
+
+function convertUppercase() {
+
+    const input = document.getElementById("textInput");
+
+    input.value = input.value.toUpperCase();
+
+    updateTextStats();
+
+}
+
+
+function convertLowercase() {
+
+    const input = document.getElementById("textInput");
+
+    input.value = input.value.toLowerCase();
+
+    updateTextStats();
+
+}
+
+
+function removeExtraSpaces() {
+
+    const input = document.getElementById("textInput");
+
+    input.value = input.value
+        .split("\n")
+        .map(line => line.replace(/[ \t]+/g, " ").trim())
+        .join("\n");
+
+    updateTextStats();
+
+}
+
+
+function clearText() {
+
+    document.getElementById("textInput").value = "";
+
+    updateTextStats();
+
+}
+
+
+// ============================================
+// 21. TEXT TO PDF
+// ============================================
+
+async function downloadTextPDF() {
+
+    const text = document.getElementById("textInput").value;
+
+    if (!text.trim()) {
+
+        alert("Please enter some text first.");
+
+        return;
+
+    }
+
+    // Browser print supports Hindi and English.
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+
+        alert("Please allow pop-ups to save your PDF.");
+
+        return;
+
+    }
+
+    const safeText = escapeHTML(text);
+
+    printWindow.document.open();
+
+    printWindow.document.write(`
+
+        <!DOCTYPE html>
+
+        <html lang="hi">
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>Smart Tools 360 - Text PDF</title>
+
+            <link
+                href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+                rel="stylesheet"
+            >
+
+            <style>
+
+                body {
+                    font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+                    padding: 30px;
+                    color: #172b4d;
+                    line-height: 1.8;
+                    overflow-wrap: anywhere;
+                }
+
+                h2 {
+                    color: #1455c0;
+                    margin-bottom: 20px;
+                }
+
+                .content {
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                }
+
+                @media print {
+                    body {
+                        padding: 15px;
+                    }
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <h2>Smart Tools 360</h2>
+
+            <div class="content">${safeText}</div>
+
+            <script>
+
+                window.onload = async function() {
+
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+
+                    setTimeout(function() {
+                        window.print();
+                    }, 500);
+
+                };
+
+            <\/script>
+
+        </body>
+
+        </html>
+
+    `);
+
+    printWindow.document.close();
+
+}
+
+
+function escapeHTML(text) {
+
+    return text.replace(/[&<>"']/g, function(character) {
+
+        const replacements = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return replacements[character];
+
+    });
+
+}
+
+
+// ============================================
+// 22. INITIALIZATION
+// ============================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    showTab("home");
+
+    updateTextStats();
+
+    console.log("Smart Tools 360 loaded successfully!");
+
+});
+
+
+// ============================================
+// END OF SMART TOOLS 360
+// ============================================
