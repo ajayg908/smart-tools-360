@@ -356,3 +356,51 @@ async function imageToPDF() {
         result.innerText = "Unable to create PDF.";
     }
 }
+// BOTTOM NAVIGATION
+
+function showTab(tab) {
+
+    const homeItems = [
+        document.querySelector(".header"),
+        document.querySelector(".hero"),
+        document.querySelector(".container"),
+        document.querySelector("footer")
+    ];
+
+    const pdfSection = document.getElementById("pdf-tools");
+    const calculatorSection = document.getElementById("calculators");
+    const aboutSection = document.getElementById("about");
+
+    // Hide all sections
+    homeItems.forEach(item => {
+        if (item) item.style.display = "none";
+    });
+
+    pdfSection.style.display = "none";
+    calculatorSection.style.display = "none";
+    aboutSection.style.display = "none";
+
+    // Show selected section
+    if (tab === "home") {
+        homeItems.forEach(item => {
+            if (item) item.style.display = "";
+        });
+    }
+
+    if (tab === "pdf") {
+        pdfSection.style.display = "block";
+    }
+
+    if (tab === "calculators") {
+        calculatorSection.style.display = "grid";
+    }
+
+    if (tab === "about") {
+        aboutSection.style.display = "block";
+    }
+
+    window.scrollTo(0, 0);
+}
+
+// Open Home by default
+showTab("home");
