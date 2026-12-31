@@ -359,7 +359,9 @@ async function imageToPDF() {
 // BOTTOM NAVIGATION
 
 function showTab(tab) {
+const backButton = document.getElementById("backButton");
 
+backButton.style.display = tab === "home" ? "none" : "inline-block";
     const homeItems = [
         document.querySelector(".header"),
         document.querySelector(".hero"),
