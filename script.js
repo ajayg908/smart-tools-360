@@ -1358,7 +1358,136 @@ async function makePassportPhoto() {
     }
 
 }
+// =====================================
+// QR CODE GENERATOR AND SCANNER
+// =====================================
 
+// QR CODE GENERATOR
+function generateQR() {
+
+    const text = document.getElementById("qrText").value.trim();
+    const result = document.getElementById("qrResult");
+
+    if (text === "") {
+        alert("कृपया कुछ लिखें!");
+        return;
+    }
+
+    if (typeof QRCode === "undefined") {
+        alert("QR Code Library लोड नहीं हुई। पेज Refresh करें।");
+        return;
+    }
+
+    result.innerHTML = "";
+
+    new QRCode(result, {
+        text: text,
+        width: 220,
+        height: 220,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+
+// DOWNLOAD QR CODE
+function downloadQR() {
+
+    const result = document.getElementById("qrResult");
+
+    const canvas = result.querySelector("canvas");
+    const img = result.querySelector("img");
+
+    if (canvas) {
+
+        const link = document.createElement("a");
+        link.download = "Smart-Tools-QR.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } else if (img && img.src) {
+
+        const link = document.createElement("a");
+        link.download = "Smart-Tools-QR.png";
+        link.href = img.src;
+        link.click();
+
+    } else {
+
+        alert("पहले QR Code बनाएं!");
+    }
+}
+
+
+// QR CODE SCANNER
+let qrScanner = null;
+
+async function startQRScanner() {
+
+    const result = document.getElementById("qrScanResult");
+
+    if (typeof Html5Qrcode === "undefined") {
+        alert("Scanner Library लोड नहीं हुई। पेज Refresh करें।");
+        return;
+    }
+
+    try {
+
+        if (qrScanner) {
+            await stopQRScanner();
+        }
+
+        qrScanner = new Html5Qrcode("qr-reader");
+
+        await qrScanner.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: { width: 250, height: 250 }
+            },
+
+            function (decodedText) {
+
+                result.innerText = "QR Result: " + decodedText;
+
+                stopQRScanner();
+
+            }
+        );
+
+        result.innerText = "QR Code स्कैन करें...";
+
+    } catch (error) {
+
+        result.innerText = "Camera चालू नहीं हो पाया। अनुमति दें।";
+        console.error(error);
+
+    }
+}
+
+
+// STOP QR SCANNER
+async function stopQRScanner() {
+
+    if (qrScanner) {
+
+        try {
+
+            if (qrScanner.isScanning) {
+                await qrScanner.stop();
+            }
+
+            qrScanner.clear();
+            qrScanner = null;
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+    }
+}
 
 // =====================================
 // END OF SMART TOOLS 360 SCRIPT
