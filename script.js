@@ -466,3 +466,99 @@ function compressPhoto() {
 
     reader.readAsDataURL(file);
 }
+// PHOTO RESIZER
+
+function resizePhoto() {
+
+    const fileInput = document.getElementById("resizeImage");
+    const widthInput = document.getElementById("resizeWidth");
+    const heightInput = document.getElementById("resizeHeight");
+    const keepRatio = document.getElementById("keepRatio");
+    const status = document.getElementById("resizeStatus");
+
+    if (!fileInput.files.length) {
+        status.innerText = "Please select a photo!";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            let width = Number(widthInput.value);
+            let height = Number(heightInput.value);
+
+            if (!width && !height) {
+                status.innerText = "Please enter Width or Height!";
+                return;
+            }
+
+            if (keepRatio.checked) {
+
+                const ratio = img.width / img.height;
+
+                if (width && !height) {
+                    height = Math.round(width / ratio);
+                } else if (height && !width) {
+                    width = Math.round(height * ratio);
+                } else if (width && height) {
+                    height = Math.round(width / ratio);
+                }
+
+            } else {
+
+                if (!width || !height) {
+                    status.innerText = "Enter both Width and Height!";
+                    return;
+                }
+
+            }
+
+            if (width <= 0 || height <= 0 || width > 10000 || height > 10000) {
+                status.innerText = "Enter valid dimensions up to 10000 px!";
+                return;
+            }
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(function(blob) {
+
+                if (!blob) {
+                    status.innerText = "Photo resize failed!";
+                    return;
+                }
+
+                const link = document.createElement("a");
+
+                link.href = URL.createObjectURL(blob);
+                link.download = "resized-photo.jpg";
+
+                link.click();
+
+                URL.revokeObjectURL(link.href);
+
+                status.innerText = "Photo resized successfully!";
+
+            }, "image/jpeg", 0.95);
+
+        };
+
+        img.src = event.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+}
