@@ -528,6 +528,10 @@ async function imageToPDF() {
 // BOTTOM NAVIGATION
 // =====================================
 
+// =====================================
+// BOTTOM NAVIGATION
+// =====================================
+
 function showTab(tab) {
 
     localStorage.setItem("smartToolsTab", tab);
@@ -552,7 +556,11 @@ function showTab(tab) {
         passport: [
             document.getElementById("passport-tools")
         ],
-qr: document.getElementById("qr-tools"),
+
+        qr: [
+            document.getElementById("qr-tools")
+        ],
+
         calculators: [
             document.getElementById("calculators")
         ],
@@ -611,7 +619,6 @@ qr: document.getElementById("qr-tools"),
 const savedTab = localStorage.getItem("smartToolsTab") || "home";
 
 showTab(savedTab);
-
 
 // =====================================
 // PHOTO COMPRESSOR
