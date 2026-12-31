@@ -1,241 +1,302 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
+<!DOCTYPE html><html lang="hi"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1455c0">
-    <title>Smart Tools 360 - All Digital Solutions</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#1455c0"><title>Smart Tools 360 - All Digital Solutions</title>
 
+<link rel="stylesheet" href="style.css">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 
-</head>
-<body>
-
-
-<header class="header">
+</head><body><header class="header">
     <div class="logo">Smart Tools <span>360°</span></div>
     <button class="language">हिंदी / English</button>
-</header>
+</header><!-- HOME SECTION --><section class="hero"><h1>Welcome to Smart Tools 360</h1>
 
-<section class="hero">
-    <h1>Welcome to Smart Tools 360</h1>
-    <p>One App. All Digital Solutions.</p>
+<p>One App. All Digital Solutions.</p>
 
-    <input type="search" placeholder="Search your tools...">
-</section>
+<input type="search" placeholder="Search your tools...">
 
-<main class="container">
+</section><main class="container"><h2>Explore All Tools</h2>
 
-    <h2>Explore All Tools</h2>
+<div class="tools-grid">
 
-    <div class="tools-grid">
-
-       <div class="tool-card" onclick="showTab('pdf')"> 
-            <div class="icon">📄</div>
-            <h3>PDF Tools</h3>
-            <p>Manage your PDF files</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('photo')">
-            <div class="icon">📸</div>
-            <h3>Photo Tools</h3>
-            <p>Edit and resize photos</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('passport')">
-            <div class="icon">🪪</div>
-            <h3>Passport Photo</h3>
-            <p>Create passport size photos</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('qr')">
-            <div class="icon">🔳</div>
-            <h3>QR Tools</h3>
-            <p>Create and scan QR codes</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('calculators')">
-            <div class="icon">🧮</div>
-            <h3>Calculators</h3>
-            <p>Useful daily calculations</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('text')">
-            <div class="icon">✍️</div>
-            <h3>Text Tools</h3>
-            <p>Smart text utilities</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('poster')">
-            <div class="icon">🎨</div>
-            <h3>Poster Maker</h3>
-            <p>Create posters and banners</p>
-        </div>
-
-        <div class="tool-card" onclick="showTab('ai')">
-            <div class="icon">🤖</div>
-            <h3>AI Tools</h3>
-            <p>Explore smart AI features</p>
-        </div>
-
-    </div>
-</main>
-<section class="calculator-section" id="calculators">
-    <h2>Smart Calculators</h2>
-
-    <div class="calculator-box">
-        <h3>🎂 Age Calculator</h3>
-        <label>Date of Birth</label>
-        <input type="date" id="dob">
-        <button onclick="calculateAge()">Calculate Age</button>
-        <p id="ageResult"></p>
+    <div class="tool-card" onclick="showTab('pdf')">
+        <div class="icon">📄</div>
+        <h3>PDF Tools</h3>
+        <p>Manage your PDF files</p>
     </div>
 
-    <div class="calculator-box">
-        <h3>📊 Percentage Calculator</h3>
-        <input type="number" id="obtained" placeholder="Obtained Marks">
-        <input type="number" id="total" placeholder="Total Marks">
-        <button onclick="calculatePercentage()">Calculate</button>
-        <p id="percentageResult"></p>
+    <div class="tool-card" onclick="showTab('photo')">
+        <div class="icon">📸</div>
+        <h3>Photo Tools</h3>
+        <p>Edit and resize photos</p>
     </div>
 
-    <div class="calculator-box">
-        <h3>🧾 GST Calculator</h3>
-        <input type="number" id="amount" placeholder="Enter Amount">
-        <input type="number" id="gstRate" placeholder="GST Rate (%)">
-        <button onclick="calculateGST()">Calculate GST</button>
-        <p id="gstResult"></p>
+    <div class="tool-card" onclick="showTab('passport')">
+        <div class="icon">🪪</div>
+        <h3>Passport Photo</h3>
+        <p>Create passport size photos</p>
     </div>
 
-    <div class="calculator-box">
-        <h3>🏦 EMI Calculator</h3>
-        <input type="number" id="loan" placeholder="Loan Amount (₹)">
-        <input type="number" id="interest" placeholder="Annual Interest Rate (%)">
-        <input type="number" id="years" placeholder="Loan Duration (Years)">
-        <button onclick="calculateEMI()">Calculate EMI</button>
-        <p id="emiResult"></p>
-    </div>
-</section>
-  <section class="pdf-section" id="pdf-tools">
-
-    <h2>📄 PDF Tools</h2>
-    <p class="section-subtitle">All PDF Solutions in One Place</p>
-
-    <div class="pdf-grid">
-
-        <div class="pdf-card">
-            <h3>📑 PDF Merge</h3>
-            <p>Combine multiple PDF files.</p>
-            <input type="file" id="mergeFiles" accept=".pdf" multiple>
-            <button onclick="mergePDF()">Merge PDF</button>
-            <p id="mergeResult"></p>
-        </div>
-
-        <div class="pdf-card">
-            <h3>✂️ PDF Split</h3>
-            <p>Extract pages from PDF.</p>
-            <input type="file" id="splitFile" accept=".pdf">
-            <input type="number" id="splitPage" placeholder="Enter page number">
-            <button onclick="splitPDF()">Split PDF</button>
-            <p id="splitResult"></p>
-        </div>
-
-        <div class="pdf-card">
-            <h3>📦 PDF Compress</h3>
-            <p>Reduce PDF file size.</p>
-            <input type="file" id="compressFile" accept=".pdf">
-            <button onclick="compressPDF()">Compress PDF</button>
-            <p id="compressResult"></p>
-        </div>
-
-        <div class="pdf-card">
-            <h3>🖼️ PDF to Image</h3>
-            <p>Convert PDF pages into images.</p>
-            <input type="file" id="pdfImageFile" accept=".pdf">
-            <button onclick="pdfToImage()">Convert to Image</button>
-            <p id="pdfImageResult"></p>
-        </div>
-
-        <div class="pdf-card">
-            <h3>📸 Image to PDF</h3>
-            <p>Convert photos into PDF.</p>
-            <input type="file" id="imageFiles" accept="image/*" multiple>
-            <button onclick="imageToPDF()">Create PDF</button>
-            <p id="imagePDFResult"></p>
-        </div>
-
-    </div>
-</section>  
-<footer>
-    <p>© 2026 Smart Tools 360</p>
-    <p>One App. All Digital Solutions.</p>
-</footer>
-   <!-- PHOTO TOOLS SECTION -->
-
-<section id="photo-tools" class="photo-section" style="display:none;">
-
-    <h2>📸 Photo Tools</h2>
-    <p>अपनी फोटो को आसानी से एडिट करें।</p>
-
-    <div class="tool-card">
-      <h3>📉 Photo Compressor</h3>
-
-<p>फोटो चुनें और क्वालिटी निर्धारित करें।</p>
-
-<input type="file" id="compressImage" accept="image/*">
-
-<br><br>
-
-<label>Photo Quality:</label>
-
-<select id="compressQuality">
-    <option value="0.2">20%</option>
-    <option value="0.4">40%</option>
-    <option value="0.6" selected>60%</option>
-    <option value="0.8">80%</option>
-</select>
-
-<br><br>
-
-<button onclick="compressPhoto()">Compress Photo</button>
-
-<p id="compressStatus"></p>  
+    <div class="tool-card" onclick="showTab('qr')">
+        <div class="icon">🔳</div>
+        <h3>QR Tools</h3>
+        <p>Create and scan QR codes</p>
     </div>
 
-    <div class="tool-card">
-     <h3>📏 Photo Resizer</h3>
-
-<p>फोटो की Width और Height बदलें।</p>
-
-<input type="file" id="resizeImage" accept="image/*">
-
-<br><br>
-
-<label>Width (px):</label>
-<input type="number" id="resizeWidth" placeholder="जैसे 800">
-
-<br><br>
-
-<label>Height (px):</label>
-<input type="number" id="resizeHeight" placeholder="जैसे 600">
-
-<br><br>
-
-<label>
-    <input type="checkbox" id="keepRatio" checked>
-    Original Ratio बनाए रखें
-</label>
-
-<br><br>
-
-<button onclick="resizePhoto()">Resize Photo</button>
-
-<p id="resizeStatus"></p>   
+    <div class="tool-card" onclick="showTab('calculators')">
+        <div class="icon">🧮</div>
+        <h3>Calculators</h3>
+        <p>Useful daily calculations</p>
     </div>
 
-  <div class="tool-card">
+    <div class="tool-card" onclick="showTab('text')">
+        <div class="icon">✍️</div>
+        <h3>Text Tools</h3>
+        <p>Smart text utilities</p>
+    </div>
+
+    <div class="tool-card" onclick="showTab('poster')">
+        <div class="icon">🎨</div>
+        <h3>Poster Maker</h3>
+        <p>Create posters and banners</p>
+    </div>
+
+    <div class="tool-card" onclick="showTab('ai')">
+        <div class="icon">🤖</div>
+        <h3>AI Tools</h3>
+        <p>Explore smart AI features</p>
+    </div>
+
+</div>
+
+</main><!-- CALCULATORS SECTION --><section class="calculator-section" id="calculators"><h2>Smart Calculators</h2>
+
+<div class="calculator-box">
+
+    <h3>🎂 Age Calculator</h3>
+
+    <label>Date of Birth</label>
+
+    <input type="date" id="dob">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <p id="ageResult"></p>
+
+</div>
+
+
+<div class="calculator-box">
+
+    <h3>📊 Percentage Calculator</h3>
+
+    <input type="number" id="obtained" placeholder="Obtained Marks">
+
+    <input type="number" id="total" placeholder="Total Marks">
+
+    <button onclick="calculatePercentage()">Calculate</button>
+
+    <p id="percentageResult"></p>
+
+</div>
+
+
+<div class="calculator-box">
+
+    <h3>🧾 GST Calculator</h3>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <input type="number" id="gstRate" placeholder="GST Rate (%)">
+
+    <button onclick="calculateGST()">Calculate GST</button>
+
+    <p id="gstResult"></p>
+
+</div>
+
+
+<div class="calculator-box">
+
+    <h3>🏦 EMI Calculator</h3>
+
+    <input type="number" id="loan" placeholder="Loan Amount (₹)">
+
+    <input type="number" id="interest" placeholder="Annual Interest Rate (%)">
+
+    <input type="number" id="years" placeholder="Loan Duration (Years)">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <p id="emiResult"></p>
+
+</div>
+
+</section><!-- PDF TOOLS SECTION --><section class="pdf-section" id="pdf-tools"><h2>📄 PDF Tools</h2>
+
+<p class="section-subtitle">All PDF Solutions in One Place</p>
+
+<div class="pdf-grid">
+
+    <div class="pdf-card">
+
+        <h3>📑 PDF Merge</h3>
+
+        <p>Combine multiple PDF files.</p>
+
+        <input type="file" id="mergeFiles" accept=".pdf" multiple>
+
+        <button onclick="mergePDF()">Merge PDF</button>
+
+        <p id="mergeResult"></p>
+
+    </div>
+
+
+    <div class="pdf-card">
+
+        <h3>✂️ PDF Split</h3>
+
+        <p>Extract pages from PDF.</p>
+
+        <input type="file" id="splitFile" accept=".pdf">
+
+        <input type="number" id="splitPage" placeholder="Enter page number">
+
+        <button onclick="splitPDF()">Split PDF</button>
+
+        <p id="splitResult"></p>
+
+    </div>
+
+
+    <div class="pdf-card">
+
+        <h3>📦 PDF Compress</h3>
+
+        <p>Reduce PDF file size.</p>
+
+        <input type="file" id="compressFile" accept=".pdf">
+
+        <button onclick="compressPDF()">Compress PDF</button>
+
+        <p id="compressResult"></p>
+
+    </div>
+
+
+    <div class="pdf-card">
+
+        <h3>🖼️ PDF to Image</h3>
+
+        <p>Convert PDF pages into images.</p>
+
+        <input type="file" id="pdfImageFile" accept=".pdf">
+
+        <button onclick="pdfToImage()">Convert to Image</button>
+
+        <p id="pdfImageResult"></p>
+
+    </div>
+
+
+    <div class="pdf-card">
+
+        <h3>📸 Image to PDF</h3>
+
+        <p>Convert photos into PDF.</p>
+
+        <input type="file" id="imageFiles" accept="image/*" multiple>
+
+        <button onclick="imageToPDF()">Create PDF</button>
+
+        <p id="imagePDFResult"></p>
+
+    </div>
+
+</div>
+
+</section><!-- FOOTER --><footer><p>© 2026 Smart Tools 360</p>
+
+<p>One App. All Digital Solutions.</p>
+
+</footer><!-- PHOTO TOOLS SECTION --><section id="photo-tools" class="photo-section" style="display:none;"><h2>📸 Photo Tools</h2>
+
+<p>अपनी फोटो को आसानी से एडिट करें।</p>
+
+
+<div class="tool-card">
+
+    <h3>📉 Photo Compressor</h3>
+
+    <p>फोटो चुनें और क्वालिटी निर्धारित करें।</p>
+
+    <input type="file" id="compressImage" accept="image/*">
+
+    <br><br>
+
+    <label>Photo Quality:</label>
+
+    <select id="compressQuality">
+
+        <option value="0.2">20%</option>
+        <option value="0.4">40%</option>
+        <option value="0.6" selected>60%</option>
+        <option value="0.8">80%</option>
+
+    </select>
+
+    <br><br>
+
+    <button onclick="compressPhoto()">Compress Photo</button>
+
+    <p id="compressStatus"></p>
+
+</div>
+
+
+<div class="tool-card">
+
+    <h3>📏 Photo Resizer</h3>
+
+    <p>फोटो की Width और Height बदलें।</p>
+
+    <input type="file" id="resizeImage" accept="image/*">
+
+    <br><br>
+
+    <label>Width (px):</label>
+
+    <input type="number" id="resizeWidth" placeholder="जैसे 800">
+
+    <br><br>
+
+    <label>Height (px):</label>
+
+    <input type="number" id="resizeHeight" placeholder="जैसे 600">
+
+    <br><br>
+
+    <label>
+
+        <input type="checkbox" id="keepRatio" checked>
+
+        Original Ratio बनाए रखें
+
+    </label>
+
+    <br><br>
+
+    <button onclick="resizePhoto()">Resize Photo</button>
+
+    <p id="resizeStatus"></p>
+
+</div>
+
+
+<div class="tool-card">
+
     <h3>✂️ Photo Cropper</h3>
 
     <p>फोटो चुनें और अपनी पसंद से Crop करें।</p>
@@ -251,11 +312,13 @@
     <label>Crop Ratio:</label>
 
     <select id="cropRatio">
+
         <option value="NaN">Free</option>
         <option value="1">1:1</option>
         <option value="0.75">3:4</option>
         <option value="1.333333">4:3</option>
         <option value="1.777778">16:9</option>
+
     </select>
 
     <br><br>
@@ -263,9 +326,12 @@
     <button onclick="cropPhoto()">Crop & Download</button>
 
     <p id="cropStatus"></p>
-</div>  
 
-   <div class="tool-card">
+</div>
+
+
+<div class="tool-card">
+
     <h3>🔄 Image Converter</h3>
 
     <p>फोटो को JPG, PNG या WEBP में बदलें।</p>
@@ -277,9 +343,11 @@
     <label>Select Format:</label>
 
     <select id="convertFormat">
+
         <option value="image/jpeg">JPG</option>
         <option value="image/png">PNG</option>
         <option value="image/webp">WEBP</option>
+
     </select>
 
     <br><br>
@@ -287,130 +355,149 @@
     <button onclick="convertImage()">Convert & Download</button>
 
     <p id="convertStatus"></p>
-</div> 
-</section> 
-    <!-- ABOUT SECTION -->
-<section class="about-section" id="about">
-    <h2>About Smart Tools 360</h2>
-    <p>One App. All Digital Solutions.</p>
-    <p>Your daily digital tools in one place.</p>
-</section>
-<button id="backButton" onclick="showTab('home')">
-    ⬅️ Back to Home
+
+</div>
+
+</section><!-- ABOUT SECTION --><section class="about-section" id="about"><h2>About Smart Tools 360</h2>
+
+<p>One App. All Digital Solutions.</p>
+
+<p>Your daily digital tools in one place.</p>
+
+</section><!-- BACK BUTTON --><button id="backButton" onclick="showTab('home')">⬅️ Back to Home
+
+</button><!-- PASSPORT PHOTO MAKER --><section id="passport-tools" style="display:none;"><h2>🪪 Passport Photo Maker</h2>
+
+<p>अपनी पासपोर्ट साइज फोटो बनाएं।</p>
+
+<div class="tool-card">
+
+    <h3>📷 फोटो चुनें</h3>
+
+    <input type="file" id="passportImage" accept="image/*">
+
+    <br><br>
+
+    <h3>📏 फोटो का साइज</h3>
+
+    <select id="passportSize">
+
+        <option value="3.5,4.5">India Passport (3.5 × 4.5 cm)</option>
+        <option value="2,2">2 × 2 inch</option>
+        <option value="3,4">3 × 4 cm</option>
+        <option value="4,6">4 × 6 cm</option>
+
+    </select>
+
+    <br><br>
+
+    <h3>🎨 बैकग्राउंड कलर</h3>
+
+    <select id="passportBg">
+
+        <option value="white">White</option>
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+
+    </select>
+
+    <br><br>
+
+    <h3>📄 शीट का साइज</h3>
+
+    <select id="passportSheet">
+
+        <option value="4x6">4 × 6 inch</option>
+        <option value="a4">A4 Sheet</option>
+        <option value="single">Single Photo</option>
+
+    </select>
+
+    <br><br>
+
+    <button onclick="makePassportPhoto()">
+
+        Create Passport Photo
+
+    </button>
+
+    <p id="passportStatus"></p>
+
+</div>
+
+</section><!-- QR TOOLS SECTION (PASSPORT से अलग) --><section id="qr-tools" style="display:none;"><h2>📱 QR Code Tools</h2>
+
+<p>अपना QR Code बनाएं और स्कैन करें।</p>
+
+
+<div class="tool-card">
+
+    <h3>🔳 QR Code Generator</h3>
+
+    <input
+        type="text"
+        id="qrText"
+        placeholder="नाम, मोबाइल नंबर या वेबसाइट लिखें"
+    >
+
+    <br><br>
+
+    <button onclick="generateQR()">
+
+        Generate QR Code
+
+    </button>
+
+    <div id="qrResult" style="margin:20px;"></div>
+
+    <button onclick="downloadQR()">
+
+        Download QR Code
+
+    </button>
+
+</div>
+
+
+<br>
+
+
+<div class="tool-card">
+
+    <h3>📷 QR Code Scanner</h3>
+
+    <div id="qr-reader" style="width:100%;"></div>
+
+    <h3 id="qrScanResult"></h3>
+
+    <button onclick="startQRScanner()">
+
+        Start Scanner
+
+    </button>
+
+    <button onclick="stopQRScanner()">
+
+        Stop Scanner
+
+    </button>
+
+</div>
+
+</section><!-- BOTTOM NAVIGATION --><nav class="bottom-nav"><button onclick="showTab('home')">
+    🏠<span>Home</span>
 </button>
- <!-- PASSPORT PHOTO MAKER -->
 
-<section id="passport-tools" style="display:none;">
+<button onclick="showTab('pdf')">
+    📄<span>PDF Tools</span>
+</button>
 
-    <h2>🪪 Passport Photo Maker</h2>
-    <p>अपनी पासपोर्ट साइज फोटो बनाएं।</p>
+<button onclick="showTab('calculators')">
+    🧮<span>Calculators</span>
+</button>
 
-    <div class="tool-card">
+<button onclick="showTab('about')">
+    👤<span>About</span>
+</button>
 
-        <h3>📷 फोटो चुनें</h3>
-        <input type="file" id="passportImage" accept="image/*">
-
-        <br><br>
-
-        <h3>📏 फोटो का साइज</h3>
-        <select id="passportSize">
-            <option value="3.5,4.5">India Passport (3.5 × 4.5 cm)</option>
-            <option value="2,2">2 × 2 inch</option>
-            <option value="3,4">3 × 4 cm</option>
-            <option value="4,6">4 × 6 cm</option>
-        </select>
-       <!-- QR TOOLS SECTION -->
-<section id="qr-tools" style="display:none;">
-
-    <h2>📱 QR Code Tools</h2>
-    <p>अपना QR Code बनाएं और स्कैन करें।</p>
-
-    <div class="tool-card">
-        <h3>🔳 QR Code Generator</h3>
-
-        <input
-            type="text"
-            id="qrText"
-            placeholder="नाम, मोबाइल नंबर या वेबसाइट लिखें"
-        >
-
-        <br><br>
-
-        <button onclick="generateQR()">
-            Generate QR Code
-        </button>
-
-        <div id="qrResult" style="margin:20px;"></div>
-
-        <button onclick="downloadQR()">
-            Download QR Code
-        </button>
-    </div>
-
-    <br>
-
-    <div class="tool-card">
-        <h3>📷 QR Code Scanner</h3>
-
-        <div id="qr-reader" style="width:100%;"></div>
-
-        <h3 id="qrScanResult"></h3>
-
-        <button onclick="startQRScanner()">
-            Start Scanner
-        </button>
-
-        <button onclick="stopQRScanner()">
-            Stop Scanner
-        </button>
-    </div>
-
-</section> 
-
-        <br><br>
-
-        <h3>🎨 बैकग्राउंड कलर</h3>
-        <select id="passportBg">
-            <option value="white">White</option>
-            <option value="blue">Blue</option>
-            <option value="red">Red</option>
-        </select>
-
-        <br><br>
-
-        <h3>📄 शीट का साइज</h3>
-        <select id="passportSheet">
-            <option value="4x6">4 × 6 inch</option>
-            <option value="a4">A4 Sheet</option>
-            <option value="single">Single Photo</option>
-        </select>
-
-        <br><br>
-
-        <button onclick="makePassportPhoto()">
-            Create Passport Photo
-        </button>
-
-        <p id="passportStatus"></p>
-
-    </div>
-
-</section>   
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-    <button onclick="showTab('home')">🏠<span>Home</span></button>
-    <button onclick="showTab('pdf')">📄<span>PDF Tools</span></button>
-    <button onclick="showTab('calculators')">🧮<span>Calculators</span></button>
-    <button onclick="showTab('about')">👤<span>About</span></button>
-</nav>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>  
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
- <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>  
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<script src="https://unpkg.com/html5-qrcode"></script>  
-    <script src="script.js"></script>
-</body>
-</html>
+</nav><!-- JAVASCRIPT LIBRARIES --><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script><script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://unpkg.com/html5-qrcode"></script><script src="script.js"></script></body></html>
