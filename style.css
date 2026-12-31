@@ -328,3 +328,17 @@ body {
     margin: 12px 0;
     color: #68778d;
 }
+/* BACK TO HOME BUTTON */
+
+#backButton {
+    display: none;
+    background: #1455c0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 15px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
