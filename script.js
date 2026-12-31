@@ -791,7 +791,7 @@ function makePassportPhoto() {
             ctx.fillStyle = colors[bg];
             ctx.fillRect(0, 0, sheetWidth, sheetHeight);
 
-            const gap = 25;
+        const gap = sheet === "single" ? 0 : 25;    
             const columns = Math.max(
                 1,
                 Math.floor((sheetWidth + gap) / (width + gap))
