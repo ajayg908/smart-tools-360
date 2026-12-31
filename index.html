@@ -113,6 +113,56 @@
         <p id="emiResult"></p>
     </div>
 </section>
+  <section class="pdf-section" id="pdf-tools">
+
+    <h2>📄 PDF Tools</h2>
+    <p class="section-subtitle">All PDF Solutions in One Place</p>
+
+    <div class="pdf-grid">
+
+        <div class="pdf-card">
+            <h3>📑 PDF Merge</h3>
+            <p>Combine multiple PDF files.</p>
+            <input type="file" id="mergeFiles" accept=".pdf" multiple>
+            <button onclick="mergePDF()">Merge PDF</button>
+            <p id="mergeResult"></p>
+        </div>
+
+        <div class="pdf-card">
+            <h3>✂️ PDF Split</h3>
+            <p>Extract pages from PDF.</p>
+            <input type="file" id="splitFile" accept=".pdf">
+            <input type="number" id="splitPage" placeholder="Enter page number">
+            <button onclick="splitPDF()">Split PDF</button>
+            <p id="splitResult"></p>
+        </div>
+
+        <div class="pdf-card">
+            <h3>📦 PDF Compress</h3>
+            <p>Reduce PDF file size.</p>
+            <input type="file" id="compressFile" accept=".pdf">
+            <button onclick="compressPDF()">Compress PDF</button>
+            <p id="compressResult"></p>
+        </div>
+
+        <div class="pdf-card">
+            <h3>🖼️ PDF to Image</h3>
+            <p>Convert PDF pages into images.</p>
+            <input type="file" id="pdfImageFile" accept=".pdf">
+            <button onclick="pdfToImage()">Convert to Image</button>
+            <p id="pdfImageResult"></p>
+        </div>
+
+        <div class="pdf-card">
+            <h3>📸 Image to PDF</h3>
+            <p>Convert photos into PDF.</p>
+            <input type="file" id="imageFiles" accept="image/*" multiple>
+            <button onclick="imageToPDF()">Create PDF</button>
+            <p id="imagePDFResult"></p>
+        </div>
+
+    </div>
+</section>  
 <footer>
     <p>© 2026 Smart Tools 360</p>
     <p>One App. All Digital Solutions.</p>
