@@ -1495,7 +1495,108 @@ async function stopQRScanner() {
         }
     }
 }
+// =====================================
+// TEXT TOOLS
+// =====================================
 
+const textInput = document.getElementById("textInput");
+
+if (textInput) {
+textInput.addEventListener("input", updateTextStats);
+}
+
+function updateTextStats() {
+const text = document.getElementById("textInput").value;
+const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+const characters = text.length;
+
+document.getElementById("textStats").innerText =
+    "Words: " + words + " | Characters: " + characters;
+
+}
+
+function convertUppercase() {
+const input = document.getElementById("textInput");
+input.value = input.value.toUpperCase();
+updateTextStats();
+}
+
+function convertLowercase() {
+const input = document.getElementById("textInput");
+input.value = input.value.toLowerCase();
+updateTextStats();
+}
+
+function removeExtraSpaces() {
+const input = document.getElementById("textInput");
+input.value = input.value.trim().replace(/\s+/g, " ");
+updateTextStats();
+}
+
+function clearText() {
+document.getElementById("textInput").value = "";
+updateTextStats();
+}
+
+function downloadTextPDF() {
+const text = document.getElementById("textInput").value.trim();
+
+if (!text) {
+    alert("पहले कुछ टेक्स्ट लिखें!");
+    return;
+}
+
+if (typeof PDFLib === "undefined") {
+    alert("PDF Library लोड नहीं हुई। पेज Refresh करें।");
+    return;
+}
+
+createTextPDF(text);
+
+}
+
+async function createTextPDF(text) {
+try {
+const pdfDoc = await PDFLib.PDFDocument.create();
+const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+const page = pdfDoc.addPage([595, 842]);
+
+    const lines = text.split("\n");
+    let y = 800;
+
+    for (const line of lines) {
+        if (y < 40) {
+            alert("टेक्स्ट बहुत लंबा है। अभी केवल एक PDF पेज बनाया जाएगा।");
+            break;
+        }
+
+        page.drawText(line.substring(0, 100), {
+            x: 40,
+            y: y,
+            size: 12,
+            font: font
+        });
+
+        y -= 20;
+    }
+
+    const pdfBytes = await pdfDoc.save();
+    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Smart-Tools-Text.pdf";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+} catch (error) {
+    alert("PDF बनाने में समस्या आई।");
+    console.error(error);
+}
+
+}
 // =====================================
 // END OF SMART TOOLS 360 SCRIPT
 // =====================================
