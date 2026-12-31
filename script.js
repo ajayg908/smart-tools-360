@@ -359,6 +359,7 @@ async function imageToPDF() {
 // BOTTOM NAVIGATION
 
 function showTab(tab) {
+const passportSection = document.getElementById("passport-tools");    
  localStorage.setItem("smartToolsTab", tab);   
 const backButton = document.getElementById("backButton");
 
