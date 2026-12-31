@@ -1,14 +1,26 @@
+/* =====================================
+   SMART TOOLS 360 - COMPLETE CSS
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f3f6fc;
     color: #172b4d;
+    padding-bottom: 85px;
+    line-height: 1.5;
 }
+
+/* HEADER */
 
 .header {
     background: #1455c0;
@@ -39,6 +51,8 @@ body {
     font-weight: bold;
 }
 
+/* HERO */
+
 .hero {
     background: linear-gradient(135deg, #1455c0, #3988ef);
     color: white;
@@ -66,6 +80,8 @@ body {
     font-size: 15px;
 }
 
+/* MAIN CONTAINER */
+
 .container {
     max-width: 1100px;
     margin: auto;
@@ -76,6 +92,8 @@ body {
     margin-bottom: 25px;
     font-size: 25px;
 }
+
+/* TOOL CARDS */
 
 .tools-grid {
     display: grid;
@@ -90,6 +108,7 @@ body {
     border-radius: 16px;
     box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     transition: 0.3s;
+    cursor: pointer;
 }
 
 .tool-card:hover {
@@ -113,38 +132,30 @@ body {
     color: #68778d;
 }
 
-footer {
-    background: #102d58;
-    color: white;
-    text-align: center;
-    padding: 25px 10px;
-    line-height: 1.8;
-    margin-top: 25px;
-}
+/* COMMON SECTIONS */
 
-@media (min-width: 700px) {
-    .tools-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-}
-/* SMART CALCULATORS */
-
-.calculator-section {
+.calculator-section,
+.pdf-section {
     max-width: 1100px;
     margin: auto;
     padding: 35px 18px;
 }
 
-.calculator-section > h2 {
+.calculator-section > h2,
+.pdf-section h2 {
     text-align: center;
+    color: #1455c0;
     font-size: 27px;
     margin-bottom: 25px;
-    color: #1455c0;
 }
+
+.section-subtitle {
+    text-align: center;
+    color: #68778d;
+    margin-bottom: 25px;
+}
+
+/* CALCULATORS */
 
 .calculator-box {
     background: white;
@@ -160,31 +171,6 @@ footer {
     margin-bottom: 18px;
 }
 
-.calculator-box input {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    margin: 12px 0;
-    border: 1px solid #d5ddeb;
-    border-radius: 10px;
-    font-size: 16px;
-}
-
-.calculator-box button {
-    background: #1455c0;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.calculator-box button:hover {
-    background: #0d397f;
-}
-
 .calculator-box p {
     margin-top: 18px;
     padding: 12px;
@@ -196,37 +182,7 @@ footer {
     overflow-wrap: anywhere;
 }
 
-@media (min-width: 700px) {
-    .calculator-section {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-
-    .calculator-section > h2 {
-        grid-column: 1 / -1;
-    }
-}
-/* PDF TOOLS DESIGN */
-
-.pdf-section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 35px 18px;
-}
-
-.pdf-section h2 {
-    text-align: center;
-    color: #1455c0;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.section-subtitle {
-    text-align: center;
-    color: #68778d;
-    margin-bottom: 25px;
-}
+/* PDF TOOLS */
 
 .pdf-grid {
     display: grid;
@@ -254,32 +210,198 @@ footer {
     line-height: 1.5;
 }
 
-.pdf-card input {
-    width: 100%;
-    margin: 10px 0;
-    font-size: 13px;
+/* INPUTS AND SELECTS */
+
+input,
+select,
+textarea {
+    font-family: Arial, sans-serif;
+    max-width: 100%;
 }
 
-.pdf-card button {
+.calculator-box input,
+.pdf-card input,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
     width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d5ddeb;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #172b4d;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3988ef;
+    box-shadow: 0 0 0 3px rgba(57,136,239,0.12);
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(135deg, #4776E6, #8E54E9);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.calculator-box button,
+.pdf-card button {
+    background: #1455c0;
+}
+
+.calculator-box button:hover,
+.pdf-card button:hover {
+    background: #0d397f;
+}
+
+/* PHOTO AND PASSPORT TOOLS */
+
+#photo-tools,
+#passport-tools,
+#qr-tools,
+#text-tools {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+#photo-tools h2,
+#passport-tools h2,
+#qr-tools h2,
+#text-tools h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+#photo-tools h3,
+#passport-tools h3,
+#qr-tools h3,
+#text-tools h3 {
+    color: #1455c0;
+    margin: 15px 0;
+}
+
+#photo-tools canvas,
+#passport-tools canvas,
+#qr-tools canvas,
+#qr-tools img {
+    max-width: 100%;
+    height: auto;
+}
+
+#photo-tools > div,
+#passport-tools > div,
+#qr-tools > div,
+#text-tools > div {
+    margin-bottom: 20px;
+}
+
+/* TEXT TOOLS */
+
+#textInput {
+    width: 100%;
+    min-height: 220px;
+    padding: 15px;
+    border: 1px solid #d5ddeb;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.7;
+    background: white;
+}
+
+#textStats {
+    background: #edf4ff;
+    color: #1455c0;
     padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+#text-tools button {
+    margin: 5px 3px;
+}
+
+/* ABOUT */
+
+.about-section {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    min-height: 70vh;
+}
+
+.about-section h2 {
+    color: #1455c0;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    margin: 12px 0;
+    color: #68778d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102d58;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+/* BACK BUTTON */
+
+#backButton {
+    display: none;
     background: #1455c0;
     color: white;
     border: none;
-    border-radius: 9px;
+    padding: 12px 20px;
+    margin: 15px;
+    border-radius: 25px;
+    font-size: 15px;
     font-weight: bold;
+    cursor: pointer;
 }
 
-@media (min-width: 700px) {
-    .pdf-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
 /* BOTTOM NAVIGATION */
-
-body {
-    padding-bottom: 85px;
-}
 
 .bottom-nav {
     position: fixed;
@@ -305,6 +427,13 @@ body {
     align-items: center;
     gap: 4px;
     cursor: pointer;
+    box-shadow: none;
+    padding: 5px 12px;
+}
+
+.bottom-nav button:hover {
+    background: #edf4ff;
+    transform: none;
 }
 
 .bottom-nav button span {
@@ -312,56 +441,62 @@ body {
     font-weight: bold;
 }
 
-.about-section {
-    display: none;
-    text-align: center;
-    padding: 60px 20px;
-    min-height: 70vh;
+/* RESPONSIVE DESIGN */
+
+@media (min-width: 700px) {
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .calculator-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .calculator-section > h2 {
+        grid-column: 1 / -1;
+    }
+
+    .pdf-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
-.about-section h2 {
-    color: #1455c0;
-    margin-bottom: 20px;
-}
+@media (max-width: 420px) {
+    .logo {
+        font-size: 20px;
+    }
 
-.about-section p {
-    margin: 12px 0;
-    color: #68778d;
-}
-/* BACK TO HOME BUTTON */
+    .hero {
+        padding: 40px 12px;
+    }
 
-#backButton {
-    display: none;
-    background: #1455c0;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    margin: 15px;
-    border-radius: 25px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-/* COLORFUL BUTTON DESIGN */
+    .hero h1 {
+        font-size: 25px;
+    }
 
-button {
-    background: linear-gradient(135deg, #4776E6, #8E54E9);
-    color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
-    transition: 0.3s ease;
-}
+    .hero p {
+        font-size: 15px;
+    }
 
-button:hover {
-    background: linear-gradient(135deg, #11998e, #38ef7d);
-    transform: translateY(-2px);
-}
+    .calculator-box {
+        padding: 18px;
+    }
 
-button:active {
-    transform: scale(0.96);
+    .pdf-grid {
+        gap: 10px;
+    }
+
+    .pdf-card {
+        padding: 15px 10px;
+    }
+
+    .bottom-nav button {
+        padding: 5px 8px;
+    }
 }
