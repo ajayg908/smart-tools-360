@@ -3,7 +3,10 @@
 // =====================================
 
 
+// =====================================
 // SEARCH TOOLS
+// =====================================
+
 const searchBox = document.querySelector(".hero input");
 
 if (searchBox) {
@@ -1011,19 +1014,15 @@ function convertImage() {
 
 
 // =====================================
-// PASSPORT PHOTO MAKER
+// AI PASSPORT PHOTO MAKER
 // =====================================
 
 async function makePassportPhoto() {
 
     const input = document.getElementById("passportImage");
-
     const size = document.getElementById("passportSize").value;
-
     const sheet = document.getElementById("passportSheet").value;
-
     const bg = document.getElementById("passportBg").value;
-
     const status = document.getElementById("passportStatus");
 
     if (!input.files.length) {
@@ -1031,9 +1030,15 @@ async function makePassportPhoto() {
         return;
     }
 
-    status.innerText = "फोटो तैयार हो रही है...";
+    if (typeof SelfieSegmentation === "undefined") {
+        status.innerText = "AI लाइब्रेरी लोड नहीं हुई। पेज Refresh करें।";
+        return;
+    }
+
+    status.innerText = "AI से फोटो तैयार हो रही है, कृपया प्रतीक्षा करें...";
 
     let imageUrl = null;
+    let segmentation = null;
 
     try {
 
@@ -1053,14 +1058,10 @@ async function makePassportPhoto() {
                 throw new Error("HEIC converter लोड नहीं हुआ।");
             }
 
-            let converted = await heic2any({
-
+            const converted = await heic2any({
                 blob: file,
-
                 toType: "image/jpeg",
-
                 quality: 0.95
-
             });
 
             file = Array.isArray(converted) ? converted[0] : converted;
@@ -1071,406 +1072,288 @@ async function makePassportPhoto() {
 
         const img = new Image();
 
-        img.onload = function () {
+        await new Promise((resolve, reject) => {
 
-            try {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = imageUrl;
 
-                // PROCESSING IMAGE
+        });
 
-                const work = document.createElement("canvas");
+        // AI SEGMENTATION
 
-                const factor = Math.min(
-                    1,
-                    1200 / Math.max(img.width, img.height)
-                );
+        segmentation = new SelfieSegmentation({
 
-                work.width = Math.max(1, Math.round(img.width * factor));
+            locateFile: (file) =>
+                `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
 
-                work.height = Math.max(1, Math.round(img.height * factor));
+        });
 
-                const wctx = work.getContext("2d");
+        segmentation.setOptions({
+            modelSelection: 0
+        });
 
-                wctx.drawImage(
-                    img,
-                    0,
-                    0,
-                    work.width,
-                    work.height
-                );
+        const results = await new Promise((resolve, reject) => {
 
-                const imageData = wctx.getImageData(
-                    0,
-                    0,
-                    work.width,
-                    work.height
-                );
+            const timer = setTimeout(() => {
+                reject(new Error("AI प्रोसेसिंग में समय लग रहा है।"));
+            }, 60000);
 
-                const data = imageData.data;
+            segmentation.onResults((result) => {
+                clearTimeout(timer);
+                resolve(result);
+            });
 
-                const w = work.width;
+            segmentation.send({
+                image: img
+            }).catch(reject);
 
-                const h = work.height;
+        });
 
-                const total = w * h;
+        if (!results.segmentationMask) {
+            throw new Error("AI व्यक्ति की पहचान नहीं कर पाया।");
+        }
 
+        // IMAGE DIMENSIONS
 
-                // SAMPLE BACKGROUND FROM FOUR CORNERS
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
 
-                const corners = [
-                    0,
-                    w - 1,
-                    (h - 1) * w,
-                    h * w - 1
-                ];
+        // CREATE PERSON MASK
 
-                const reference = [0, 0, 0];
+        const personCanvas = document.createElement("canvas");
 
-                corners.forEach(i => {
+        personCanvas.width = w;
+        personCanvas.height = h;
 
-                    reference[0] += data[i * 4] / 4;
+        const personCtx = personCanvas.getContext("2d");
 
-                    reference[1] += data[i * 4 + 1] / 4;
+        personCtx.drawImage(img, 0, 0, w, h);
 
-                    reference[2] += data[i * 4 + 2] / 4;
+        personCtx.globalCompositeOperation = "destination-in";
 
-                });
+        personCtx.drawImage(
+            results.segmentationMask,
+            0,
+            0,
+            w,
+            h
+        );
 
+        personCtx.globalCompositeOperation = "source-over";
 
-                // TARGET BACKGROUND COLORS
+        // TARGET BACKGROUND COLORS
 
-                const colors = {
+        const colors = {
 
-                    white: [255, 255, 255],
+            white: "#ffffff",
+            blue: "#4682dc",
+            red: "#e64646"
 
-                    blue: [70, 150, 235],
+        };
 
-                    red: [230, 70, 70]
+        const targetColor = colors[bg] || "#ffffff";
 
-                };
+        // PHOTO SIZE
 
-                const target = colors[bg] || colors.white;
+        let width;
+        let height;
 
+        if (size === "3.5,4.5") {
 
-                // BACKGROUND FLOOD FILL
+            width = 413;
+            height = 531;
 
-                const visited = new Uint8Array(total);
+        } else if (size === "2,2") {
 
-                const queue = new Int32Array(total);
+            width = 600;
+            height = 600;
 
-                let head = 0;
+        } else if (size === "3,4") {
 
-                let tail = 0;
+            width = 354;
+            height = 472;
 
+        } else {
 
-                function addPixel(i) {
+            width = 472;
+            height = 709;
 
-                    if (
-                        i < 0 ||
-                        i >= total ||
-                        visited[i]
-                    ) {
-                        return;
-                    }
+        }
 
-                    const p = i * 4;
+        // SHEET SIZE
 
-                    const r = data[p];
+        let sheetWidth;
+        let sheetHeight;
 
-                    const g = data[p + 1];
+        if (sheet === "4x6") {
 
-                    const b = data[p + 2];
+            sheetWidth = 1200;
+            sheetHeight = 1800;
 
-                    const dr = r - reference[0];
+        } else if (sheet === "a4") {
 
-                    const dg = g - reference[1];
+            sheetWidth = 2480;
+            sheetHeight = 3508;
 
-                    const db = b - reference[2];
+        } else {
 
-                    const distance = Math.sqrt(
-                        dr * dr +
-                        dg * dg +
-                        db * db
-                    );
+            sheetWidth = width;
+            sheetHeight = height;
 
-                    if (distance < 85) {
+        }
 
-                        visited[i] = 1;
+        // CREATE OUTPUT CANVAS
 
-                        queue[tail++] = i;
+        const canvas = document.createElement("canvas");
 
-                    }
+        canvas.width = sheetWidth;
+        canvas.height = sheetHeight;
 
-                }
+        const ctx = canvas.getContext("2d");
 
+        ctx.fillStyle = "#ffffff";
 
-                // START FROM EDGES
+        ctx.fillRect(
+            0,
+            0,
+            sheetWidth,
+            sheetHeight
+        );
 
-                for (let x = 0; x < w; x++) {
+        // PHOTO GAP AND LAYOUT
 
-                    addPixel(x);
+        const gap = sheet === "single" ? 0 : 25;
 
-                    addPixel((h - 1) * w + x);
+        const columns = sheet === "single" ? 1 :
+            Math.max(
+                1,
+                Math.floor(
+                    (sheetWidth + gap) / (width + gap)
+                )
+            );
 
-                }
+        const rows = sheet === "single" ? 1 :
+            Math.max(
+                1,
+                Math.floor(
+                    (sheetHeight + gap) / (height + gap)
+                )
+            );
 
-                for (let y = 0; y < h; y++) {
+        const totalWidth =
+            columns * width + (columns - 1) * gap;
 
-                    addPixel(y * w);
+        const totalHeight =
+            rows * height + (rows - 1) * gap;
 
-                    addPixel(y * w + w - 1);
+        const startX = Math.floor(
+            (sheetWidth - totalWidth) / 2
+        );
 
-                }
+        const startY = Math.floor(
+            (sheetHeight - totalHeight) / 2
+        );
 
+        // DRAW EACH PHOTO
 
-                // REPLACE BACKGROUND
+        for (let row = 0; row < rows; row++) {
 
-                while (head < tail) {
+            for (let col = 0; col < columns; col++) {
 
-                    const i = queue[head++];
+                const x = startX + col * (width + gap);
+                const y = startY + row * (height + gap);
 
-                    const p = i * 4;
+                // BACKGROUND COLOR
 
-                    data[p] = target[0];
-
-                    data[p + 1] = target[1];
-
-                    data[p + 2] = target[2];
-
-                    const x = i % w;
-
-                    const y = Math.floor(i / w);
-
-                    if (x > 0) addPixel(i - 1);
-
-                    if (x < w - 1) addPixel(i + 1);
-
-                    if (y > 0) addPixel(i - w);
-
-                    if (y < h - 1) addPixel(i + w);
-
-                }
-
-
-                wctx.putImageData(imageData, 0, 0);
-
-
-                // PHOTO SIZE
-
-                let width, height;
-
-                if (size === "3.5,4.5") {
-
-                    width = 413;
-
-                    height = 531;
-
-                } else if (size === "2,2") {
-
-                    width = 600;
-
-                    height = 600;
-
-                } else if (size === "3,4") {
-
-                    width = 354;
-
-                    height = 472;
-
-                } else {
-
-                    width = 472;
-
-                    height = 709;
-
-                }
-
-
-                // SHEET SIZE
-
-                let sheetWidth, sheetHeight;
-
-                if (sheet === "4x6") {
-
-                    sheetWidth = 1200;
-
-                    sheetHeight = 1800;
-
-                } else if (sheet === "a4") {
-
-                    sheetWidth = 2480;
-
-                    sheetHeight = 3508;
-
-                } else {
-
-                    sheetWidth = width;
-
-                    sheetHeight = height;
-
-                }
-
-
-                const canvas = document.createElement("canvas");
-
-                canvas.width = sheetWidth;
-
-                canvas.height = sheetHeight;
-
-                const ctx = canvas.getContext("2d");
-
-                ctx.fillStyle = "#ffffff";
+                ctx.fillStyle = targetColor;
 
                 ctx.fillRect(
-                    0,
-                    0,
-                    sheetWidth,
-                    sheetHeight
+                    x,
+                    y,
+                    width,
+                    height
                 );
 
+                // FIT IMAGE
 
-                // PHOTO GAP
-
-                const gap = sheet === "single" ? 0 : 25;
-
-                const columns = sheet === "single" ? 1 :
-                    Math.max(
-                        1,
-                        Math.floor(
-                            (sheetWidth + gap) / (width + gap)
-                        )
-                    );
-
-                const rows = sheet === "single" ? 1 :
-                    Math.max(
-                        1,
-                        Math.floor(
-                            (sheetHeight + gap) / (height + gap)
-                        )
-                    );
-
-
-                const totalWidth =
-                    columns * width + (columns - 1) * gap;
-
-                const totalHeight =
-                    rows * height + (rows - 1) * gap;
-
-
-                const startX = Math.floor(
-                    (sheetWidth - totalWidth) / 2
+                const scale = Math.max(
+                    width / w,
+                    height / h
                 );
 
-                const startY = Math.floor(
-                    (sheetHeight - totalHeight) / 2
+                const sw = width / scale;
+                const sh = height / scale;
+
+                const sx = (w - sw) / 2;
+                const sy = (h - sh) / 2;
+
+                // DRAW PERSON WITH TRANSPARENT BACKGROUND
+
+                ctx.drawImage(
+                    personCanvas,
+                    sx,
+                    sy,
+                    sw,
+                    sh,
+                    x,
+                    y,
+                    width,
+                    height
                 );
-
-
-                // DRAW PHOTOS
-
-                for (let row = 0; row < rows; row++) {
-
-                    for (let col = 0; col < columns; col++) {
-
-                        const x = startX + col * (width + gap);
-
-                        const y = startY + row * (height + gap);
-
-
-                        // FIT PHOTO
-
-                        const scale = Math.max(
-                            width / work.width,
-                            height / work.height
-                        );
-
-                        const sw = width / scale;
-
-                        const sh = height / scale;
-
-                        const sx = (work.width - sw) / 2;
-
-                        const sy = (work.height - sh) / 2;
-
-
-                        ctx.drawImage(
-                            work,
-                            sx,
-                            sy,
-                            sw,
-                            sh,
-                            x,
-                            y,
-                            width,
-                            height
-                        );
-
-                    }
-
-                }
-
-
-                // DOWNLOAD PHOTO
-
-                canvas.toBlob(function (blob) {
-
-                    URL.revokeObjectURL(imageUrl);
-
-                    if (!blob) {
-
-                        status.innerText = "फोटो तैयार नहीं हुई!";
-
-                        return;
-
-                    }
-
-                    const url = URL.createObjectURL(blob);
-
-                    const link = document.createElement("a");
-
-                    link.href = url;
-
-                    link.download = "passport-photo.jpg";
-
-                    link.click();
-
-                    setTimeout(() => URL.revokeObjectURL(url), 3000);
-
-                    status.innerText = "फोटो तैयार हो गई!";
-
-                }, "image/jpeg", 0.95);
-
-            } catch (error) {
-
-                URL.revokeObjectURL(imageUrl);
-
-                console.error(error);
-
-                status.innerText = "फोटो तैयार करने में समस्या हुई।";
 
             }
 
-        };
+        }
 
+        // DOWNLOAD JPG
 
-        img.onerror = function () {
+        const blob = await new Promise(resolve => {
 
-            URL.revokeObjectURL(imageUrl);
+            canvas.toBlob(
+                resolve,
+                "image/jpeg",
+                0.95
+            );
 
-            status.innerText = "फोटो खुल नहीं सकी!";
+        });
 
-        };
+        if (!blob) {
+            throw new Error("फोटो डाउनलोड तैयार नहीं हुई।");
+        }
 
-        img.src = imageUrl;
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "passport-photo.jpg";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 3000);
+
+        status.innerText = "आपकी पासपोर्ट फोटो तैयार हो गई!";
 
     } catch (error) {
+
+        console.error(error);
+
+        status.innerText = "फोटो तैयार नहीं हुई: " + error.message;
+
+    } finally {
 
         if (imageUrl) {
             URL.revokeObjectURL(imageUrl);
         }
 
-        console.error(error);
-
-        status.innerText = "Error: " + error.message;
+        if (segmentation && segmentation.close) {
+            segmentation.close();
+        }
 
     }
 
