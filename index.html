@@ -175,10 +175,28 @@
     <p>अपनी फोटो को आसानी से एडिट करें।</p>
 
     <div class="tool-card">
-        <h3>📉 Photo Compressor</h3>
-        <p>फोटो का साइज कम करें।</p>
-        <input type="file" accept="image/*">
-        <button>Compress Photo</button>
+      <h3>📉 Photo Compressor</h3>
+
+<p>फोटो चुनें और क्वालिटी निर्धारित करें।</p>
+
+<input type="file" id="compressImage" accept="image/*">
+
+<br><br>
+
+<label>Photo Quality:</label>
+
+<select id="compressQuality">
+    <option value="0.2">20%</option>
+    <option value="0.4">40%</option>
+    <option value="0.6" selected>60%</option>
+    <option value="0.8">80%</option>
+</select>
+
+<br><br>
+
+<button onclick="compressPhoto()">Compress Photo</button>
+
+<p id="compressStatus"></p>  
     </div>
 
     <div class="tool-card">
