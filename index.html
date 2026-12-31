@@ -484,7 +484,28 @@
 
 </div>
 
-</section><!-- BOTTOM NAVIGATION --><nav class="bottom-nav"><button onclick="showTab('home')">
+</section>
+ <!-- TEXT TOOLS SECTION --><section id="text-tools" style="display:none;"><h2>✍️ Text Tools</h2>
+<p>अपने टेक्स्ट को आसानी से लिखें और एडिट करें।</p>
+
+<div class="tool-card">
+
+    <h3>📝 Text Editor</h3>
+
+    <textarea id="textInput" rows="8" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें..." style="width:100%; padding:12px; box-sizing:border-box;"></textarea>
+
+    <p id="textStats">Words: 0 | Characters: 0</p>
+
+    <button onclick="convertUppercase()">UPPERCASE</button>
+    <button onclick="convertLowercase()">lowercase</button>
+    <button onclick="removeExtraSpaces()">Remove Extra Spaces</button>
+    <button onclick="clearText()">Clear Text</button>
+    <button onclick="downloadTextPDF()">Download PDF</button>
+
+</div>
+
+</section> 
+    <!-- BOTTOM NAVIGATION --><nav class="bottom-nav"><button onclick="showTab('home')">
     🏠<span>Home</span>
 </button>
 
