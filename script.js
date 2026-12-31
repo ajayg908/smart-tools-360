@@ -360,7 +360,8 @@ async function imageToPDF() {
 
 function showTab(tab) {
 const passportSection = document.getElementById("passport-tools");    
- localStorage.setItem("smartToolsTab", tab);   
+ passportSection.style.display = "none";
+    localStorage.setItem("smartToolsTab", tab);   
 const backButton = document.getElementById("backButton");
 
 backButton.style.display = tab === "home" ? "none" : "inline-block";
