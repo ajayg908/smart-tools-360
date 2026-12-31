@@ -207,3 +207,71 @@ footer {
         grid-column: 1 / -1;
     }
 }
+/* PDF TOOLS DESIGN */
+
+.pdf-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.pdf-section h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #68778d;
+    margin-bottom: 25px;
+}
+
+.pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.pdf-card {
+    background: white;
+    padding: 20px 12px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.pdf-card h3 {
+    color: #1455c0;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.pdf-card p {
+    color: #68778d;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.pdf-card input {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.pdf-card button {
+    width: 100%;
+    padding: 12px;
+    background: #1455c0;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+@media (min-width: 700px) {
+    .pdf-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
