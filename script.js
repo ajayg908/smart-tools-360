@@ -359,6 +359,7 @@ async function imageToPDF() {
 // BOTTOM NAVIGATION
 
 function showTab(tab) {
+ localStorage.setItem("smartToolsTab", tab);   
 const backButton = document.getElementById("backButton");
 
 backButton.style.display = tab === "home" ? "none" : "inline-block";
@@ -410,7 +411,8 @@ backButton.style.display = tab === "home" ? "none" : "inline-block";
 }
 
 // Open Home by default
-showTab("home");
+const savedTab = localStorage.getItem("smartToolsTab") || "home";
+showTab(savedTab);
 // PHOTO COMPRESSOR
 
 function compressPhoto() {
