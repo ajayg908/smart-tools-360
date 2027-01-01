@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Document Maker - Smart Tools 360</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #f3f6fc; color: #172b4d; padding-bottom: 40px; }
+
+  .header {
+    background: #1455c0; color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header h1 { font-size: 19px; }
+  .back-btn {
+    background: #fff; color: #1455c0; border: none; padding: 8px 14px;
+    border-radius: 20px; font-weight: bold; font-size: 14px; text-decoration: none;
+  }
+
+  .container { max-width: 800px; margin: auto; padding: 16px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 18px;
+    margin-bottom: 16px; box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .card h3 { color: #1455c0; margin-bottom: 10px; font-size: 18px; }
+
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  button {
+    width: 100%; border: none; border-radius: 10px; padding: 13px 12px;
+    font-size: 16px; font-weight: bold; color: #fff; cursor: pointer;
+    background: #1455c0;
+  }
+  .btn-green { background: #16a34a; }
+  .btn-orange { background: #d97706; }
+  .btn-gray { background: #475569; }
+  .btn-red { background: #dc2626; }
+
+  input[type="text"], select {
+    width: 100%; padding: 12px; margin: 8px 0 12px;
+    border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff;
+  }
+
+  .pages-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 12px; margin-top: 12px;
+  }
+  .page-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px;
+    text-align: center;
+  }
+  .page-card img { width: 100%; height: 140px; object-fit: contain; background: #e2e8f0; border-radius: 6px; }
+  .page-card .p-title { font-size: 13px; font-weight: bold; margin: 6px 0; }
+  .page-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .page-actions button { padding: 6px; font-size: 13px; border-radius: 6px; }
+
+  /* FULLSCREEN CAMERA */
+  #cameraView {
+    display: none; position: fixed; inset: 0; background: #000;
+    z-index: 1000; flex-direction: column; justify-content: space-between;
+  }
+  #video { width: 100%; height: 100%; object-fit: cover; }
+  .cam-top {
+    position: absolute; top: 16px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; z-index: 1010;
+  }
+  .cam-top button {
+    width: 56px; height: 56px; border-radius: 50%; padding: 0;
+    font-size: 24px; background: rgba(0,0,0,0.7); border: 2px solid #fff;
+  }
+  .cam-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px 28px;
+    display: flex; justify-content: space-evenly; align-items: center;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85)); z-index: 1010;
+  }
+  .cam-bottom .side-btn {
+    width: 68px; height: 68px; border-radius: 50%; padding: 0;
+    font-size: 30px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
+  }
+  .cam-bottom .shutter {
+    width: 90px; height: 90px; border-radius: 50%; padding: 0;
+    font-size: 38px; background: #1455c0; border: 6px solid #fff;
+  }
+
+  /* FULLSCREEN PREVIEW & CROP */
+  #previewModal {
+    display: none; position: fixed; inset: 0; background: #0d1520;
+    color: #fff; z-index: 2000; flex-direction: column; padding: 10px;
+  }
+  .prev-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 4px 10px; font-size: 18px; font-weight: bold; flex-shrink: 0;
+  }
+  .prev-header button { width: 44px; height: 44px; border-radius: 50%; padding: 0; font-size: 20px; }
+  .prev-image-box {
+    flex: 1 1 0; min-height: 200px; background: #000; border-radius: 10px;
+    overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .prev-image-box img { max-width: 100%; max-height: 100%; display: block; }
+
+  .zoom-bar {
+    display: none; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .zoom-bar button { padding: 10px; font-size: 16px; background: #334155; }
+
+  .tools-bar, .crop-bar, .action-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .crop-bar { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📑 Document Maker</h1>
+  <a href="index.html#home" class="back-btn">← Home</a>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>📸 दस्तावेज की फोटो लें</h3>
+    <div class="btn-row">
+      <button onclick="openCamera()">📷 Open Camera</button>
+      <button class="btn-gray" onclick="document.getElementById('galleryInput').click()">🖼️ Gallery</button>
+    </div>
+    <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+  </div>
+
+  <div class="card">
+    <h3>📄 आपके पेज (<span id="pageCount">0</span>)</h3>
+    <div id="pagesGrid" class="pages-grid">
+      <p style="color:#64748b; grid-column:1/-1;">अभी कोई फोटो नहीं जोड़ी गई है।</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ PDF सेटिंग</h3>
+    <label>PDF का नाम</label>
+    <input type="text" id="pdfName" value="My-Document">
+    <label>पेज का आकार</label>
+    <select id="pageSize">
+      <option value="A4">A4 Page</option>
+      <option value="original">Original Image Size</option>
+    </select>
+    <button class="btn-green" onclick="createPDF()">📄 Create & Download PDF</button>
+    <p id="status" style="margin-top:10px; color:#1455c0; font-weight:bold;"></p>
+  </div>
+</div>
+
+<!-- CAMERA VIEW -->
+<div id="cameraView">
+  <video id="video" autoplay playsinline muted></video>
+  <div class="cam-top">
+    <button onclick="closeCamera()">✕</button>
+    <button onclick="toggleFlash()" id="flashBtn">⚡</button>
+  </div>
+  <div class="cam-bottom">
+    <button class="side-btn" onclick="document.getElementById('galleryInput').click()">🖼️</button>
+    <button class="shutter" onclick="takePhoto()">●</button>
+    <button class="side-btn" onclick="switchCamera()">🔄</button>
+  </div>
+</div>
+
+<!-- PREVIEW & CROP MODAL -->
+<div id="previewModal">
+  <div class="prev-header">
+    <span>📷 फोटो Preview</span>
+    <button class="btn-red" onclick="closePreview()">✕</button>
+  </div>
+
+  <div class="prev-image-box">
+    <img id="previewImg" alt="Preview">
+  </div>
+
+  <!-- बटन वाला ज़ूम (बिना अटके) -->
+  <div id="zoomBar" class="zoom-bar">
+    <button onclick="zoomCrop(0.2)">➕ ज़ूम इन</button>
+    <button onclick="zoomCrop(-0.2)">➖ ज़ूम आउट</button>
+  </div>
+
+  <!-- सामान्य बटन -->
+  <div id="toolsBar" class="tools-bar">
+    <button onclick="startCrop()">✂️ Crop</button>
+    <button onclick="rotatePreview()">↻ Rotate</button>
+  </div>
+
+  <!-- क्रॉप मोड के बटन -->
+  <div id="cropBar" class="crop-bar">
+    <button class="btn-green" onclick="applyCrop()">✓ Crop लागू करें</button>
+    <button class="btn-gray" onclick="cancelCrop()">वापस जाएँ</button>
+  </div>
+
+  <!-- मुख्य बटन -->
+  <div id="actionBar" class="action-bar">
+    <button class="btn-orange" onclick="closePreview()">🔄 दोबारा फोटो</button>
+    <button class="btn-green" onclick="usePhoto()">✓ Use Photo</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+  let pages = [];
+  let stream = null;
+  let facingMode = "environment";
+  let torchOn = false;
+  let currentBlob = null;
+  let previewURL = null;
+  let cropper = null;
+
+  document.getElementById("galleryInput").addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    files.forEach(f => {
+      if (f.type.startsWith("image/")) {
+        pages.push({ blob: f, url: URL.createObjectURL(f) });
+      }
+    });
+    e.target.value = "";
+    renderPages();
+    closeCamera();
+  });
+
+  async function openCamera() {
+    closeCamera();
+    document.getElementById("cameraView").style.display = "flex";
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      const v = document.getElementById("video");
+      v.srcObject = stream;
+      await v.play();
+    } catch (err) {
+      alert("कैमरा शुरू नहीं हुआ। Chrome की Site Settings में Camera अनुमति दें।");
+      closeCamera();
+    }
+  }
+
+  function closeCamera() {
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+    torchOn = false;
+    document.getElementById("cameraView").style.display = "none";
+  }
+
+  async function switchCamera() {
+    facingMode = facingMode === "environment" ? "user" : "environment";
+    await openCamera();
+  }
+
+  async function toggleFlash() {
+    if (!stream) return;
+    const track = stream.getVideoTracks()[0];
+    if (!track || !track.getCapabilities || !track.getCapabilities().torch) {
+      alert("इस कैमरे में Flash सपोर्ट नहीं है।");
+      return;
+    }
+    torchOn = !torchOn;
+    await track.applyConstraints({ advanced: [{ torch: torchOn }] });
+  }
+
+  function takePhoto() {
+    const v = document.getElementById("video");
+    if (!v.videoWidth) return;
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    c.toBlob(blob => {
+      if (!blob) return;
+      currentBlob = blob;
+      showPreview(blob);
+    }, "image/jpeg", 0.95);
+  }
+
+  function showPreview(blob) {
+    destroyCropper();
+    if (previewURL) URL.revokeObjectURL(previewURL);
+    previewURL = URL.createObjectURL(blob);
+    const img = document.getElementById("previewImg");
+    img.src = previewURL;
+
+    document.getElementById("previewModal").style.display = "flex";
+    document.getElementById("zoomBar").style.display = "none";
+    document.getElementById("cropBar").style.display = "none";
+    document.getElementById("toolsBar").style.display = "grid";
+    document.getElementById("actionBar").style.display = "grid";
+  }
+
+  function closePreview() {
+    destroyCropper();
+    document.getElementById("previewModal").style.display = "none";
+    currentBlob = null;
+  }
+
+  function usePhoto() {
+    if (!currentBlob) return;
+    pages.push({ blob: currentBlob, url: URL.createObjectURL(currentBlob) });
+    renderPages();
+    closePreview();
+    document.getElementById("status").innerText = "फोटो जुड़ गई है।";
+  }
+
+  function rotatePreview() {
+    if (!currentBlob) return;
+    const img = new Image();
+    const url = URL.createObjectURL(currentBlob);
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.height; c.height = img.width;
+      const ctx = c.getContext("2d");
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(img, -img.width / 2, -img.height / 2);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => { if (b) { currentBlob = b; showPreview(b); } }, "image/jpeg", 0.95);
+    };
+    img.src = url;
+  }
+
+  function startCrop() {
+    const img = document.getElementById("previewImg");
+    if (!img || !currentBlob) return;
+    destroyCropper();
+
+    document.getElementById("toolsBar").style.display = "none";
+    document.getElementById("actionBar").style.display = "none";
+    document.getElementById("zoomBar").style.display = "grid";
+    document.getElementById("cropBar").style.display = "grid";
+
+    cropper = new Cropper(img, {
+      viewMode: 1,
+      dragMode: "move",
+      autoCropArea: 0.85,
+      zoomable: true,
+      scalable: true,
+      movable: true,
+      responsive: true,
+      background: false
+    });
+  }
+
+  function zoomCrop(val) {
+    if (cropper) cropper.zoom(val);
+  }
+
+  function applyCrop() {
+    if (!cropper) return;
+    const c = cropper.getCroppedCanvas({ imageSmoothingEnabled: true, imageSmoothingQuality: "high" });
+    if (!c) return;
+    c.toBlob(blob => {
+      if (blob) { currentBlob = blob; showPreview(blob); }
+    }, "image/jpeg", 0.95);
+  }
+
+  function cancelCrop() {
+    if (currentBlob) showPreview(currentBlob);
+  }
+
+  function destroyCropper() {
+    if (cropper) { cropper.destroy(); cropper = null; }
+  }
+
+  function renderPages() {
+    const grid = document.getElementById("pagesGrid");
+    document.getElementById("pageCount").innerText = pages.length;
+    if (!pages.length) {
+      grid.innerHTML = `<p style="color:#64748b; grid-column:1/-1;">अभी कोई फोटो नहीं जोड़ी गई है।</p>`;
+      return;
+    }
+    grid.innerHTML = "";
+    pages.forEach((p, i) => {
+      const div = document.createElement("div");
+      div.className = "page-card";
+      div.innerHTML = `
+        <img src="${p.url}">
+        <div class="p-title">Page ${i + 1}</div>
+        <div class="page-actions">
+          <button onclick="movePage(${i}, -1)">↑</button>
+          <button onclick="movePage(${i}, 1)">↓</button>
+          <button class="btn-red" onclick="deletePage(${i})">✕</button>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function movePage(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= pages.length) return;
+    [pages[i], pages[j]] = [pages[j], pages[i]];
+    renderPages();
+  }
+
+  function deletePage(i) {
+    URL.revokeObjectURL(pages[i].url);
+    pages.splice(i, 1);
+    renderPages();
+  }
+
+  async function createPDF() {
+    const status = document.getElementById("status");
+    if (!pages.length) { status.innerText = "पहले कम से कम 1 फोटो जोड़ें।"; return; }
+    status.innerText = "PDF बनाई जा रही है...";
+    try {
+      const pdf = await PDFLib.PDFDocument.create();
+      const size = document.getElementById("pageSize").value;
+      for (const p of pages) {
+        const bytes = await p.blob.arrayBuffer();
+        const img = await (p.blob.type === "image/png" ? pdf.embedPng(bytes) : pdf.embedJpg(bytes));
+        const pw = size === "original" ? img.width : 595.28;
+        const ph = size === "original" ? img.height : 841.89;
+        const page = pdf.addPage([pw, ph]);
+        const scale = Math.min((pw - 20) / img.width, (ph - 20) / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+      }
+      const pdfBytes = await pdf.save();
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      let name = (document.getElementById("pdfName").value || "My-Document").trim();
+      if (!name.toLowerCase().endsWith(".pdf")) name += ".pdf";
+      a.download = name;
+      a.click();
+      status.innerText = "PDF डाउनलोड हो गई!";
+    } catch (e) {
+      status.innerText = "PDF बनाने में दिक्कत आई।";
+      console.error(e);
+    }
+  }
+</script>
+</body>
+</html>
