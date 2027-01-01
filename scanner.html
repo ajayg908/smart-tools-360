@@ -318,6 +318,8 @@
   let currentBlob = null;
   let previewURL = null;
   let cropper = null;
+   let editingPageIndex = null;
+
   let currentCamZoom = 1;
   let usingHardwareZoom = false;
 
@@ -514,21 +516,31 @@
     document.getElementById("actionBar").style.display = "grid";
   }
 
-  function closePreview() {
+   function closePreview() {
     destroyCropper();
     document.getElementById("previewModal").style.display = "none";
     currentBlob = null;
+    editingPageIndex = null;
   }
 
   function usePhoto() {
     if (!currentBlob) return;
     renderFilteredBlob(currentBlob, (finalBlob) => {
-      pages.push({ blob: finalBlob, url: URL.createObjectURL(finalBlob) });
+      if (editingPageIndex !== null && pages[editingPageIndex]) {
+        // पुरानी फोटो को उसी जगह अपडेट करें
+        URL.revokeObjectURL(pages[editingPageIndex].url);
+        pages[editingPageIndex] = { blob: finalBlob, url: URL.createObjectURL(finalBlob) };
+        document.getElementById("status").innerText = `Page ${editingPageIndex + 1} अपडेट हो गया है।`;
+      } else {
+        // नई फोटो जोड़ें
+        pages.push({ blob: finalBlob, url: URL.createObjectURL(finalBlob) });
+        document.getElementById("status").innerText = "फोटो जुड़ गई है।";
+      }
       renderPages();
       closePreview();
-      document.getElementById("status").innerText = "फोटो जुड़ गई है।";
     });
   }
+ 
 
   function rotatePreview() {
     if (!currentBlob) return;
@@ -585,7 +597,7 @@
   function cancelCrop() { if (currentBlob) showPreview(currentBlob); }
   function destroyCropper() { if (cropper) { cropper.destroy(); cropper = null; } }
 
-  function renderPages() {
+    function renderPages() {
     const grid = document.getElementById("pagesGrid");
     document.getElementById("pageCount").innerText = pages.length;
     if (!pages.length) {
@@ -597,7 +609,7 @@
       const div = document.createElement("div");
       div.className = "page-card";
       div.innerHTML = `
-        <img src="${p.url}">
+        <img src="${p.url}" onclick="editPage(${i})" style="cursor:pointer;" title="एडिट करने के लिए टैप करें">
         <div class="p-title">Page ${i + 1}</div>
         <div class="page-actions">
           <button onclick="movePage(${i}, -1)">↑</button>
@@ -608,6 +620,14 @@
       grid.appendChild(div);
     });
   }
+
+  function editPage(i) {
+    editingPageIndex = i;
+    currentBlob = pages[i].blob;
+    resetFilters();
+    showPreview(currentBlob);
+  }
+
 
   function movePage(i, dir) {
     const j = i + dir;
