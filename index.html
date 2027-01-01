@@ -12,206 +12,389 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 
 <style>
+:root {
+  --st-bg: #f1f5f9;
+  --st-card: #ffffff;
+  --st-text: #0f172a;
+  --st-muted: #475569;
+  --st-border: #e2e8f0;
+  --st-primary: #1455c0;
+  --st-chip-bg: #e2e8f0;
+  --st-chip-text: #1e293b;
+}
+
+body.dark-mode {
+  background: #0b1120 !important;
+  color: #f8fafc !important;
+  --st-bg: #0b1120;
+  --st-card: #111827;
+  --st-text: #f8fafc;
+  --st-muted: #94a3b8;
+  --st-border: #1e293b;
+  --st-primary: #3b82f6;
+  --st-chip-bg: #1e293b;
+  --st-chip-text: #e2e8f0;
+}
+
+body.dark-mode .tool-box,
+body.dark-mode .tool-card,
+body.dark-mode .pdf-card,
+body.dark-mode .calculator-box,
+body.dark-mode .gps-start-panel,
+body.dark-mode .gps-preview-view,
+body.dark-mode .about-section {
+  background: var(--st-card) !important;
+  color: var(--st-text) !important;
+  border: 1px solid var(--st-border) !important;
+}
+
+body.dark-mode .tool-card p,
+body.dark-mode .section-subtitle,
+body.dark-mode .tool-desc {
+  color: var(--st-muted) !important;
+}
+
+body.dark-mode .tool-panel h2,
+body.dark-mode .tool-box h3,
+body.dark-mode .container h2 {
+  color: #60a5fa !important;
+}
+
+body.dark-mode .ai-output {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
 .top-navigation {
-display:flex;
-align-items:center;
-gap:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
 }
 
 .top-navigation button {
-padding:9px 15px;
-border-radius:20px;
-background:white;
-color:#1455c0;
-box-shadow:none;
+  padding:8px 13px;
+  border-radius:20px;
+  background:white;
+  color:#1455c0;
+  box-shadow:none;
+  font-size:13px;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
 }
 
 .top-navigation button:hover {
-background:#ffd43b;
-color:#102d58;
-transform:none;
+  background:#ffd43b;
+  color:#102d58;
+  transform:none;
+}
+
+.top-navigation .lang-toggle-btn {
+  background:#ffd43b;
+  color:#102d58;
+}
+
+.top-navigation .theme-toggle-btn {
+  padding:8px 11px;
+  background:rgba(255,255,255,0.2);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.35);
 }
 
 .header {
-position:relative;
-z-index:100;
+  position:relative;
+  z-index:100;
+}
+
+/* CATEGORY CHIPS */
+.category-chips {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 14px;
+  margin-bottom:8px;
+  scrollbar-width:none;
+}
+.category-chips::-webkit-scrollbar { display:none; }
+
+.cat-chip {
+  background: var(--st-chip-bg);
+  color: var(--st-chip-text);
+  border: 1px solid var(--st-border);
+  padding: 8px 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  margin: 0;
+}
+.cat-chip.active {
+  background: #1455c0;
+  color: #fff;
+  border-color: #1455c0;
+}
+
+/* UPGRADED TOOL CARDS & SVG ICONS */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 780px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+.tool-card {
+  border: 1.5px solid var(--st-border);
+  border-radius: 16px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: #1455c0;
+}
+
+.icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.icon-box svg {
+  width: 27px;
+  height: 27px;
+}
+
+.c-blue   { background: #dbeafe; color: #1d4ed8; }
+.c-orange { background: #ffedd5; color: #c2410c; }
+.c-green  { background: #dcfce7; color: #15803d; }
+.c-purple { background: #f3e8ff; color: #7e22ce; }
+.c-red    { background: #fee2e2; color: #b91c1c; }
+.c-teal   { background: #ccfbf1; color: #0f766e; }
+.c-indigo { background: #e0e7ff; color: #4338ca; }
+.c-amber  { background: #fef3c7; color: #b45309; }
+.c-pink   { background: #fce7f3; color: #be185d; }
+.c-cyan   { background: #cffafe; color: #0e7490; }
+
+body.dark-mode .c-blue   { background: rgba(37,99,235,0.22);  color: #60a5fa; }
+body.dark-mode .c-orange { background: rgba(234,88,12,0.22);  color: #fb923c; }
+body.dark-mode .c-green  { background: rgba(22,163,74,0.22);  color: #4ade80; }
+body.dark-mode .c-purple { background: rgba(147,51,234,0.22); color: #c084fc; }
+body.dark-mode .c-red    { background: rgba(220,38,38,0.22);  color: #f87171; }
+body.dark-mode .c-teal   { background: rgba(13,148,136,0.22); color: #2dd4bf; }
+body.dark-mode .c-indigo { background: rgba(79,70,229,0.22);  color: #818cf8; }
+body.dark-mode .c-amber  { background: rgba(217,119,6,0.22);  color: #fbbf24; }
+body.dark-mode .c-pink   { background: rgba(219,39,119,0.22); color: #f472b6; }
+body.dark-mode .c-cyan   { background: rgba(8,145,178,0.22);  color: #22d3ee; }
+
+.tool-card h3 {
+  font-size: 15.5px;
+  margin: 0;
+  line-height: 1.25;
+}
+.tool-card p {
+  font-size: 12.5px;
+  color: var(--st-muted);
+  margin: 0;
+  line-height: 1.35;
+}
+
+#recentSection {
+  margin-bottom: 22px;
 }
 
 .tool-panel {
-max-width:1100px;
-margin:auto;
-padding:30px 18px;
+  max-width:1100px;
+  margin:auto;
+  padding:30px 18px;
 }
 
 .tool-panel h2 {
-text-align:center;
-color:#1455c0;
-margin-bottom:20px;
+  text-align:center;
+  color:#1455c0;
+  margin-bottom:20px;
 }
 
 .tool-box {
-background:white;
-padding:22px;
-margin-bottom:20px;
-border-radius:15px;
-box-shadow:0 3px 12px rgba(0,0,0,.07);
+  background:white;
+  padding:22px;
+  margin-bottom:20px;
+  border-radius:15px;
+  box-shadow:0 3px 12px rgba(0,0,0,.07);
 }
 
 .tool-box h3 {
-color:#1455c0;
-margin-bottom:12px;
+  color:#1455c0;
+  margin-bottom:12px;
 }
 
 .tool-box button {
-margin:5px 3px;
+  margin:5px 3px;
 }
 
 .tool-result {
-margin-top:12px;
-color:#1455c0;
-overflow-wrap:anywhere;
-white-space:pre-wrap;
+  margin-top:12px;
+  color:#1455c0;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
 
 .ai-output {
-background:#edf4ff;
-padding:15px;
-border-radius:10px;
-min-height:60px;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-margin-top:12px;
+  background:#edf4ff;
+  padding:15px;
+  border-radius:10px;
+  min-height:60px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin-top:12px;
 }
 
 /* GPS CAMERA */
-
 #gps-tools {
-position:relative;
+  position:relative;
 }
 
 .gps-start-panel {
-background:white;
-padding:25px;
-text-align:center;
-border-radius:15px;
-box-shadow:0 3px 12px rgba(0,0,0,.07);
+  background:white;
+  padding:25px;
+  text-align:center;
+  border-radius:15px;
+  box-shadow:0 3px 12px rgba(0,0,0,.07);
 }
 
 .gps-camera-view {
-display:none;
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-height:100dvh;
-background:#000;
-z-index:9999;
-overflow:hidden;
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  background:#000;
+  z-index:9999;
+  overflow:hidden;
 }
 
 .gps-camera-view video {
-position:absolute;
-inset:0;
-width:100%;
-height:100%;
-object-fit:cover;
-background:#000;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#000;
 }
 
 .gps-camera-top {
-position:absolute;
-top:20px;
-left:0;
-right:0;
-z-index:10001;
-display:flex;
-justify-content:space-between;
-padding:0 20px;
+  position:absolute;
+  top:20px;
+  left:0;
+  right:0;
+  z-index:10001;
+  display:flex;
+  justify-content:space-between;
+  padding:0 20px;
 }
 
 .gps-round-btn {
-width:48px;
-height:48px;
-border-radius:50%;
-border:2px solid white;
-background:rgba(0,0,0,.6);
-color:white;
-font-size:23px;
-display:flex;
-align-items:center;
-justify-content:center;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:2px solid white;
+  background:rgba(0,0,0,.6);
+  color:white;
+  font-size:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .gps-camera-bottom {
-position:absolute;
-bottom:25px;
-left:0;
-right:0;
-z-index:10001;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:10px;
-color:white;
-text-align:center;
-padding:15px;
-background:linear-gradient(transparent,rgba(0,0,0,.75));
+  position:absolute;
+  bottom:25px;
+  left:0;
+  right:0;
+  z-index:10001;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  color:white;
+  text-align:center;
+  padding:15px;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));
 }
 
 .gps-camera-bottom p {
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-max-width:95%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-width:95%;
 }
 
 .gps-capture-btn {
-width:72px;
-height:72px;
-border-radius:50%;
-border:5px solid white;
-background:#1455c0;
-color:white;
-font-size:30px;
-display:flex;
-align-items:center;
-justify-content:center;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  border:5px solid white;
+  background:#1455c0;
+  color:white;
+  font-size:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .gps-preview-view {
-background:white;
-padding:20px;
-border-radius:15px;
-text-align:center;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
 }
 
 .gps-preview-view canvas {
-display:block;
-width:100%;
-max-width:600px;
-height:auto;
-margin:15px auto;
-border-radius:10px;
+  display:block;
+  width:100%;
+  max-width:600px;
+  height:auto;
+  margin:15px auto;
+  border-radius:10px;
 }
 
 .gps-preview-buttons {
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
 }
 
 .gps-preview-buttons button {
-margin:5px;
+  margin:5px;
 }
 
-@media(max-width:450px) {
-.header {
-justify-content:center;
-}
-.top-navigation {
-width:100%;
-justify-content:center;
-}
+@media(max-width:480px) {
+  .header {
+    justify-content:center;
+    flex-direction:column;
+    gap:8px;
+  }
+  .top-navigation {
+    width:100%;
+    justify-content:center;
+  }
 }
 </style>
 
@@ -229,9 +412,13 @@ Smart Tools <span>360</span>
 
 <nav class="top-navigation">
 
-<button onclick="showTab('home')">🏠 Home</button>
+<button type="button" class="lang-toggle-btn" id="langBtn" onclick="toggleLanguage()">English</button>
 
-<button onclick="showTab('about')">ℹ️ About</button>
+<button type="button" class="theme-toggle-btn" id="themeBtn" onclick="toggleDarkMode()" title="Dark Mode">🌙</button>
+
+<button type="button" id="navHomeBtn" onclick="showTab('home')">🏠 Home</button>
+
+<button type="button" id="navAboutBtn" onclick="showTab('about')">ℹ️ About</button>
 
 </nav>
 
@@ -243,12 +430,12 @@ Smart Tools <span>360</span>
 
 <h1>Smart Tools 360</h1>
 
-<p>
+<p id="heroSubtitle">
 All Digital Solutions in One Place<br>
 सभी डिजिटल टूल्स एक ही जगह
 </p>
 
-<input type="text" placeholder="Search Tools / टूल खोजें..." aria-label="Search Tools">
+<input type="text" id="homeSearchInput" placeholder="Search Tools / टूल खोजें..." aria-label="Search Tools" oninput="filterHomeTools()">
 
 </section>
 
@@ -256,63 +443,117 @@ All Digital Solutions in One Place<br>
 
 <main class="container">
 
-<h2>Explore Tools | टूल्स एक्सप्लोर करें</h2>
-
-<div class="tools-grid">
-
-<div class="tool-card" onclick="showTab('pdf')">
-<div class="icon">📄</div>
-<h3>PDF Tools</h3>
-<p>PDF Merge, Split, Compress</p>
+<div class="category-chips" id="categoryChips">
+  <button type="button" class="cat-chip active" data-cat="all" onclick="selectCategory('all')">सभी (All)</button>
+  <button type="button" class="cat-chip" data-cat="pdf" onclick="selectCategory('pdf')">PDF</button>
+  <button type="button" class="cat-chip" data-cat="photo" onclick="selectCategory('photo')">फोटो (Photo)</button>
+  <button type="button" class="cat-chip" data-cat="utility" onclick="selectCategory('utility')">यूटिलिटी (Utility)</button>
 </div>
 
-<div class="tool-card" onclick="showTab('photo')">
-<div class="icon">🖼️</div>
-<h3>Photo Tools</h3>
-<p>Compress, Resize, Crop</p>
+<!-- RECENTLY USED -->
+<div id="recentSection" style="display:none;">
+  <h2 id="recentHeading">हाल ही में उपयोग किए गए</h2>
+  <div class="tools-grid" id="recentGrid"></div>
 </div>
 
-<div class="tool-card" onclick="showTab('passport')">
-<div class="icon">📸</div>
-<h3>Passport Photo</h3>
-<p>Passport Size Photo Maker</p>
+<h2 id="exploreHeading">Explore Tools | टूल्स एक्सप्लोर करें</h2>
+
+<div class="tools-grid" id="homeToolsGrid">
+
+<div class="tool-card" data-id="pdf" data-cat="pdf" data-hi-title="PDF टूल्स" data-en-title="PDF Tools" data-hi-desc="PDF मर्ज, स्प्लिट, कम्प्रेस" data-en-desc="PDF Merge, Split, Compress" onclick="openToolWithRecent('pdf', function(){ showTab('pdf'); })">
+  <div class="icon-box c-blue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h3"/></svg>
+  </div>
+  <h3 class="t-title">PDF टूल्स</h3>
+  <p class="t-desc">PDF मर्ज, स्प्लिट, कम्प्रेस</p>
 </div>
 
-<div class="tool-card" onclick="showTab('qr')">
-<div class="icon">🔳</div>
-<h3>QR Tools</h3>
-<p>QR Generate and Scan</p>
+<div class="tool-card" data-id="photo" data-cat="photo" data-hi-title="फोटो टूल्स" data-en-title="Photo Tools" data-hi-desc="कम्प्रेस, रिसाइज़, क्रॉप" data-en-desc="Compress, Resize, Crop" onclick="openToolWithRecent('photo', function(){ showTab('photo'); })">
+  <div class="icon-box c-orange">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+  </div>
+  <h3 class="t-title">फोटो टूल्स</h3>
+  <p class="t-desc">कम्प्रेस, रिसाइज़, क्रॉप</p>
 </div>
 
-<div class="tool-card" onclick="showTab('calculators')">
-<div class="icon">🧮</div>
-<h3>Calculators</h3>
-<p>Age, GST, EMI, Percentage</p>
+<div class="tool-card" data-id="passport" data-cat="photo" data-hi-title="पासपोर्ट फोटो" data-en-title="Passport Photo" data-hi-desc="पासपोर्ट साइज़ फोटो मेकर" data-en-desc="Passport Size Photo Maker" onclick="openToolWithRecent('passport', function(){ showTab('passport'); })">
+  <div class="icon-box c-green">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+  </div>
+  <h3 class="t-title">पासपोर्ट फोटो</h3>
+  <p class="t-desc">पासपोर्ट साइज़ फोटो मेकर</p>
 </div>
 
-<div class="tool-card" onclick="showTab('text')">
-<div class="icon">📝</div>
-<h3>Text Tools</h3>
-<p>Text Editor and Converter</p>
+<div class="tool-card" data-id="qr" data-cat="utility" data-hi-title="QR टूल्स" data-en-title="QR Tools" data-hi-desc="QR कोड बनाएँ और स्कैन करें" data-en-desc="QR Generate and Scan" onclick="openToolWithRecent('qr', function(){ showTab('qr'); })">
+  <div class="icon-box c-purple">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2M19 14h2"/></svg>
+  </div>
+  <h3 class="t-title">QR टूल्स</h3>
+  <p class="t-desc">QR कोड बनाएँ और स्कैन करें</p>
 </div>
 
-<div class="tool-card" onclick="window.location.href='scanner.html'">
-
-<div class="icon">📑</div>
-<h3>Document Maker</h3>
-<p>Photo to PDF Scanner</p>
+<div class="tool-card" data-id="calculators" data-cat="utility" data-hi-title="कैलकुलेटर" data-en-title="Calculators" data-hi-desc="GST, EMI, प्रतिशत कैलकुलेटर" data-en-desc="GST, EMI, Percentage" onclick="openToolWithRecent('calculators', function(){ showTab('calculators'); })">
+  <div class="icon-box c-red">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg>
+  </div>
+  <h3 class="t-title">कैलकुलेटर</h3>
+  <p class="t-desc">GST, EMI, प्रतिशत कैलकुलेटर</p>
 </div>
 
-<div class="tool-card" onclick="showTab('ai')">
-<div class="icon">🤖</div>
-<h3>AI Tools</h3>
-<p>Smart Writing and Text Tools</p>
+<div class="tool-card" data-id="text" data-cat="utility" data-hi-title="टेक्स्ट टूल्स" data-en-title="Text Tools" data-hi-desc="टेक्स्ट एडिटर और कन्वर्टर" data-en-desc="Text Editor and Converter" onclick="openToolWithRecent('text', function(){ showTab('text'); })">
+  <div class="icon-box c-teal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </div>
+  <h3 class="t-title">टेक्स्ट टूल्स</h3>
+  <p class="t-desc">टेक्स्ट एडिटर और कन्वर्टर</p>
 </div>
 
-<div class="tool-card" onclick="showTab('gps')">
-<div class="icon">📍</div>
-<h3>GPS Camera</h3>
-<p>Location, Date & Time Photo</p>
+<div class="tool-card" data-id="scanner" data-cat="pdf" data-hi-title="डॉक्यूमेंट मेकर" data-en-title="Document Maker" data-hi-desc="फोटो से PDF स्कैनर" data-en-desc="Photo to PDF Scanner" onclick="openToolWithRecent('scanner', function(){ window.location.href='scanner.html'; })">
+  <div class="icon-box c-indigo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="7" y="7" width="10" height="10" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+  </div>
+  <h3 class="t-title">डॉक्यूमेंट मेकर</h3>
+  <p class="t-desc">फोटो से PDF स्कैनर</p>
+</div>
+
+<div class="tool-card" data-id="ai" data-cat="utility" data-hi-title="AI टूल्स" data-en-title="AI Tools" data-hi-desc="स्मार्ट राइटिंग और टेक्स्ट टूल्स" data-en-desc="Smart Writing and Text Tools" onclick="openToolWithRecent('ai', function(){ showTab('ai'); })">
+  <div class="icon-box c-amber">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6M8 14h.01M16 14h.01M9 17h6"/></svg>
+  </div>
+  <h3 class="t-title">AI टूल्स</h3>
+  <p class="t-desc">स्मार्ट राइटिंग और टेक्स्ट टूल्स</p>
+</div>
+
+<div class="tool-card" data-id="gps" data-cat="photo" data-hi-title="GPS कैमरा" data-en-title="GPS Camera" data-hi-desc="लोकेशन, तारीख और समय फोटो" data-en-desc="Location, Date & Time Photo" onclick="openToolWithRecent('gps', function(){ showTab('gps'); })">
+  <div class="icon-box c-pink">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </div>
+  <h3 class="t-title">GPS कैमरा</h3>
+  <p class="t-desc">लोकेशन, तारीख और समय फोटो</p>
+</div>
+
+<div class="tool-card" data-id="signature" data-cat="photo" data-hi-title="सिग्नेचर मेकर" data-en-title="Signature Maker" data-hi-desc="डिजिटल साइन बनाएँ (PNG)" data-en-desc="Create Digital Sign (PNG)" onclick="openToolWithRecent('signature', function(){ window.location.href='signature.html'; })">
+  <div class="icon-box c-cyan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-4 6-8 7-3s-1 6 3 2 5-3 8 0"/><path d="M3 21h18"/></svg>
+  </div>
+  <h3 class="t-title">सिग्नेचर मेकर</h3>
+  <p class="t-desc">डिजिटल साइन बनाएँ (PNG)</p>
+</div>
+
+<div class="tool-card" data-id="idcard" data-cat="pdf" data-hi-title="ID कार्ड A4 प्रिंट" data-en-title="ID Card A4 Print" data-hi-desc="आगे-पीछे एक A4 पेज पर" data-en-desc="Front & Back on Single A4" onclick="openToolWithRecent('idcard', function(){ window.location.href='idcard.html'; })">
+  <div class="icon-box c-blue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/></svg>
+  </div>
+  <h3 class="t-title">ID कार्ड A4 प्रिंट</h3>
+  <p class="t-desc">आगे-पीछे एक A4 पेज पर</p>
+</div>
+
+<div class="tool-card" data-id="converter" data-cat="utility" data-hi-title="यूनिट कन्वर्टर" data-en-title="Unit Converter" data-hi-desc="लंबाई, वज़न, बीघा/क्षेत्रफल" data-en-desc="Length, Weight & Area" onclick="openToolWithRecent('converter', function(){ window.location.href='converter.html'; })">
+  <div class="icon-box c-green">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+  </div>
+  <h3 class="t-title">यूनिट कन्वर्टर</h3>
+  <p class="t-desc">लंबाई, वज़न, बीघा/क्षेत्रफल</p>
 </div>
 
 </div>
@@ -986,7 +1227,7 @@ alt="Crop Page">
 
 <p>© 2027 Smart Tools 360</p>
 
-<p>One App. All Digital Solutions.</p>
+<p id="footerTagline">एक ऐप, सभी डिजिटल समाधान।</p>
 
 </footer>
 
@@ -1007,6 +1248,127 @@ alt="Crop Page">
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <script src="script.js?v=20270101-camera7"></script>
+
+<script>
+// ===== भाषा (हिन्दी / English), डार्क मोड, कैटेगरी, सर्च और Recently Used =====
+let stLang = localStorage.getItem("st360_lang") || "hi";
+let stCategory = "all";
+
+function applyDarkMode(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.innerText = isDark ? "☀️" : "🌙";
+  localStorage.setItem("st360_theme", isDark ? "dark" : "light");
+}
+
+function toggleDarkMode() {
+  applyDarkMode(!document.body.classList.contains("dark-mode"));
+}
+
+function toggleLanguage() {
+  stLang = stLang === "hi" ? "en" : "hi";
+  localStorage.setItem("st360_lang", stLang);
+  applyLanguage();
+  renderRecentTools();
+}
+
+function applyLanguage() {
+  const hi = stLang === "hi";
+  document.getElementById("langBtn").innerText = hi ? "English" : "हिन्दी";
+  document.getElementById("navHomeBtn").innerText = hi ? "🏠 होम" : "🏠 Home";
+  document.getElementById("navAboutBtn").innerText = hi ? "ℹ️ हमारे बारे में" : "ℹ️ About";
+  document.getElementById("heroSubtitle").innerText = hi
+    ? "सभी डिजिटल टूल्स एक ही जगह"
+    : "All Digital Solutions in One Place";
+  document.getElementById("homeSearchInput").placeholder = hi
+    ? "टूल खोजें..."
+    : "Search Tools...";
+  document.getElementById("exploreHeading").innerText = hi
+    ? "टूल्स एक्सप्लोर करें"
+    : "Explore Tools";
+  document.getElementById("recentHeading").innerText = hi
+    ? "हाल ही में उपयोग किए गए"
+    : "Recently Used";
+  document.getElementById("footerTagline").innerText = hi
+    ? "एक ऐप, सभी डिजिटल समाधान।"
+    : "One App. All Digital Solutions.";
+
+  const chipLabels = {
+    all: hi ? "सभी" : "All",
+    pdf: "PDF",
+    photo: hi ? "फोटो" : "Photo",
+    utility: hi ? "यूटिलिटी" : "Utility"
+  };
+  document.querySelectorAll(".cat-chip").forEach(btn => {
+    btn.innerText = chipLabels[btn.dataset.cat] || btn.innerText;
+  });
+
+  document.querySelectorAll("#homeToolsGrid .tool-card").forEach(card => {
+    const t = card.querySelector(".t-title");
+    const d = card.querySelector(".t-desc");
+    if (t) t.innerText = hi ? card.dataset.hiTitle : card.dataset.enTitle;
+    if (d) d.innerText = hi ? card.dataset.hiDesc : card.dataset.enDesc;
+  });
+}
+
+function selectCategory(cat) {
+  stCategory = cat;
+  document.querySelectorAll(".cat-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === cat);
+  });
+  filterHomeTools();
+}
+
+function filterHomeTools() {
+  const q = (document.getElementById("homeSearchInput").value || "").toLowerCase().trim();
+  document.querySelectorAll("#homeToolsGrid .tool-card").forEach(card => {
+    const matchCat = stCategory === "all" || card.dataset.cat === stCategory;
+    const text = (
+      card.dataset.hiTitle + " " +
+      card.dataset.enTitle + " " +
+      card.dataset.hiDesc + " " +
+      card.dataset.enDesc
+    ).toLowerCase();
+    const matchQ = !q || text.includes(q);
+    card.style.display = (matchCat && matchQ) ? "flex" : "none";
+  });
+}
+
+function openToolWithRecent(id, actionFn) {
+  try {
+    let rec = JSON.parse(localStorage.getItem("st360_recent") || "[]");
+    rec = [id, ...rec.filter(x => x !== id)].slice(0, 4);
+    localStorage.setItem("st360_recent", JSON.stringify(rec));
+  } catch (e) {}
+  if (typeof actionFn === "function") actionFn();
+}
+
+function renderRecentTools() {
+  let rec = [];
+  try { rec = JSON.parse(localStorage.getItem("st360_recent") || "[]"); } catch (e) {}
+  const section = document.getElementById("recentSection");
+  const grid = document.getElementById("recentGrid");
+  if (!section || !grid) return;
+
+  grid.innerHTML = "";
+  let count = 0;
+  rec.forEach(id => {
+    const orig = document.querySelector(`#homeToolsGrid .tool-card[data-id="${id}"]`);
+    if (orig) {
+      const clone = orig.cloneNode(true);
+      clone.style.display = "flex";
+      grid.appendChild(clone);
+      count++;
+    }
+  });
+  section.style.display = count > 0 ? "block" : "none";
+}
+
+// पेज लोड पर सेटिंग लागू करें
+applyDarkMode(localStorage.getItem("st360_theme") === "dark");
+applyLanguage();
+renderRecentTools();
+</script>
 
 </body>
 </html>
