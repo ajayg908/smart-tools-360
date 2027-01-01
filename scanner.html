@@ -184,6 +184,43 @@
     min-height: 68px; font-size: 21px; padding: 12px;
   }
   .crop-bar { display: none; }
+
+  /* ===== क्रॉप बॉक्स की लाइनों और कोनों को मोबाइल के लिए बड़ा व आसान बनाएँ ===== */
+  .cropper-view-box {
+    outline: 3px solid #38bdf8 !important;
+    outline-color: rgba(56, 189, 248, 0.95) !important;
+  }
+  .cropper-line {
+    background-color: #38bdf8 !important;
+    opacity: 0.75 !important;
+  }
+  .cropper-line.line-n, .cropper-line.line-s {
+    height: 10px !important;
+    margin-top: -5px !important;
+  }
+  .cropper-line.line-e, .cropper-line.line-w {
+    width: 10px !important;
+    margin-left: -5px !important;
+  }
+  .cropper-point {
+    width: 24px !important;
+    height: 24px !important;
+    background-color: #2563eb !important;
+    border: 3px solid #ffffff !important;
+    border-radius: 50% !important;
+    opacity: 1 !important;
+  }
+  .cropper-point.point-n, .cropper-point.point-s { margin-left: -12px !important; }
+  .cropper-point.point-n { top: -12px !important; }
+  .cropper-point.point-s { bottom: -12px !important; }
+  .cropper-point.point-e, .cropper-point.point-w { margin-top: -12px !important; }
+  .cropper-point.point-e { right: -12px !important; }
+  .cropper-point.point-w { left: -12px !important; }
+  .cropper-point.point-ne { top: -12px !important; right: -12px !important; }
+  .cropper-point.point-nw { top: -12px !important; left: -12px !important; }
+  .cropper-point.point-se { bottom: -12px !important; right: -12px !important; }
+  .cropper-point.point-sw { bottom: -12px !important; left: -12px !important; }
+  .cropper-point.point-se::before { display: none !important; }
 </style>
 </head>
 <body>
@@ -570,10 +607,14 @@
 
     cropper = new Cropper(img, {
       viewMode: 1,
-      dragMode: "move",
-      autoCropArea: 0.85,
+      dragMode: "crop",
+      autoCropArea: 0.9,
+      cropBoxMovable: true,
+      cropBoxResizable: true,
+      guides: true,
+      center: true,
+      highlight: true,
       zoomable: true,
-      scalable: true,
       movable: true,
       responsive: true,
       background: false
