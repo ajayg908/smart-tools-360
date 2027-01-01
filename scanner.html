@@ -7,212 +7,183 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { background: #f3f6fc; color: #172b4d; padding-bottom: 40px; }
+  body { background: #eef3fb; color: #172b4d; padding-bottom: 40px; }
 
   .header {
-    background: #1455c0; color: #fff; padding: 14px 16px;
+    background: linear-gradient(135deg, #1455c0, #0d3b8c);
+    color: #fff; padding: 14px 16px;
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
-  .header h1 { font-size: 19px; }
+  .header h1 { font-size: 20px; }
   .back-btn {
-    background: #fff; color: #1455c0; border: none; padding: 8px 14px;
-    border-radius: 20px; font-weight: bold; font-size: 14px; text-decoration: none;
+    background: #fff; color: #1455c0; border: none; padding: 8px 16px;
+    border-radius: 24px; font-weight: bold; font-size: 15px; text-decoration: none;
   }
 
-  .container { max-width: 800px; margin: auto; padding: 16px; }
+  .container { max-width: 820px; margin: auto; padding: 16px; }
   .card {
-    background: #fff; border-radius: 14px; padding: 18px;
-    margin-bottom: 16px; box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    background: #fff; border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+    border: 1px solid #e2e8f0;
   }
-  .card h3 { color: #1455c0; margin-bottom: 10px; font-size: 18px; }
+  .card h3 { color: #1455c0; margin-bottom: 12px; font-size: 19px; }
 
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   button {
-    width: 100%; border: none; border-radius: 12px; padding: 15px 16px;
-    min-height: 58px; font-size: 18px; font-weight: bold; color: #fff;
+    width: 100%; border: none; border-radius: 14px; padding: 16px 18px;
+    min-height: 68px; font-size: 20px; font-weight: bold; color: #fff;
     cursor: pointer; background: #1455c0;
+    transition: transform 0.08s ease, opacity 0.15s ease;
   }
+  button:active { transform: scale(0.97); opacity: 0.92; }
   .btn-green { background: #16a34a; }
   .btn-orange { background: #d97706; }
   .btn-gray { background: #475569; }
   .btn-red { background: #dc2626; }
+  .btn-purple { background: #7c3aed; }
 
   input[type="text"], select {
-    width: 100%; padding: 12px; margin: 8px 0 12px;
-    border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff;
+    width: 100%; padding: 13px; margin: 6px 0 12px;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 16px; background: #fff;
   }
 
   .pages-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 12px; margin-top: 12px;
   }
   .page-card {
-    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px;
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px;
     text-align: center;
   }
-  .page-card img { width: 100%; height: 140px; object-fit: contain; background: #e2e8f0; border-radius: 6px; }
-  .page-card .p-title { font-size: 13px; font-weight: bold; margin: 6px 0; }
-  .page-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
-  .page-actions button { min-height: 44px; padding: 8px; font-size: 16px; border-radius: 8px; }
+  .page-card img {
+    width: 100%; height: 150px; object-fit: contain;
+    background: #e2e8f0; border-radius: 8px;
+  }
+  .page-card .p-title { font-size: 14px; font-weight: bold; margin: 6px 0; }
+  .page-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  .page-actions button { min-height: 44px; padding: 6px; font-size: 16px; border-radius: 8px; }
+
+  .pdf-result-box {
+    display: none; margin-top: 14px; padding: 12px;
+    background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
+  }
 
   /* FULLSCREEN CAMERA */
   #cameraView {
     display: none; position: fixed; inset: 0; background: #000;
     z-index: 1000; flex-direction: column; justify-content: space-between;
-    touch-action: none;
-    overflow: hidden;
+    touch-action: none; overflow: hidden;
   }
   #video {
     width: 100%; height: 100%; object-fit: cover;
     transform-origin: center center;
     transition: transform 0.08s ease-out;
   }
+
+  /* पेपर अलाइनमेंट ग्रिड गाइड */
+  .cam-grid {
+    position: absolute; inset: 12% 8% 24% 8%;
+    pointer-events: none; z-index: 1005;
+    border: 2px dashed rgba(255,255,255,0.55);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+  }
+  .cam-grid::before, .cam-grid::after {
+    content: ""; position: absolute; background: rgba(255,255,255,0.22);
+  }
+  .cam-grid::before { left: 33.3%; top: 0; bottom: 0; width: 1px; }
+  .cam-grid::after { top: 33.3%; left: 0; right: 0; height: 1px; }
+
   .cam-top {
     position: absolute; top: 16px; left: 16px; right: 16px;
     display: flex; justify-content: space-between; z-index: 1010;
   }
   .cam-top button {
-    width: 66px; height: 66px; min-height: 66px; border-radius: 50%; padding: 0;
-    font-size: 28px; background: rgba(0,0,0,0.7); border: 2px solid #fff;
+    width: 74px; height: 74px; min-height: 74px; border-radius: 50%; padding: 0;
+    font-size: 32px; background: rgba(0,0,0,0.68); border: 2px solid #fff;
   }
 
   /* लाइव कैमरा ज़ूम स्लाइडर */
   .cam-zoom-box {
-    position: absolute;
-    bottom: 145px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1015;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 10px 18px;
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
-    border: 1.5px solid rgba(255,255,255,0.5);
+    position: absolute; bottom: 160px; left: 50%;
+    transform: translateX(-50%); z-index: 1015;
+    background: rgba(0, 0, 0, 0.72);
+    padding: 12px 20px; border-radius: 30px;
+    display: flex; align-items: center; gap: 12px;
+    color: #fff; font-size: 20px; font-weight: bold;
+    border: 2px solid rgba(255,255,255,0.55);
   }
-  .cam-zoom-box input[type="range"] {
-    width: 165px;
-    accent-color: #3b82f6;
-  }
+  .cam-zoom-box input[type="range"] { width: 185px; height: 26px; accent-color: #3b82f6; }
 
   .cam-bottom {
     position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px 28px;
     display: flex; justify-content: space-evenly; align-items: center;
-    background: linear-gradient(transparent, rgba(0,0,0,0.85)); z-index: 1010;
+    background: linear-gradient(transparent, rgba(0,0,0,0.88)); z-index: 1010;
   }
   .cam-bottom .side-btn {
-    width: 80px; height: 80px; min-height: 80px; border-radius: 50%; padding: 0;
-    font-size: 36px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
+    width: 88px; height: 88px; min-height: 88px; border-radius: 50%; padding: 0;
+    font-size: 40px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
   }
   .cam-bottom .shutter {
-    width: 104px; height: 104px; min-height: 104px; border-radius: 50%; padding: 0;
-    font-size: 44px; background: #1455c0; border: 6px solid #fff;
+    width: 118px; height: 118px; min-height: 118px; border-radius: 50%; padding: 0;
+    font-size: 50px; background: #1455c0; border: 7px solid #fff;
   }
 
-  /* FULLSCREEN PREVIEW & CROP */
+  /* FULLSCREEN PREVIEW, FILTERS & CROP */
   #previewModal {
     display: none; position: fixed; inset: 0; background: #0d1520;
     color: #fff; z-index: 2000; flex-direction: column; padding: 10px;
-    touch-action: none;
-    overflow: hidden;
+    touch-action: none; overflow: hidden;
   }
   .prev-header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 4px 10px; font-size: 18px; font-weight: bold; flex-shrink: 0;
+    padding: 4px 4px 8px; font-size: 20px; font-weight: bold; flex-shrink: 0;
   }
   .prev-header button {
-    width: 54px; height: 54px; min-height: 54px;
-    border-radius: 50%; padding: 0; font-size: 24px;
+    width: 58px; height: 58px; min-height: 58px;
+    border-radius: 50%; padding: 0; font-size: 26px;
   }
   .prev-image-box {
-    flex: 1 1 0; min-height: 200px; background: #000; border-radius: 10px;
+    flex: 1 1 0; min-height: 160px; background: #000; border-radius: 12px;
     overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
   }
   .prev-image-box img { max-width: 100%; max-height: 100%; display: block; }
+
+  /* फ़िल्टर और ब्राइटनेस/कॉन्ट्रास्ट कंट्रोल */
+  .filter-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .filter-bar button {
+    min-height: 48px; padding: 8px 4px; font-size: 14px;
+    border-radius: 10px; background: #334155;
+  }
+  .filter-bar button.active { background: #2563eb; border: 2px solid #93c5fd; }
+
+  .adjust-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: 8px; background: #1e293b; padding: 8px 12px;
+    border-radius: 10px; font-size: 13px; flex-shrink: 0;
+  }
+  .adjust-bar label { display: flex; flex-direction: column; gap: 4px; }
+  .adjust-bar input[type="range"] { width: 100%; accent-color: #3b82f6; }
 
   .zoom-bar {
     display: none; grid-template-columns: 1fr 1fr; gap: 8px;
     margin-top: 8px; flex-shrink: 0;
   }
-  .zoom-bar button { padding: 12px; min-height: 54px; font-size: 18px; background: #334155; }
+  .zoom-bar button { min-height: 58px; font-size: 20px; background: #334155; }
 
   .tools-bar, .crop-bar, .action-bar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     margin-top: 8px; flex-shrink: 0;
   }
+  .tools-bar button, .crop-bar button, .action-bar button {
+    min-height: 64px; font-size: 20px; padding: 12px;
+  }
   .crop-bar { display: none; }
-/* ===== सभी बटन और ज़ूम स्लाइडर को दोगुना बड़ा व साफ़ करें ===== */
-
-/* 1. सामान्य बटन (Crop, Rotate, दोबारा फोटो, Use Photo, Zoom +/-, PDF) */
-button {
-  min-height: 76px !important;
-  padding: 18px 20px !important;
-  font-size: 24px !important;
-  border-radius: 16px !important;
-  line-height: 1.2 !important;
-}
-
-/* 2. कैमरा के ऊपर वाले बटन (✕ और ⚡) */
-.cam-top button {
-  width: 82px !important;
-  height: 82px !important;
-  min-height: 82px !important;
-  font-size: 36px !important;
-}
-
-/* 3. कैमरा के नीचे वाले साइड बटन (Gallery और Switch Camera) */
-.cam-bottom .side-btn {
-  width: 96px !important;
-  height: 96px !important;
-  min-height: 96px !important;
-  font-size: 44px !important;
-}
-
-/* 4. बीच वाला बड़ा शटर बटन (फोटो खींचने वाला) */
-.cam-bottom .shutter {
-  width: 128px !important;
-  height: 128px !important;
-  min-height: 128px !important;
-  font-size: 56px !important;
-  border-width: 8px !important;
-}
-
-/* 5. लाइव कैमरा ज़ूम स्लाइडर को बड़ा और पकड़ने में आसान बनाएँ */
-.cam-zoom-box {
-  bottom: 175px !important;
-  padding: 14px 22px !important;
-  font-size: 22px !important;
-  gap: 14px !important;
-  border-width: 2px !important;
-}
-.cam-zoom-box input[type="range"] {
-  width: 210px !important;
-  height: 28px !important;
-}
-
-/* 6. प्रीव्यू का '✕' बंद करने वाला बटन */
-.prev-header {
-  font-size: 24px !important;
-  padding: 10px 6px 14px !important;
-}
-.prev-header button {
-  width: 70px !important;
-  height: 70px !important;
-  min-height: 70px !important;
-  font-size: 32px !important;
-}
-
-/* 7. क्रॉप के ➕ ज़ूम इन / ➖ ज़ूम आउट बटन */
-.zoom-bar button {
-  min-height: 68px !important;
-  font-size: 22px !important;
-}
-
 </style>
 </head>
 <body>
@@ -248,14 +219,22 @@ button {
       <option value="A4">A4 Page</option>
       <option value="original">Original Image Size</option>
     </select>
-    <button class="btn-green" onclick="createPDF()">📄 Create & Download PDF</button>
-    <p id="status" style="margin-top:10px; color:#1455c0; font-weight:bold;"></p>
+    <button class="btn-green" onclick="createPDF()">📄 Create PDF</button>
+    <p id="status" style="margin-top:10px; color:#1455c0; font-weight:bold; font-size:16px;"></p>
+
+    <div id="pdfResultBox" class="pdf-result-box">
+      <div class="btn-row" style="margin-top:0;">
+        <button onclick="downloadLastPDF()">⬇️ Download</button>
+        <button class="btn-purple" onclick="shareLastPDF()">📤 Share PDF</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- CAMERA VIEW -->
 <div id="cameraView">
   <video id="video" autoplay playsinline muted></video>
+  <div class="cam-grid"></div>
   <div class="cam-top">
     <button onclick="closeCamera()">✕</button>
     <button onclick="toggleFlash()" id="flashBtn">⚡</button>
@@ -275,7 +254,7 @@ button {
   </div>
 </div>
 
-<!-- PREVIEW & CROP MODAL -->
+<!-- PREVIEW, FILTERS & CROP MODAL -->
 <div id="previewModal">
   <div class="prev-header">
     <span>📷 फोटो Preview</span>
@@ -286,7 +265,25 @@ button {
     <img id="previewImg" alt="Preview">
   </div>
 
-  <!-- बटन वाला ज़ूम (बिना अटके) -->
+  <!-- डॉक्यूमेंट फ़िल्टर -->
+  <div id="filterBar" class="filter-bar">
+    <button id="f-original" class="active" onclick="setFilter('original')">Original</button>
+    <button id="f-magic" onclick="setFilter('magic')">✨ Magic</button>
+    <button id="f-gray" onclick="setFilter('gray')">Gray</button>
+    <button id="f-bw" onclick="setFilter('bw')">B&W</button>
+  </div>
+
+  <!-- ब्राइटनेस और कॉन्ट्रास्ट -->
+  <div id="adjustBar" class="adjust-bar">
+    <label>☀️ Brightness (<span id="brightVal">100</span>%)
+      <input type="range" id="brightSlider" min="50" max="160" value="100" oninput="updateLiveAdjust()">
+    </label>
+    <label>◐ Contrast (<span id="contrastVal">100</span>%)
+      <input type="range" id="contrastSlider" min="60" max="180" value="100" oninput="updateLiveAdjust()">
+    </label>
+  </div>
+
+  <!-- क्रॉप मोड ज़ूम -->
   <div id="zoomBar" class="zoom-bar">
     <button onclick="zoomCrop(0.2)">➕ ज़ूम इन</button>
     <button onclick="zoomCrop(-0.2)">➖ ज़ूम आउट</button>
@@ -323,6 +320,10 @@ button {
   let cropper = null;
   let currentCamZoom = 1;
   let usingHardwareZoom = false;
+
+  let activeFilter = "original";
+  let lastPdfBlob = null;
+  let lastPdfName = "My-Document.pdf";
 
   document.getElementById("galleryInput").addEventListener("change", (e) => {
     const files = Array.from(e.target.files || []);
@@ -390,7 +391,6 @@ button {
     currentCamZoom = parseFloat(val);
     document.getElementById("camZoomText").innerText = currentCamZoom.toFixed(1) + "x";
 
-    // पहले असली हार्डवेयर ज़ूम आज़माएँ
     if (stream) {
       const track = stream.getVideoTracks()[0];
       const caps = track && track.getCapabilities ? track.getCapabilities() : {};
@@ -402,7 +402,6 @@ button {
         return;
       }
     }
-    // अगर फ़ोन हार्डवेयर ज़ूम सपोर्ट न करे तो डिजिटल ज़ूम लागू करें
     usingHardwareZoom = false;
     document.getElementById("video").style.transform = `scale(${currentCamZoom})`;
   }
@@ -428,8 +427,74 @@ button {
     c.toBlob(blob => {
       if (!blob) return;
       currentBlob = blob;
+      resetFilters();
       showPreview(blob);
     }, "image/jpeg", 0.95);
+  }
+
+  function resetFilters() {
+    activeFilter = "original";
+    document.getElementById("brightSlider").value = 100;
+    document.getElementById("contrastSlider").value = 100;
+    document.getElementById("brightVal").innerText = "100";
+    document.getElementById("contrastVal").innerText = "100";
+    ["original", "magic", "gray", "bw"].forEach(id => {
+      document.getElementById("f-" + id).classList.toggle("active", id === "original");
+    });
+    updateLiveAdjust();
+  }
+
+  function getCssFilterString() {
+    const b = document.getElementById("brightSlider").value;
+    const c = document.getElementById("contrastSlider").value;
+    let f = `brightness(${b}%) contrast(${c}%)`;
+    if (activeFilter === "magic") {
+      f = `brightness(${Math.min(180, +b + 12)}%) contrast(${Math.min(200, +c + 25)}%) saturate(135%)`;
+    } else if (activeFilter === "gray") {
+      f += " grayscale(100%)";
+    } else if (activeFilter === "bw") {
+      f = `grayscale(100%) brightness(${Math.min(180, +b + 15)}%) contrast(210%)`;
+    }
+    return f;
+  }
+
+  function setFilter(type) {
+    activeFilter = type;
+    ["original", "magic", "gray", "bw"].forEach(id => {
+      document.getElementById("f-" + id).classList.toggle("active", id === type);
+    });
+    updateLiveAdjust();
+  }
+
+  function updateLiveAdjust() {
+    const b = document.getElementById("brightSlider").value;
+    const c = document.getElementById("contrastSlider").value;
+    document.getElementById("brightVal").innerText = b;
+    document.getElementById("contrastVal").innerText = c;
+    document.getElementById("previewImg").style.filter = getCssFilterString();
+  }
+
+  function renderFilteredBlob(blob, callback) {
+    const cssFilter = getCssFilterString();
+    const isDefault = activeFilter === "original" &&
+      document.getElementById("brightSlider").value === "100" &&
+      document.getElementById("contrastSlider").value === "100";
+    if (isDefault) {
+      callback(blob);
+      return;
+    }
+    const img = new Image();
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.width; c.height = img.height;
+      const ctx = c.getContext("2d");
+      ctx.filter = cssFilter;
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => callback(b || blob), "image/jpeg", 0.95);
+    };
+    img.src = url;
   }
 
   function showPreview(blob) {
@@ -438,10 +503,13 @@ button {
     previewURL = URL.createObjectURL(blob);
     const img = document.getElementById("previewImg");
     img.src = previewURL;
+    img.style.filter = getCssFilterString();
 
     document.getElementById("previewModal").style.display = "flex";
     document.getElementById("zoomBar").style.display = "none";
     document.getElementById("cropBar").style.display = "none";
+    document.getElementById("filterBar").style.display = "grid";
+    document.getElementById("adjustBar").style.display = "grid";
     document.getElementById("toolsBar").style.display = "grid";
     document.getElementById("actionBar").style.display = "grid";
   }
@@ -454,10 +522,12 @@ button {
 
   function usePhoto() {
     if (!currentBlob) return;
-    pages.push({ blob: currentBlob, url: URL.createObjectURL(currentBlob) });
-    renderPages();
-    closePreview();
-    document.getElementById("status").innerText = "फोटो जुड़ गई है।";
+    renderFilteredBlob(currentBlob, (finalBlob) => {
+      pages.push({ blob: finalBlob, url: URL.createObjectURL(finalBlob) });
+      renderPages();
+      closePreview();
+      document.getElementById("status").innerText = "फोटो जुड़ गई है।";
+    });
   }
 
   function rotatePreview() {
@@ -482,6 +552,8 @@ button {
     if (!img || !currentBlob) return;
     destroyCropper();
 
+    document.getElementById("filterBar").style.display = "none";
+    document.getElementById("adjustBar").style.display = "none";
     document.getElementById("toolsBar").style.display = "none";
     document.getElementById("actionBar").style.display = "none";
     document.getElementById("zoomBar").style.display = "grid";
@@ -499,9 +571,7 @@ button {
     });
   }
 
-  function zoomCrop(val) {
-    if (cropper) cropper.zoom(val);
-  }
+  function zoomCrop(val) { if (cropper) cropper.zoom(val); }
 
   function applyCrop() {
     if (!cropper) return;
@@ -512,13 +582,8 @@ button {
     }, "image/jpeg", 0.95);
   }
 
-  function cancelCrop() {
-    if (currentBlob) showPreview(currentBlob);
-  }
-
-  function destroyCropper() {
-    if (cropper) { cropper.destroy(); cropper = null; }
-  }
+  function cancelCrop() { if (currentBlob) showPreview(currentBlob); }
+  function destroyCropper() { if (cropper) { cropper.destroy(); cropper = null; } }
 
   function renderPages() {
     const grid = document.getElementById("pagesGrid");
@@ -559,7 +624,12 @@ button {
 
   async function createPDF() {
     const status = document.getElementById("status");
-    if (!pages.length) { status.innerText = "पहले कम से कम 1 फोटो जोड़ें।"; return; }
+    const resultBox = document.getElementById("pdfResultBox");
+    if (!pages.length) {
+      status.innerText = "पहले कम से कम 1 फोटो जोड़ें।";
+      resultBox.style.display = "none";
+      return;
+    }
     status.innerText = "PDF बनाई जा रही है...";
     try {
       const pdf = await PDFLib.PDFDocument.create();
@@ -575,17 +645,36 @@ button {
         page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
       }
       const pdfBytes = await pdf.save();
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      lastPdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
       let name = (document.getElementById("pdfName").value || "My-Document").trim();
       if (!name.toLowerCase().endsWith(".pdf")) name += ".pdf";
-      a.download = name;
-      a.click();
-      status.innerText = "PDF डाउनलोड हो गई!";
+      lastPdfName = name;
+
+      status.innerText = "PDF तैयार है! नीचे से Download या Share करें।";
+      resultBox.style.display = "block";
     } catch (e) {
       status.innerText = "PDF बनाने में दिक्कत आई।";
       console.error(e);
+    }
+  }
+
+  function downloadLastPDF() {
+    if (!lastPdfBlob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(lastPdfBlob);
+    a.download = lastPdfName;
+    a.click();
+  }
+
+  async function shareLastPDF() {
+    if (!lastPdfBlob) return;
+    const file = new File([lastPdfBlob], lastPdfName, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: lastPdfName, files: [file] });
+      } catch (e) {}
+    } else {
+      alert("इस ब्राउज़र में सीधी शेयरिंग सपोर्ट नहीं है। कृपया Download बटन का उपयोग करें।");
     }
   }
 </script>
