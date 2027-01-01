@@ -508,3 +508,55 @@ footer { background: #102d58; color: white; text-align: center; padding: 25px 10
     .hero h1 { font-size: 25px; }
     .document-page-card { width: calc(50% - 12px); }
 }
+/* ============================================================
+   V5 FINAL FIX: ZOOM ENABLE + BIG BUTTONS + CROP DONE VISIBLE
+============================================================ */
+
+/* 1. फोटो ज़ूम वापस चालू करें (सिर्फ़ इमेज एरिया में) */
+#documentCapturePreview {
+    touch-action: auto !important;
+}
+
+#documentCapturePreview .document-capture-image-area {
+    touch-action: pinch-zoom pan-x pan-y !important;
+    overflow: hidden !important;
+}
+
+/* 2. कैमरा व गैलरी बटन पक्के बड़े करें */
+#documentCameraView .document-camera-controls .document-camera-btn {
+    width: 82px !important;
+    height: 82px !important;
+    min-width: 82px !important;
+    font-size: 40px !important;
+}
+
+#documentCameraView .document-camera-controls .document-shutter {
+    width: 108px !important;
+    height: 108px !important;
+    min-width: 108px !important;
+    font-size: 48px !important;
+}
+
+/* 3. Crop, Rotate और 'Crop लागू करें' बटन बड़े और साफ़ */
+#documentCapturePreview .document-edit-tools button,
+#documentCapturePreview .document-crop-actions button,
+#documentCapturePreview .document-capture-actions button {
+    min-height: 62px !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    padding: 12px 10px !important;
+}
+
+/* Crop मोड चालू होने पर 'Crop लागू करें' और 'वापस जाएँ' को सबसे ऊपर दिखाएँ */
+#documentCapturePreview .document-crop-actions {
+    position: relative !important;
+    z-index: 100020 !important;
+    width: 100% !important;
+    background: #0d1520 !important;
+}
+
+#documentSaveCrop {
+    background: #16a34a !important;
+    color: #ffffff !important;
+}
