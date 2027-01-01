@@ -67,11 +67,12 @@
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   button.action {
     width: 100%; border: none; border-radius: 14px; padding: 15px;
-    font-size: 17px; font-weight: bold; color: #fff; cursor: pointer; background: #1455c0;
+    font-size: 16px; font-weight: bold; color: #fff; cursor: pointer; background: #1455c0;
   }
   .btn-green { background: #16a34a !important; }
   .btn-gray { background: #475569 !important; }
   .btn-red { background: #dc2626 !important; }
+  .btn-purple { background: #7c3aed !important; }
 
   label.slider-label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-weight: bold; }
   input[type="range"] { width: 100%; accent-color: #1455c0; }
@@ -109,9 +110,12 @@
 
     <div class="btn-row">
       <button class="action btn-red" onclick="clearCanvas()">🗑️ साफ़ करें</button>
-      <button class="action btn-green" onclick="downloadCanvas('transparent')">⬇️ Transparent PNG</button>
+      <button class="action btn-green" onclick="downloadCanvas('transparent')">⬇️ PNG</button>
     </div>
-    <button class="action btn-gray" style="margin-top:10px;" onclick="downloadCanvas('white')">⬇️ White Background JPG</button>
+    <div class="btn-row">
+      <button class="action btn-gray" onclick="downloadCanvas('white')">⬇️ White JPG</button>
+      <button class="action btn-purple" onclick="shareCanvas(canvas, 'signature.png')">📤 Share</button>
+    </div>
   </div>
 
   <!-- UPLOAD MODE -->
@@ -126,9 +130,10 @@
       <canvas id="uploadCanvas"></canvas>
     </div>
     <div class="btn-row">
-      <button class="action btn-green" onclick="downloadUploaded('transparent')">⬇️ Transparent PNG</button>
+      <button class="action btn-green" onclick="downloadUploaded('transparent')">⬇️ PNG</button>
       <button class="action btn-gray" onclick="downloadUploaded('white')">⬇️ White JPG</button>
     </div>
+    <button class="action btn-purple" style="margin-top:10px;" onclick="shareUploaded()">📤 Share Signature</button>
   </div>
 </div>
 
@@ -143,7 +148,6 @@
     if (mode === "draw") resizeDrawCanvas();
   }
 
-  // DRAW CANVAS
   const canvas = document.getElementById("signCanvas");
   const ctx = canvas.getContext("2d");
   let drawing = false;
@@ -220,7 +224,18 @@
     exportCanvas(canvas, type, type === "white" ? "signature.jpg" : "signature-transparent.png");
   }
 
-  // UPLOAD & BACKGROUND REMOVE
+  function shareCanvas(sourceCanvas, filename) {
+    sourceCanvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], filename, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ title: "My Signature", files: [file] }); } catch (e) {}
+      } else {
+        alert("इस ब्राउज़र में सीधी शेयरिंग सपोर्ट नहीं है। कृपया Download बटन का उपयोग करें।");
+      }
+    }, "image/png");
+  }
+
   const uCanvas = document.getElementById("uploadCanvas");
   const uCtx = uCanvas.getContext("2d");
   let uploadedImg = null;
@@ -252,9 +267,8 @@
     for (let i = 0; i < d.length; i += 4) {
       const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
       if (avg > thresh) {
-        d[i + 3] = 0; // Transparent background
+        d[i + 3] = 0;
       } else {
-        // Darken signature ink
         d[i] = Math.max(0, d[i] - 40);
         d[i + 1] = Math.max(0, d[i + 1] - 40);
         d[i + 2] = Math.max(0, d[i + 2] - 40);
@@ -266,6 +280,11 @@
   function downloadUploaded(type) {
     if (!uploadedImg) { alert("पहले साइन की फोटो चुनें।"); return; }
     exportCanvas(uCanvas, type, type === "white" ? "signature-clean.jpg" : "signature-clean.png");
+  }
+
+  function shareUploaded() {
+    if (!uploadedImg) { alert("पहले साइन की फोटो चुनें।"); return; }
+    shareCanvas(uCanvas, "signature-clean.png");
   }
 </script>
 </body>
