@@ -1,0 +1,1554 @@
+/* =====================================
+SMART TOOLS 360 - COMPLETE CSS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #172b4d;
+    padding-bottom: 85px;
+    line-height: 1.5;
+}
+
+/* HEADER */
+
+.header {
+    background: #1455c0;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffd43b;
+}
+
+.language {
+    background: white;
+    color: #1455c0;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #1455c0, #3988ef);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+/* TOOL CARDS */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.tool-card {
+    background: white;
+    padding: 24px 12px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.tool-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #1455c0;
+}
+
+.tool-card p {
+    font-size: 13px;
+    color: #68778d;
+}
+
+/* COMMON SECTIONS */
+
+.calculator-section,
+.pdf-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.calculator-section > h2,
+.pdf-section h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #68778d;
+    margin-bottom: 25px;
+}
+
+/* CALCULATORS */
+
+.calculator-box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.calculator-box h3 {
+    color: #1455c0;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.calculator-box p {
+    margin-top: 18px;
+    padding: 12px;
+    background: #edf4ff;
+    border-radius: 10px;
+    color: #1455c0;
+    font-weight: bold;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* PDF TOOLS */
+
+.pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.pdf-card {
+    background: white;
+    padding: 20px 12px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.pdf-card h3 {
+    color: #1455c0;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.pdf-card p {
+    color: #68778d;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+    font-family: Arial, sans-serif;
+    max-width: 100%;
+}
+
+.calculator-box input,
+.pdf-card input,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d5ddeb;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #172b4d;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3988ef;
+    box-shadow: 0 0 0 3px rgba(57,136,239,0.12);
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(135deg, #4776E6, #8E54E9);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.calculator-box button,
+.pdf-card button {
+    background: #1455c0;
+}
+
+.calculator-box button:hover,
+.pdf-card button:hover {
+    background: #0d397f;
+}
+
+/* PHOTO AND PASSPORT TOOLS */
+
+#photo-tools,
+#passport-tools,
+#qr-tools,
+#text-tools {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+#photo-tools h2,
+#passport-tools h2,
+#qr-tools h2,
+#text-tools h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+#photo-tools h3,
+#passport-tools h3,
+#qr-tools h3,
+#text-tools h3 {
+    color: #1455c0;
+    margin: 15px 0;
+}
+
+#photo-tools canvas,
+#passport-tools canvas,
+#qr-tools canvas,
+#qr-tools img {
+    max-width: 100%;
+    height: auto;
+}
+
+#photo-tools > div,
+#passport-tools > div,
+#qr-tools > div,
+#text-tools > div {
+    margin-bottom: 20px;
+}
+
+/* TEXT TOOLS */
+
+#textInput {
+    width: 100%;
+    min-height: 220px;
+    padding: 15px;
+    border: 1px solid #d5ddeb;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.7;
+    background: white;
+}
+
+#textStats {
+    background: #edf4ff;
+    color: #1455c0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+#text-tools button {
+    margin: 5px 3px;
+}
+
+/* DOCUMENT MAKER */
+
+#document-tools {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+#document-tools > h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+#document-tools .tool-box {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+#document-tools h3 {
+    color: #1455c0;
+    margin-bottom: 12px;
+}
+
+#document-tools button {
+    margin: 5px 3px;
+}
+
+#document-tools label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #172b4d;
+}
+
+#documentStatus {
+    margin-top: 12px;
+    color: #1455c0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* DOCUMENT PAGE GRID */
+
+#documentPagesGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.document-page-card {
+    background: white;
+    border: 1px solid #d5ddeb;
+    border-radius: 12px;
+    padding: 10px;
+    width: 145px;
+    display: inline-block;
+    vertical-align: top;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    cursor: grab;
+}
+
+.document-page-card:active {
+    cursor: grabbing;
+}
+
+.document-page-card img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    background: #f1f4f8;
+    border-radius: 7px;
+}
+
+.document-page-card p {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    margin: 8px 0;
+    color: #1455c0;
+}
+
+.document-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.document-page-actions button {
+    padding: 7px 9px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+.document-page-card.dragging {
+    opacity: 0.4;
+    border: 2px dashed #1455c0;
+}
+
+.document-page-card.drag-over {
+    border: 2px solid #1455c0;
+    transform: scale(1.03);
+}
+
+/* DOCUMENT CAMERA */
+
+.document-camera-view {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.document-camera-view video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.document-camera-top {
+    position: absolute;
+    top: max(15px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.document-camera-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: rgba(0,0,0,0.65);
+    color: white;
+    font-size: 25px;
+    box-shadow: none;
+}
+
+.document-camera-controls {
+    position: absolute;
+    bottom: max(25px, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 15px;
+    background: linear-gradient(transparent,rgba(0,0,0,0.75));
+    z-index: 10;
+}
+
+.document-shutter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    min-width: 82px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 6px solid white;
+    background: #1455c0;
+    color: white;
+    font-size: 34px;
+    box-shadow: 0 0 0 5px rgba(255,255,255,0.25);
+}
+
+.document-camera-label {
+    position: absolute;
+    bottom: 135px;
+    left: 0;
+    right: 0;
+    color: white;
+    text-align: center;
+    z-index: 10;
+    font-size: 14px;
+    text-shadow: 0 2px 5px black;
+}
+
+.document-camera-btn:active,
+.document-shutter:active {
+    transform: scale(0.94);
+}
+
+/* DOCUMENT PREVIEW AND CROP */
+
+.document-preview-modal,
+.document-crop-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 11000;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.document-modal-content {
+    background: white;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.document-modal-content h3 {
+    color: #1455c0;
+    margin-bottom: 15px;
+}
+
+.document-preview-frame {
+    width: 100%;
+    height: 70vh;
+    border: 1px solid #d5ddeb;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.document-crop-image {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    margin: 10px auto;
+}
+
+/* AI TOOLS */
+
+#ai-tools {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+#ai-tools > h2 {
+    text-align: center;
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+#ai-tools h3 {
+    color: #1455c0;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+#ai-tools .ai-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#ai-tools button {
+    margin: 6px 4px;
+}
+
+#ai-tools .ai-output {
+    background: #edf4ff;
+    color: #172b4d;
+    padding: 15px;
+    margin-top: 15px;
+    min-height: 65px;
+    border-radius: 12px;
+    border: 1px solid #d5e4fa;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+#ai-tools .section-subtitle {
+    line-height: 1.7;
+}
+
+#ai-tools small {
+    display: block;
+    color: #68778d;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* ABOUT */
+
+.about-section {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    min-height: 70vh;
+}
+
+.about-section h2 {
+    color: #1455c0;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    margin: 12px 0;
+    color: #68778d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102d58;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+/* BACK BUTTON */
+
+#backButton {
+    display: none;
+    background: #1455c0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 15px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 4px;
+    box-shadow: 0 -3px 15px rgba(0,0,0,0.12);
+    z-index: 9999;
+}
+
+.bottom-nav button {
+    background: none;
+    border: none;
+    color: #1455c0;
+    font-size: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: none;
+    padding: 5px 12px;
+}
+
+.bottom-nav button:hover {
+    background: #edf4ff;
+    transform: none;
+}
+
+.bottom-nav button span {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* GPS CAMERA */
+
+#gps-tools {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 18px;
+    text-align: center;
+}
+
+#gps-tools h2 {
+    color: #1455c0;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+#gps-tools .section-subtitle {
+    line-height: 1.7;
+}
+
+#gps-tools .gps-card {
+    background: white;
+    padding: 22px;
+    margin: 20px auto;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#gps-tools h3 {
+    color: #1455c0;
+    margin-bottom: 15px;
+}
+
+#gps-tools .gps-start-panel {
+    background: white;
+    padding: 25px 15px;
+    margin: 15px auto;
+    border-radius: 15px;
+}
+
+#gps-tools .gps-start-panel button {
+    width: auto;
+    padding: 14px 25px;
+    background: #1455c0;
+    color: white;
+}
+
+/* GPS FULL SCREEN CAMERA */
+
+#gps-tools .gps-camera-view {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    z-index: 10000;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+}
+
+#gps-tools .gps-camera-view video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    background: #000;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* GPS CAMERA TOP */
+
+#gps-tools .gps-camera-top {
+    position: absolute;
+    top: max(15px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 5;
+}
+
+#gps-tools .gps-round-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px !important;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    margin: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.65);
+    color: white;
+    font-size: 23px;
+    box-shadow: none;
+}
+
+/* GPS CAMERA BOTTOM */
+
+#gps-tools .gps-camera-bottom {
+    position: absolute;
+    bottom: max(25px, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    z-index: 5;
+    padding: 0 12px;
+}
+
+#gps-tools #gpsStatus {
+    display: inline-block;
+    width: auto;
+    max-width: 90%;
+    background: rgba(0,0,0,0.72);
+    color: white;
+    padding: 10px 15px;
+    margin: 0;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+#gps-tools .gps-capture-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 76px !important;
+    min-width: 76px;
+    height: 76px;
+    padding: 0;
+    margin: 0;
+    border: 5px solid white;
+    border-radius: 50%;
+    background: white;
+    color: #1455c0;
+    box-shadow: 0 0 0 5px rgba(255,255,255,0.35);
+    font-size: 30px;
+}
+
+#gps-tools .gps-camera-bottom span {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* GPS PHOTO PREVIEW */
+
+#gps-tools .gps-preview-view {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #101820;
+    color: white;
+    z-index: 10001;
+    padding: max(20px, env(safe-area-inset-top)) 15px max(25px, env(safe-area-inset-bottom));
+    text-align: center;
+    border-radius: 0;
+    margin: 0;
+}
+
+#gps-tools .gps-preview-view h3 {
+    color: white;
+    margin: 15px 0 20px;
+    font-size: 21px;
+}
+
+#gps-tools .gps-preview-view canvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    max-height: 68vh;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    background: #000;
+    border-radius: 10px;
+}
+
+#gps-tools .gps-preview-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#gps-tools .gps-preview-buttons button {
+    width: auto;
+    flex: 1 1 140px;
+    padding: 13px 12px;
+    margin: 0;
+    border: none;
+    border-radius: 10px;
+    background: #1769e0;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#gps-tools .gps-round-btn:active,
+#gps-tools .gps-capture-btn:active {
+    transform: scale(0.95);
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 700px) {
+
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .calculator-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .calculator-section > h2 {
+        grid-column: 1 / -1;
+    }
+
+    .pdf-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #ai-tools .ai-card {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 40px 12px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .calculator-box {
+        padding: 18px;
+    }
+
+    .pdf-grid {
+        gap: 10px;
+    }
+
+    .pdf-card {
+        padding: 15px 10px;
+    }
+
+    .bottom-nav button {
+        padding: 5px 8px;
+    }
+
+    #document-tools,
+    #ai-tools {
+        padding: 25px 12px;
+    }
+
+    #document-tools .tool-box,
+    #ai-tools .ai-card {
+        padding: 16px;
+    }
+
+    #gps-tools {
+        padding: 25px 12px;
+    }
+
+    #gps-tools .gps-card {
+        padding: 15px;
+    }
+
+    #gps-tools .gps-preview-buttons {
+        flex-direction: column;
+    }
+
+    #gps-tools .gps-preview-buttons button {
+        width: 100%;
+        flex: auto;
+    }
+
+    .document-page-card {
+        width: calc(50% - 12px);
+        margin: 0;
+    }
+
+    .document-camera-controls {
+        padding: 12px;
+    }
+
+    .document-shutter {
+        width: 72px;
+        height: 72px;
+        min-width: 72px;
+    }
+
+    .document-camera-btn {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+}
+/* ============================================
+   DOCUMENT CAMERA - BIG BUTTONS
+============================================ */
+
+.document-camera-top {
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+}
+
+.document-camera-btn {
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    font-size: 29px !important;
+    border: 3px solid white !important;
+    background: rgba(0,0,0,0.75) !important;
+    border-radius: 50% !important;
+}
+
+.document-camera-btn-large {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    font-size: 30px !important;
+    border: 3px solid white !important;
+    border-radius: 50% !important;
+}
+
+.document-shutter {
+    width: 100px !important;
+    height: 100px !important;
+    min-width: 100px !important;
+    font-size: 42px !important;
+    border: 7px solid white !important;
+    background: #1455c0 !important;
+}
+
+.document-camera-controls {
+    justify-content: space-around;
+    padding: 20px 12px 30px;
+}
+
+.document-camera-btn.flash-active {
+    background: #f6c400 !important;
+    color: #172b4d !important;
+    border-color: white !important;
+}
+
+
+/* ============================================
+   CAMERA FLASH EFFECT
+============================================ */
+
+.document-screen-flash {
+    position: absolute;
+    inset: 0;
+    background: white;
+    z-index: 100;
+    pointer-events: none;
+    animation: documentFlash 0.25s ease-out forwards;
+}
+
+@keyframes documentFlash {
+    0% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* ============================================
+   CAPTURED PHOTO PREVIEW
+============================================ */
+
+.document-capture-preview {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+    background: #101820;
+    color: white;
+    flex-direction: column;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        12px
+        max(15px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+}
+
+.document-capture-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 55px;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.document-capture-header button {
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border-radius: 50%;
+    background: #d93030;
+    font-size: 22px;
+}
+
+.document-capture-image-area {
+    flex: 1;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.document-capture-image-area img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.document-edit-tools {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 5px;
+}
+
+.document-edit-tools button {
+    flex: 1;
+    max-width: 180px;
+    min-height: 55px;
+    font-size: 18px;
+    border-radius: 12px;
+    background: #1769e0;
+}
+
+.document-crop-actions {
+    display: none;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 5px;
+}
+
+.document-crop-actions button {
+    flex: 1;
+    min-height: 52px;
+    font-size: 15px;
+}
+
+#documentSaveCrop {
+    background: #168447;
+}
+
+#documentCancelCrop {
+    background: #68778d;
+}
+
+.document-capture-actions {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0 5px;
+}
+
+.document-capture-actions button {
+    flex: 1;
+    min-height: 58px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+#documentRetakeButton {
+    background: #d97706;
+}
+
+#documentUsePhotoButton {
+    background: #168447;
+}
+
+
+/* ============================================
+   MOBILE CAMERA LAYOUT
+============================================ */
+
+@media (max-width: 480px) {
+
+    .document-camera-top {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .document-camera-btn {
+        width: 62px !important;
+        height: 62px !important;
+        min-width: 62px !important;
+        font-size: 25px !important;
+    }
+
+    .document-camera-btn-large {
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+        font-size: 27px !important;
+    }
+
+    .document-shutter {
+        width: 92px !important;
+        height: 92px !important;
+        min-width: 92px !important;
+        font-size: 38px !important;
+    }
+
+    .document-camera-controls {
+        padding: 15px 8px 25px;
+    }
+
+    .document-capture-preview {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .document-capture-header {
+        font-size: 17px;
+    }
+
+    .document-edit-tools button {
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .document-capture-actions button {
+        min-height: 55px;
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+/* ============================================
+   SMART TOOLS 360 - CAMERA TOUCH LAYOUT FIX
+   Larger, separated controls; safe on mobile zoom
+============================================ */
+#documentCameraView {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#documentCameraView .document-camera-top {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 8px 18px;
+    z-index: 10020;
+    pointer-events: none;
+}
+#documentCameraView .document-camera-top button {
+    pointer-events: auto;
+    flex: 0 0 72px;
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px;
+    font-size: 30px !important;
+    touch-action: manipulation;
+}
+#documentCameraView .document-camera-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: minmax(76px, 1fr) 112px minmax(76px, 1fr);
+    align-items: center;
+    justify-items: center;
+    column-gap: clamp(8px, 4vw, 28px);
+    padding: 22px clamp(14px, 5vw, 34px) 24px;
+    min-height: 148px;
+    z-index: 10020;
+    background: linear-gradient(transparent, rgba(0,0,0,.88));
+}
+#documentCameraView .document-camera-controls button {
+    position: relative;
+    flex: none;
+    width: 76px !important;
+    height: 76px !important;
+    min-width: 76px !important;
+    min-height: 76px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 32px !important;
+    line-height: 1;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+#documentCameraView .document-camera-controls .document-shutter {
+    width: 112px !important;
+    height: 112px !important;
+    min-width: 112px !important;
+    min-height: 112px;
+    font-size: 46px !important;
+    border-width: 8px !important;
+}
+#documentCameraView .document-camera-label {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 160px);
+    padding: 0 18px;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* Captured photo: distinct, roomy touch targets */
+#documentCapturePreview {
+    position: absolute;
+    inset: 0;
+    z-index: 10030;
+    display: none;
+    box-sizing: border-box;
+    min-height: 0;
+    gap: 8px;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+#documentCapturePreview .document-capture-header {
+    flex: 0 0 auto;
+    min-height: 62px;
+    margin: 0;
+    gap: 12px;
+}
+#documentCapturePreview .document-capture-header button {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    touch-action: manipulation;
+}
+#documentCapturePreview .document-capture-image-area {
+    flex: 1 1 auto;
+    min-height: 180px;
+    max-height: 48dvh;
+    width: 100%;
+}
+#documentCapturePreview .document-edit-tools {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 12px 0;
+}
+#documentCapturePreview .document-edit-tools button {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 64px;
+    margin: 0;
+    padding: 10px 8px;
+    font-size: 18px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius: 14px;
+    touch-action: manipulation;
+}
+#documentCapturePreview .document-crop-actions {
+    flex: 0 0 auto;
+    gap: 14px;
+    padding: 12px 0;
+}
+#documentCapturePreview .document-crop-actions button {
+    min-width: 0;
+    min-height: 60px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 13px;
+    touch-action: manipulation;
+}
+#documentCapturePreview .document-capture-actions {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 12px 0 4px;
+}
+#documentCapturePreview .document-capture-actions button {
+    min-width: 0;
+    min-height: 68px;
+    margin: 0;
+    padding: 10px 8px;
+    font-size: 16px;
+    line-height: 1.25;
+    border: 2px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    touch-action: manipulation;
+}
+
+@media (max-width: 480px) {
+    #documentCameraView .document-camera-top { padding-left: 14px; padding-right: 14px; }
+    #documentCameraView .document-camera-top button {
+        flex-basis: 68px;
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+        min-height: 68px;
+    }
+    #documentCameraView .document-camera-controls {
+        grid-template-columns: minmax(64px, 1fr) 100px minmax(64px, 1fr);
+        column-gap: 6px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    #documentCameraView .document-camera-controls button {
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+        min-height: 68px;
+        font-size: 28px !important;
+    }
+    #documentCameraView .document-camera-controls .document-shutter {
+        width: 100px !important;
+        height: 100px !important;
+        min-width: 100px !important;
+        min-height: 100px;
+        font-size: 42px !important;
+    }
+    #documentCapturePreview .document-capture-image-area { max-height: 42dvh; }
+    #documentCapturePreview .document-edit-tools { gap: 12px; }
+    #documentCapturePreview .document-edit-tools button { min-height: 62px; font-size: 16px; }
+    #documentCapturePreview .document-capture-actions { gap: 12px; }
+    #documentCapturePreview .document-capture-actions button { min-height: 64px; font-size: 15px; }
+}
+
+
+/* SMART TOOLS 360 - FINAL MOBILE CAMERA LAYOUT OVERRIDE */
+#documentCameraView { position: fixed !important; inset: 0 !important; width: 100% !important; max-width: 100% !important; height: 100dvh !important; min-height: 100dvh !important; overflow: hidden !important; }
+#documentCameraView video { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:contain !important; }
+#documentCameraView .document-camera-top { position:absolute !important; top:max(12px,env(safe-area-inset-top)) !important; left:0 !important; right:0 !important; width:100% !important; display:flex !important; justify-content:space-between !important; align-items:center !important; padding:10px 14px !important; z-index:10050 !important; pointer-events:none !important; }
+#documentCameraView .document-camera-top button { pointer-events:auto !important; width:64px !important; height:64px !important; min-width:64px !important; min-height:64px !important; flex:0 0 64px !important; border-radius:50% !important; font-size:28px !important; }
+#documentCameraView .document-camera-controls { position:absolute !important; left:0 !important; right:0 !important; bottom:max(12px,env(safe-area-inset-bottom)) !important; width:100% !important; display:grid !important; grid-template-columns: minmax(72px,1fr) 104px minmax(72px,1fr) !important; justify-items:center !important; align-items:center !important; gap:clamp(8px,3vw,18px) !important; padding:18px 12px 24px !important; min-height:142px !important; z-index:10050 !important; }
+#documentCameraView .document-camera-controls button { width:72px !important; height:72px !important; min-width:72px !important; min-height:72px !important; max-width:72px !important; max-height:72px !important; margin:0 !important; padding:0 !important; flex:none !important; display:flex !important; align-items:center !important; justify-content:center !important; border-radius:50% !important; font-size:30px !important; line-height:1 !important; touch-action:manipulation !important; }
+#documentCameraView .document-camera-controls .document-shutter { width:104px !important; height:104px !important; min-width:104px !important; min-height:104px !important; max-width:104px !important; max-height:104px !important; border:8px solid #fff !important; font-size:44px !important; }
+#documentCameraView .document-camera-label { bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px) !important; z-index:10040 !important; font-size:14px !important; padding:0 12px !important; }
+#documentCapturePreview { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; min-height:0 !important; display:none; flex-direction:column !important; gap:8px !important; padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom)) !important; overflow-y:auto !important; z-index:10060 !important; }
+#documentCapturePreview .document-capture-image-area { flex:1 1 auto !important; min-height:140px !important; max-height:40dvh !important; width:100% !important; }
+#documentCapturePreview .document-edit-tools { display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; width:100% !important; padding:10px 0 !important; }
+#documentCapturePreview .document-edit-tools button, #documentCapturePreview .document-crop-actions button, #documentCapturePreview .document-capture-actions button { min-width:0 !important; width:100% !important; min-height:62px !important; margin:0 !important; padding:10px 6px !important; font-size:16px !important; border-radius:14px !important; touch-action:manipulation !important; }
+#documentCapturePreview .document-crop-actions { display:flex !important; gap:14px !important; width:100% !important; }
+#documentCapturePreview .document-capture-actions { display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; width:100% !important; padding:10px 0 4px !important; }
+@media (max-width:380px) { #documentCameraView .document-camera-controls { grid-template-columns:minmax(60px,1fr) 90px minmax(60px,1fr) !important; gap:5px !important; padding-left:8px !important; padding-right:8px !important; } #documentCameraView .document-camera-controls button { width:60px !important; height:60px !important; min-width:60px !important; min-height:60px !important; max-width:60px !important; max-height:60px !important; font-size:26px !important; } #documentCameraView .document-camera-controls .document-shutter { width:90px !important; height:90px !important; min-width:90px !important; min-height:90px !important; max-width:90px !important; max-height:90px !important; } }
