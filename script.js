@@ -1564,9 +1564,7 @@ async function rotateCapturedDocumentPhoto() {
 // START CROP
 
 function startCapturedDocumentCrop() {
-
     const image = document.getElementById("documentCapturedImage");
-
     if (!image || !capturedDocumentBlob) return;
 
     if (typeof Cropper === "undefined") {
@@ -1581,8 +1579,10 @@ function startCapturedDocumentCrop() {
 
     documentCropMode = true;
 
-    document.getElementById("documentEditTools").style.display = "none";
-    document.getElementById("documentCropActions").style.display = "grid";
+    const editTools = document.getElementById("documentEditTools");
+    const cropActions = document.getElementById("documentCropActions");
+    if (editTools) editTools.style.display = "none";
+    if (cropActions) cropActions.style.display = "grid";
 
     const initCropper = () => {
         if (documentCropper) {
@@ -1591,15 +1591,15 @@ function startCapturedDocumentCrop() {
         }
         documentCropper = new Cropper(image, {
             viewMode: 1,
-            dragMode: 'move',
+            dragMode: "move",
+            zoomable: true,
+            zoomOnTouch: true,
+            zoomOnWheel: true,
             autoCropArea: 0.9,
-            restore: false,
             guides: true,
             center: true,
-            highlight: false,
             cropBoxMovable: true,
             cropBoxResizable: true,
-            toggleDragModeOnDblclick: false,
             responsive: true,
             background: false
         });
@@ -1611,6 +1611,7 @@ function startCapturedDocumentCrop() {
         image.onload = () => setTimeout(initCropper, 50);
     }
 }
+
 
 
 // SAVE CROP
