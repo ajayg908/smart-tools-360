@@ -29,9 +29,9 @@
 
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   button {
-    width: 100%; border: none; border-radius: 10px; padding: 13px 12px;
-    font-size: 16px; font-weight: bold; color: #fff; cursor: pointer;
-    background: #1455c0;
+    width: 100%; border: none; border-radius: 12px; padding: 15px 16px;
+    min-height: 58px; font-size: 18px; font-weight: bold; color: #fff;
+    cursor: pointer; background: #1455c0;
   }
   .btn-green { background: #16a34a; }
   .btn-orange { background: #d97706; }
@@ -54,49 +54,81 @@
   .page-card img { width: 100%; height: 140px; object-fit: contain; background: #e2e8f0; border-radius: 6px; }
   .page-card .p-title { font-size: 13px; font-weight: bold; margin: 6px 0; }
   .page-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
-  .page-actions button { padding: 6px; font-size: 13px; border-radius: 6px; }
+  .page-actions button { min-height: 44px; padding: 8px; font-size: 16px; border-radius: 8px; }
 
   /* FULLSCREEN CAMERA */
   #cameraView {
     display: none; position: fixed; inset: 0; background: #000;
     z-index: 1000; flex-direction: column; justify-content: space-between;
-   touch-action: none;
- overflow: hidden;
- 
+    touch-action: none;
+    overflow: hidden;
   }
-  #video { width: 100%; height: 100%; object-fit: cover; }
+  #video {
+    width: 100%; height: 100%; object-fit: cover;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+  }
   .cam-top {
     position: absolute; top: 16px; left: 16px; right: 16px;
     display: flex; justify-content: space-between; z-index: 1010;
   }
   .cam-top button {
-    width: 56px; height: 56px; border-radius: 50%; padding: 0;
-    font-size: 24px; background: rgba(0,0,0,0.7); border: 2px solid #fff;
+    width: 66px; height: 66px; min-height: 66px; border-radius: 50%; padding: 0;
+    font-size: 28px; background: rgba(0,0,0,0.7); border: 2px solid #fff;
   }
+
+  /* लाइव कैमरा ज़ूम स्लाइडर */
+  .cam-zoom-box {
+    position: absolute;
+    bottom: 145px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1015;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 18px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1.5px solid rgba(255,255,255,0.5);
+  }
+  .cam-zoom-box input[type="range"] {
+    width: 165px;
+    accent-color: #3b82f6;
+  }
+
   .cam-bottom {
     position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px 28px;
     display: flex; justify-content: space-evenly; align-items: center;
     background: linear-gradient(transparent, rgba(0,0,0,0.85)); z-index: 1010;
   }
   .cam-bottom .side-btn {
-    width: 68px; height: 68px; border-radius: 50%; padding: 0;
-    font-size: 30px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
+    width: 80px; height: 80px; min-height: 80px; border-radius: 50%; padding: 0;
+    font-size: 36px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
   }
   .cam-bottom .shutter {
-    width: 90px; height: 90px; border-radius: 50%; padding: 0;
-    font-size: 38px; background: #1455c0; border: 6px solid #fff;
+    width: 104px; height: 104px; min-height: 104px; border-radius: 50%; padding: 0;
+    font-size: 44px; background: #1455c0; border: 6px solid #fff;
   }
 
   /* FULLSCREEN PREVIEW & CROP */
   #previewModal {
     display: none; position: fixed; inset: 0; background: #0d1520;
     color: #fff; z-index: 2000; flex-direction: column; padding: 10px;
+    touch-action: none;
+    overflow: hidden;
   }
   .prev-header {
     display: flex; justify-content: space-between; align-items: center;
     padding: 6px 4px 10px; font-size: 18px; font-weight: bold; flex-shrink: 0;
   }
-  .prev-header button { width: 44px; height: 44px; border-radius: 50%; padding: 0; font-size: 20px; }
+  .prev-header button {
+    width: 54px; height: 54px; min-height: 54px;
+    border-radius: 50%; padding: 0; font-size: 24px;
+  }
   .prev-image-box {
     flex: 1 1 0; min-height: 200px; background: #000; border-radius: 10px;
     overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
@@ -107,7 +139,7 @@
     display: none; grid-template-columns: 1fr 1fr; gap: 8px;
     margin-top: 8px; flex-shrink: 0;
   }
-  .zoom-bar button { padding: 10px; font-size: 16px; background: #334155; }
+  .zoom-bar button { padding: 12px; min-height: 54px; font-size: 18px; background: #334155; }
 
   .tools-bar, .crop-bar, .action-bar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -161,6 +193,14 @@
     <button onclick="closeCamera()">✕</button>
     <button onclick="toggleFlash()" id="flashBtn">⚡</button>
   </div>
+
+  <!-- लाइव कैमरा ज़ूम स्लाइडर -->
+  <div class="cam-zoom-box" id="camZoomBox">
+    <span>🔍</span>
+    <input type="range" id="camZoomSlider" min="1" max="4" step="0.1" value="1" oninput="applyCameraZoom(this.value)">
+    <span id="camZoomText">1.0x</span>
+  </div>
+
   <div class="cam-bottom">
     <button class="side-btn" onclick="document.getElementById('galleryInput').click()">🖼️</button>
     <button class="shutter" onclick="takePhoto()">●</button>
@@ -214,6 +254,8 @@
   let currentBlob = null;
   let previewURL = null;
   let cropper = null;
+  let currentCamZoom = 1;
+  let usingHardwareZoom = false;
 
   document.getElementById("galleryInput").addEventListener("change", (e) => {
     const files = Array.from(e.target.files || []);
@@ -229,6 +271,12 @@
 
   async function openCamera() {
     closeCamera();
+    currentCamZoom = 1;
+    usingHardwareZoom = false;
+    document.getElementById("camZoomSlider").value = 1;
+    document.getElementById("camZoomText").innerText = "1.0x";
+    document.getElementById("video").style.transform = "scale(1)";
+
     document.getElementById("cameraView").style.display = "flex";
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -250,6 +298,8 @@
       stream = null;
     }
     torchOn = false;
+    currentCamZoom = 1;
+    usingHardwareZoom = false;
     document.getElementById("cameraView").style.display = "none";
   }
 
@@ -269,13 +319,45 @@
     await track.applyConstraints({ advanced: [{ torch: torchOn }] });
   }
 
+  function applyCameraZoom(val) {
+    currentCamZoom = parseFloat(val);
+    document.getElementById("camZoomText").innerText = currentCamZoom.toFixed(1) + "x";
+
+    // पहले असली हार्डवेयर ज़ूम आज़माएँ
+    if (stream) {
+      const track = stream.getVideoTracks()[0];
+      const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+      if (caps.zoom) {
+        const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, currentCamZoom));
+        track.applyConstraints({ advanced: [{ zoom: z }] }).catch(() => {});
+        document.getElementById("video").style.transform = "scale(1)";
+        usingHardwareZoom = true;
+        return;
+      }
+    }
+    // अगर फ़ोन हार्डवेयर ज़ूम सपोर्ट न करे तो डिजिटल ज़ूम लागू करें
+    usingHardwareZoom = false;
+    document.getElementById("video").style.transform = `scale(${currentCamZoom})`;
+  }
+
   function takePhoto() {
     const v = document.getElementById("video");
     if (!v.videoWidth) return;
     const c = document.createElement("canvas");
     c.width = v.videoWidth;
     c.height = v.videoHeight;
-    c.getContext("2d").drawImage(v, 0, 0);
+    const ctx = c.getContext("2d");
+
+    if (!usingHardwareZoom && currentCamZoom > 1) {
+      const sw = v.videoWidth / currentCamZoom;
+      const sh = v.videoHeight / currentCamZoom;
+      const sx = (v.videoWidth - sw) / 2;
+      const sy = (v.videoHeight - sh) / 2;
+      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    } else {
+      ctx.drawImage(v, 0, 0, c.width, c.height);
+    }
+
     c.toBlob(blob => {
       if (!blob) return;
       currentBlob = blob;
