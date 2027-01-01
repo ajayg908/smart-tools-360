@@ -25,6 +25,7 @@
         transform:none;
     }
     .header { position:relative; z-index:100; }
+
     .tool-panel {
         max-width:1100px;
         margin:auto;
@@ -44,6 +45,7 @@
     }
     .tool-box h3 { color:#1455c0; margin-bottom:12px; }
     .tool-box button { margin:5px 3px; }
+
     .tool-result {
         margin-top:12px;
         color:#1455c0;
@@ -68,52 +70,113 @@
         overflow-wrap:anywhere;
         margin-top:12px;
     }
+
+    /* GPS CAMERA */
+    .gps-camera-box {
+        background:white;
+        padding:20px;
+        border-radius:15px;
+        box-shadow:0 3px 12px rgba(0,0,0,.07);
+        margin-bottom:20px;
+    }
+    .gps-camera-box video,
+    .gps-camera-box canvas {
+        display:block;
+        width:100%;
+        max-width:550px;
+        margin:15px auto;
+        border-radius:12px;
+        background:#172b4d;
+    }
+    .gps-camera-box button {
+        margin:5px 3px;
+    }
+    .gps-status {
+        padding:12px;
+        margin-top:12px;
+        border-radius:8px;
+        background:#edf4ff;
+        color:#1455c0;
+        overflow-wrap:anywhere;
+    }
+
     @media(max-width:450px) {
         .header { justify-content:center; }
         .top-navigation { width:100%; justify-content:center; }
     }
-</style>
+</style></head><body><header class="header">
+    <div class="logo">Smart Tools <span>360</span></div><nav class="top-navigation">
+    <button onclick="showTab('home')">🏠 Home</button>
+    <button onclick="showTab('about')">ℹ️ About</button>
+</nav>
 
-</head><body><header class="header">
-    <div class="logo">Smart Tools <span>360</span></div>
-    <nav class="top-navigation">
-        <button onclick="showTab('home')">🏠 Home</button>
-        <button onclick="showTab('about')">ℹ️ About</button>
-    </nav>
 </header><section class="hero">
     <h1>Smart Tools 360</h1>
     <p>All Digital Solutions in One Place<br>सभी डिजिटल टूल्स एक ही जगह</p>
     <input type="text" placeholder="Search Tools / टूल खोजें..." aria-label="Search Tools">
 </section><main class="container">
     <h2>Explore Tools | टूल्स एक्सप्लोर करें</h2><div class="tools-grid">
+
     <div class="tool-card" onclick="showTab('pdf')">
-        <div class="icon">📄</div><h3>PDF Tools</h3><p>PDF Merge, Split, Compress</p>
+        <div class="icon">📄</div>
+        <h3>PDF Tools</h3>
+        <p>PDF Merge, Split, Compress</p>
     </div>
+
     <div class="tool-card" onclick="showTab('photo')">
-        <div class="icon">🖼️</div><h3>Photo Tools</h3><p>Compress, Resize, Crop</p>
+        <div class="icon">🖼️</div>
+        <h3>Photo Tools</h3>
+        <p>Compress, Resize, Crop</p>
     </div>
+
     <div class="tool-card" onclick="showTab('passport')">
-        <div class="icon">📸</div><h3>Passport Photo</h3><p>Passport Size Photo Maker</p>
+        <div class="icon">📸</div>
+        <h3>Passport Photo</h3>
+        <p>Passport Size Photo Maker</p>
     </div>
+
     <div class="tool-card" onclick="showTab('qr')">
-        <div class="icon">🔳</div><h3>QR Tools</h3><p>QR Generate and Scan</p>
+        <div class="icon">🔳</div>
+        <h3>QR Tools</h3>
+        <p>QR Generate and Scan</p>
     </div>
+
     <div class="tool-card" onclick="showTab('calculators')">
-        <div class="icon">🧮</div><h3>Calculators</h3><p>Age, GST, EMI, Percentage</p>
+        <div class="icon">🧮</div>
+        <h3>Calculators</h3>
+        <p>Age, GST, EMI, Percentage</p>
     </div>
+
     <div class="tool-card" onclick="showTab('text')">
-        <div class="icon">📝</div><h3>Text Tools</h3><p>Text Editor and Converter</p>
+        <div class="icon">📝</div>
+        <h3>Text Tools</h3>
+        <p>Text Editor and Converter</p>
     </div>
+
     <div class="tool-card" onclick="showTab('poster')">
-        <div class="icon">🎨</div><h3>Poster Maker</h3><p>Create Beautiful Posters</p>
+        <div class="icon">🎨</div>
+        <h3>Poster Maker</h3>
+        <p>Create Beautiful Posters</p>
     </div>
+
     <div class="tool-card" onclick="showTab('ai')">
-        <div class="icon">🤖</div><h3>AI Tools</h3><p>Smart Writing and Text Tools</p>
+        <div class="icon">🤖</div>
+        <h3>AI Tools</h3>
+        <p>Smart Writing and Text Tools</p>
     </div>
+
+    <!-- NEW GPS CAMERA CARD -->
+    <div class="tool-card" onclick="showTab('gps')">
+        <div class="icon">📍</div>
+        <h3>GPS Camera</h3>
+        <p>Location, Date & Time Photo</p>
+    </div>
+
 </div>
 
-</main><!-- CALCULATORS --><section id="calculators" class="calculator-section">
-    <h2>Smart Calculators | स्मार्ट कैलकुलेटर</h2><div class="calculator-box">
+</main><!-- CALCULATORS --><section id="calculators" class="calculator-section"><h2>Smart Calculators | स्मार्ट कैलकुलेटर</h2>
+
+<div class="calculator-box">
     <h3>🎂 Age Calculator | आयु कैलकुलेटर</h3>
     <input type="date" id="dob">
     <button onclick="calculateAge()">Calculate Age</button>
@@ -131,12 +194,14 @@
 <div class="calculator-box">
     <h3>💰 GST Calculator | जीएसटी</h3>
     <input type="number" id="amount" placeholder="Enter Amount">
+
     <select id="gstRate">
         <option value="5">GST 5%</option>
         <option value="12">GST 12%</option>
         <option value="18" selected>GST 18%</option>
         <option value="28">GST 28%</option>
     </select>
+
     <button onclick="calculateGST()">Calculate GST</button>
     <p id="gstResult"></p>
 </div>
@@ -150,9 +215,11 @@
     <p id="emiResult"></p>
 </div>
 
-</section><!-- PDF TOOLS --><section id="pdf-tools" class="pdf-section">
-    <h2>PDF Tools | पीडीएफ टूल्स</h2>
-    <p class="section-subtitle">Manage your PDF files easily</p><div class="pdf-grid">
+</section><!-- PDF TOOLS --><section id="pdf-tools" class="pdf-section"><h2>PDF Tools | पीडीएफ टूल्स</h2>
+<p class="section-subtitle">Manage your PDF files easily</p>
+
+<div class="pdf-grid">
+
     <div class="pdf-card">
         <h3>📑 Merge PDF</h3>
         <p>Combine multiple PDF files.</p>
@@ -193,10 +260,12 @@
         <button onclick="imageToPDF()">Convert to PDF</button>
         <p id="imagePDFResult"></p>
     </div>
+
 </div>
 
-</section><!-- PHOTO TOOLS --><section id="photo-tools" class="tool-panel">
-    <h2>Photo Tools | फोटो टूल्स</h2><div class="tool-box">
+</section><!-- PHOTO TOOLS --><section id="photo-tools" class="tool-panel"><h2>Photo Tools | फोटो टूल्स</h2>
+
+<div class="tool-box">
     <h3>📉 Photo Compressor</h3>
     <input type="file" id="compressImage" accept="image/*">
     <button onclick="compressPhoto()">Compress Photo</button>
@@ -213,6 +282,7 @@
 <div class="tool-box">
     <h3>✂️ Photo Cropper</h3>
     <input type="file" id="cropImage" accept="image/*">
+
     <select id="cropRatio">
         <option value="NaN">Free</option>
         <option value="1">1:1</option>
@@ -220,50 +290,62 @@
         <option value="1.3333">4:3</option>
         <option value="0.75">3:4</option>
     </select>
-    <div><img id="cropPreview" style="max-width:100%;display:none;" alt="Crop Preview"></div>
+
+    <div>
+        <img id="cropPreview" style="max-width:100%;display:none;" alt="Crop Preview">
+    </div>
+
     <button onclick="cropPhoto()">Crop Photo</button>
 </div>
 
 <div class="tool-box">
     <h3>🔄 Image Converter</h3>
     <input type="file" id="convertImage" accept="image/*">
+
     <select id="convertFormat">
         <option value="image/jpeg">JPG</option>
         <option value="image/png">PNG</option>
         <option value="image/webp">WEBP</option>
     </select>
+
     <button onclick="convertImage()">Convert Image</button>
 </div>
 
-</section><!-- PASSPORT PHOTO --><section id="passport-tools" class="tool-panel">
-    <h2>Passport Photo Maker</h2>
-    <div class="tool-box">
-        <h3>📸 Upload Your Photo</h3>
-        <input type="file" id="passportImage" accept="image/*">
-        <h3>Select Photo Size</h3>
-        <select id="passportSize">
-            <option value="3.5x4.5">3.5 x 4.5 cm</option>
-            <option value="2x2">2 x 2 inch</option>
-            <option value="3x4">3 x 4 cm</option>
-            <option value="4x6">4 x 6 cm</option>
-        </select>
-        <h3>Select Background</h3>
-        <select id="passportBg">
-            <option value="white">White</option>
-            <option value="blue">Blue</option>
-            <option value="red">Red</option>
-        </select>
-        <h3>Photo Sheet</h3>
-        <select id="passportSheet">
-            <option value="4x6">4 x 6 Sheet</option>
-            <option value="A4">A4 Sheet</option>
-            <option value="single">Single Photo</option>
-        </select>
-        <button onclick="makePassportPhoto()">Create Passport Photo</button>
-        <p id="passportStatus"></p>
-    </div>
-</section><!-- QR TOOLS --><section id="qr-tools" class="tool-panel">
-    <h2>QR Tools | क्यूआर टूल्स</h2><div class="tool-box">
+</section><!-- PASSPORT PHOTO --><section id="passport-tools" class="tool-panel"><h2>Passport Photo Maker</h2>
+
+<div class="tool-box">
+    <h3>📸 Upload Your Photo</h3>
+    <input type="file" id="passportImage" accept="image/*">
+
+    <h3>Select Photo Size</h3>
+    <select id="passportSize">
+        <option value="3.5x4.5">3.5 x 4.5 cm</option>
+        <option value="2x2">2 x 2 inch</option>
+        <option value="3x4">3 x 4 cm</option>
+        <option value="4x6">4 x 6 cm</option>
+    </select>
+
+    <h3>Select Background</h3>
+    <select id="passportBg">
+        <option value="white">White</option>
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+    </select>
+
+    <h3>Photo Sheet</h3>
+    <select id="passportSheet">
+        <option value="4x6">4 x 6 Sheet</option>
+        <option value="A4">A4 Sheet</option>
+        <option value="single">Single Photo</option>
+    </select>
+
+    <button onclick="makePassportPhoto()">Create Passport Photo</button>
+    <p id="passportStatus"></p>
+</div>
+
+</section><!-- QR TOOLS --><section id="qr-tools" class="tool-panel"><h2>QR Tools | क्यूआर टूल्स</h2>
+
+<div class="tool-box">
     <h3>🔳 QR Code Generator</h3>
     <input type="text" id="qrText" placeholder="Enter Text or URL">
     <button onclick="generateQR()">Generate QR</button>
@@ -279,21 +361,27 @@
     <h3 id="qrScanResult"></h3>
 </div>
 
-</section><!-- TEXT TOOLS --><section id="text-tools" class="tool-panel">
-    <h2>Text Tools | टेक्स्ट टूल्स</h2>
-    <div class="tool-box">
-        <h3>📝 Text Editor</h3>
-        <textarea id="textInput" placeholder="यहाँ हिंदी या English में अपना टेक्स्ट लिखें..."></textarea>
-        <p id="textStats">Words: 0 | Characters: 0</p>
-        <button onclick="convertUppercase()">UPPERCASE</button>
-        <button onclick="convertLowercase()">lowercase</button>
-        <button onclick="removeExtraSpaces()">Remove Extra Spaces</button>
-        <button onclick="clearText()">Clear Text</button>
-        <button onclick="downloadTextPDF()">Download PDF</button>
-    </div>
-</section><!-- POSTER MAKER --><section id="poster-tools" class="tool-panel">
-    <h2>🎨 Poster Maker | पोस्टर मेकर</h2><div class="tool-box">
+</section><!-- TEXT TOOLS --><section id="text-tools" class="tool-panel"><h2>Text Tools | टेक्स्ट टूल्स</h2>
+
+<div class="tool-box">
+    <h3>📝 Text Editor</h3>
+    <textarea id="textInput" placeholder="यहाँ हिंदी या English में अपना टेक्स्ट लिखें..."></textarea>
+
+    <p id="textStats">Words: 0 | Characters: 0</p>
+
+    <button onclick="convertUppercase()">UPPERCASE</button>
+    <button onclick="convertLowercase()">lowercase</button>
+    <button onclick="removeExtraSpaces()">Remove Extra Spaces</button>
+    <button onclick="clearText()">Clear Text</button>
+    <button onclick="downloadTextPDF()">Download PDF</button>
+</div>
+
+</section><!-- POSTER MAKER --><section id="poster-tools" class="tool-panel"><h2>🎨 Poster Maker | पोस्टर मेकर</h2>
+
+<div class="tool-box">
+
     <h3>1. पोस्टर का आकार चुनें</h3>
+
     <select id="posterSize">
         <option value="1080x1080">Square Post (1080 × 1080)</option>
         <option value="1080x1350">Portrait Post (1080 × 1350)</option>
@@ -314,6 +402,7 @@
     <input type="text" id="posterName" placeholder="आपका नाम">
 
     <h3>6. पोस्टर का बैकग्राउंड</h3>
+
     <select id="posterBackground">
         <option value="#1455c0">Blue</option>
         <option value="#13865c">Green</option>
@@ -327,12 +416,16 @@
     <button onclick="downloadPoster()">⬇️ Download Poster</button>
 
     <canvas id="posterCanvas" class="poster-preview" width="1080" height="1080"></canvas>
+
     <p id="posterStatus" class="tool-result">अपना पोस्टर तैयार करने के लिए जानकारी भरें।</p>
+
 </div>
 
-</section><!-- AI TOOLS --><section id="ai-tools" class="tool-panel">
-    <h2>🤖 Smart AI Tools | स्मार्ट AI टूल्स</h2><div class="tool-box">
+</section><!-- AI TOOLS --><section id="ai-tools" class="tool-panel"><h2>🤖 Smart AI Tools | स्मार्ट AI टूल्स</h2>
+
+<div class="tool-box">
     <h3>✍️ Smart Writer | लेखन सहायक</h3>
+
     <select id="writerType">
         <option value="application">Application / प्रार्थना पत्र</option>
         <option value="letter">Letter / पत्र</option>
@@ -340,67 +433,93 @@
         <option value="speech">Speech / भाषण</option>
         <option value="paragraph">Paragraph / अनुच्छेद</option>
     </select>
+
     <select id="writerLanguage">
         <option value="hi">हिंदी</option>
         <option value="en">English</option>
     </select>
+
     <input type="text" id="writerTopic" placeholder="विषय लिखें, जैसे अवकाश हेतु आवेदन">
+
     <textarea id="writerDetails" placeholder="नाम, कारण या अन्य जरूरी जानकारी लिखें..."></textarea>
+
     <button onclick="generateWriting()">Generate Writing</button>
+
     <div id="writerOutput" class="ai-output">आपका तैयार लेख यहाँ दिखाई देगा।</div>
+
     <button onclick="copyAIOutput('writerOutput')">Copy Text</button>
 </div>
 
 <div class="tool-box">
     <h3>📝 Text Summarizer | सारांश बनाएँ</h3>
+
     <textarea id="summaryInput" placeholder="लंबा टेक्स्ट यहाँ पेस्ट करें..."></textarea>
+
     <select id="summaryLength">
         <option value="short">Short Summary</option>
         <option value="medium">Medium Summary</option>
         <option value="long">Long Summary</option>
     </select>
+
     <button onclick="summarizeText()">Summarize Text</button>
+
     <div id="summaryOutput" class="ai-output">सारांश यहाँ दिखाई देगा।</div>
+
     <button onclick="copyAIOutput('summaryOutput')">Copy Summary</button>
 </div>
 
 <div class="tool-box">
     <h3>📢 Caption Generator | कैप्शन बनाएँ</h3>
+
     <input type="text" id="captionTopic" placeholder="विषय, जैसे जन्मदिन, स्कूल कार्यक्रम">
+
     <select id="captionLanguage">
         <option value="hi">हिंदी</option>
         <option value="en">English</option>
     </select>
+
     <select id="captionStyle">
         <option value="simple">Simple</option>
         <option value="professional">Professional</option>
         <option value="celebration">Celebration</option>
     </select>
+
     <button onclick="generateCaption()">Generate Caption</button>
+
     <div id="captionOutput" class="ai-output">कैप्शन यहाँ दिखाई देगा।</div>
+
     <button onclick="copyAIOutput('captionOutput')">Copy Caption</button>
 </div>
 
 <div class="tool-box">
     <h3>💡 AI Prompt Helper | प्रॉम्प्ट सहायक</h3>
+
     <textarea id="promptTopic" placeholder="आप AI से क्या काम करवाना चाहते हैं?"></textarea>
+
     <select id="promptLanguage">
         <option value="hi">हिंदी</option>
         <option value="en">English</option>
     </select>
+
     <button onclick="generatePrompt()">Create Prompt</button>
+
     <div id="promptOutput" class="ai-output">आपका Prompt यहाँ दिखाई देगा।</div>
+
     <button onclick="copyAIOutput('promptOutput')">Copy Prompt</button>
 </div>
 
 <div class="tool-box">
     <h3>🌐 Hindi-English Translator</h3>
+
     <p>यह सुविधा ऑनलाइन अनुवाद सेवा खोलेगी।</p>
+
     <textarea id="translateInput" placeholder="अनुवाद के लिए टेक्स्ट लिखें..."></textarea>
+
     <select id="translateDirection">
         <option value="hi|en">Hindi to English</option>
         <option value="en|hi">English to Hindi</option>
     </select>
+
     <button onclick="openTranslator()">Open Translator</button>
 </div>
 
@@ -408,12 +527,61 @@
     नोट: इन सुविधाओं में से Writer, Summary, Caption और Prompt Helper ब्राउज़र में काम करते हैं। ये वास्तविक generative AI सेवा नहीं हैं। वास्तविक AI उत्तर के लिए सुरक्षित AI API जोड़ना होगा।
 </p>
 
-</section><!-- ABOUT --><section id="about" class="about-section">
-    <h2>About Smart Tools 360</h2>
-    <p>Smart Tools 360 is an all-in-one digital tools platform.</p>
-    <p>यहाँ आपको PDF, Photo, QR, Calculator, Text, Poster और AI Tools एक ही जगह मिलते हैं।</p>
-    <p>हमारा उद्देश्य डिजिटल कामों को आसान बनाना है।</p>
-    <p>One App. All Digital Solutions.</p>
+</section><!-- NEW GPS CAMERA TOOL --><section id="gps-tools" class="tool-panel"><h2>📍 GPS Camera | लोकेशन कैमरा</h2>
+
+<div class="gps-camera-box">
+
+    <h3>📷 Camera Settings | कैमरा सेटिंग</h3>
+
+    <p>फोटो लेने से पहले कैमरा और लोकेशन की अनुमति दें।</p>
+
+    <label for="gpsFacingMode">Select Camera / कैमरा चुनें:</label>
+
+    <select id="gpsFacingMode">
+        <option value="environment">Back Camera / पीछे का कैमरा</option>
+        <option value="user">Front Camera / सामने का कैमरा</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="startGPSCamera()">📷 Start Camera</button>
+
+    <button onclick="stopGPSCamera()">⏹️ Stop Camera</button>
+
+    <video id="gpsVideo" autoplay playsinline muted></video>
+
+    <button onclick="captureGPSPhoto()">📸 Capture Photo</button>
+
+    <h3>📍 Location Information</h3>
+
+    <p id="gpsStatus" class="gps-status">
+        कैमरा शुरू करने के बाद GPS लोकेशन प्राप्त होगी।
+    </p>
+
+    <h3>📸 Captured Photo | तैयार फोटो</h3>
+
+    <canvas id="gpsCanvas" style="display:none;"></canvas>
+
+    <button onclick="downloadGPSPhoto()">⬇️ Download Photo</button>
+
+    <button onclick="shareGPSPhoto()">📤 Share Photo</button>
+
+    <p class="tool-result">
+        नोट: GPS लोकेशन प्राप्त करने के लिए फोन की Location चालू रखें और वेबसाइट को Location की अनुमति दें। GPS उपलब्ध नहीं होने पर फोटो में GPS unavailable दिखेगा।
+    </p>
+
+</div>
+
+</section><!-- ABOUT --><section id="about" class="about-section"><h2>About Smart Tools 360</h2>
+
+<p>Smart Tools 360 is an all-in-one digital tools platform.</p>
+
+<p>यहाँ आपको PDF, Photo, QR, Calculator, Text, Poster, AI और GPS Camera Tools एक ही जगह मिलते हैं।</p>
+
+<p>हमारा उद्देश्य डिजिटल कामों को आसान बनाना है।</p>
+
+<p>One App. All Digital Solutions.</p>
+
 </section><button id="backButton" onclick="showTab('home')">← Back to Home</button>
 
 <footer>
