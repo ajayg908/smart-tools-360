@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ID Card A4 Print - Smart Tools 360</title>
+<style>
+  :root {
+    --bg: #eef3fb; --card: #fff; --text: #172b4d; --muted: #475569; --border: #cbd5e1;
+  }
+  body.dark-mode {
+    --bg: #0b1120; --card: #111827; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+  .header {
+    background: linear-gradient(135deg, #1455c0, #0d3b8c);
+    color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header h1 { font-size: 19px; }
+  .back-btn {
+    background: #fff; color: #1455c0; padding: 8px 16px;
+    border-radius: 22px; font-weight: bold; font-size: 14px; text-decoration: none;
+  }
+
+  .container { max-width: 780px; margin: auto; padding: 16px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  .card h3 { color: #1455c0; margin-bottom: 12px; font-size: 18px; }
+  body.dark-mode .card h3 { color: #60a5fa; }
+
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .upload-box {
+    border: 2px dashed #60a5fa; border-radius: 12px; padding: 14px;
+    text-align: center; cursor: pointer; background: rgba(59,130,246,0.05);
+  }
+  .upload-box img {
+    width: 100%; height: 130px; object-fit: contain; margin-top: 8px;
+    border-radius: 8px; display: none;
+  }
+
+  select, input[type="text"] {
+    width: 100%; padding: 12px; margin: 6px 0 12px;
+    border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px;
+    background: var(--card); color: var(--text);
+  }
+
+  button.main-btn {
+    width: 100%; border: none; border-radius: 14px; padding: 16px;
+    font-size: 18px; font-weight: bold; color: #fff; cursor: pointer;
+    background: #16a34a; margin-top: 8px;
+  }
+  #status { margin-top: 10px; font-weight: bold; color: #1455c0; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🪪 ID Card A4 Print</h1>
+  <a href="index.html" class="back-btn">← Home</a>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>1. ID कार्ड की फोटो चुनें</h3>
+    <div class="upload-grid">
+      <div class="upload-box" onclick="document.getElementById('frontInput').click()">
+        <div><strong>आगे का हिस्सा (Front)</strong></div>
+        <div style="font-size:13px; color:#64748b; margin-top:4px;">टैप करके फोटो चुनें</div>
+        <img id="frontPreview" alt="Front">
+        <input type="file" id="frontInput" accept="image/*" hidden>
+      </div>
+
+      <div class="upload-box" onclick="document.getElementById('backInput').click()">
+        <div><strong>पीछे का हिस्सा (Back)</strong></div>
+        <div style="font-size:13px; color:#64748b; margin-top:4px;">टैप करके फोटो चुनें</div>
+        <img id="backPreview" alt="Back">
+        <input type="file" id="backInput" accept="image/*" hidden>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. A4 पेज सेटिंग</h3>
+    <label>लेआउट चुनें</label>
+    <select id="layoutSelect">
+      <option value="vertical">ऊपर - नीचे (Top & Bottom)</option>
+      <option value="horizontal">अगल - बगल (Side by Side)</option>
+    </select>
+
+    <label>PDF का नाम</label>
+    <input type="text" id="pdfName" value="ID-Card-A4">
+
+    <button class="main-btn" onclick="generateIDCardPDF()">📄 A4 PDF बनाएँ और डाउनलोड करें</button>
+    <p id="status"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+  if (localStorage.getItem("st360_theme") === "dark") document.body.classList.add("dark-mode");
+
+  let frontBlob = null;
+  let backBlob = null;
+
+  document.getElementById("frontInput").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    frontBlob = f;
+    const img = document.getElementById("frontPreview");
+    img.src = URL.createObjectURL(f);
+    img.style.display = "block";
+  });
+
+  document.getElementById("backInput").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    backBlob = f;
+    const img = document.getElementById("backPreview");
+    img.src = URL.createObjectURL(f);
+    img.style.display = "block";
+  });
+
+  async function fileToJpgBytes(blob) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = img.width;
+        c.height = img.height;
+        c.getContext("2d").drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        c.toBlob(async (b) => {
+          resolve(await b.arrayBuffer());
+        }, "image/jpeg", 0.92);
+      };
+      img.src = url;
+    });
+  }
+
+  async function generateIDCardPDF() {
+    const status = document.getElementById("status");
+    if (!frontBlob && !backBlob) {
+      status.innerText = "कृपया पहले कम से कम 1 फोटो चुनें।";
+      return;
+    }
+    status.innerText = "A4 PDF तैयार की जा रही है...";
+    try {
+      const pdf = await PDFLib.PDFDocument.create();
+      const page = pdf.addPage([595.28, 841.89]); // A4 in points
+      const layout = document.getElementById("layoutSelect").value;
+
+      const cardW = 242; // standard ID card width ~85.6mm
+      const cardH = 153; // standard ID card height ~54mm
+
+      if (frontBlob) {
+        const fBytes = await fileToJpgBytes(frontBlob);
+        const fImg = await pdf.embedJpg(fBytes);
+        const x = layout === "vertical" ? (595.28 - cardW) / 2 : 45;
+        const y = layout === "vertical" ? 610 : 580;
+        page.drawImage(fImg, { x, y, width: cardW, height: cardH });
+      }
+
+      if (backBlob) {
+        const bBytes = await fileToJpgBytes(backBlob);
+        const bImg = await pdf.embedJpg(bBytes);
+        const x = layout === "vertical" ? (595.28 - cardW) / 2 : 308;
+        const y = layout === "vertical" ? 410 : 580;
+        page.drawImage(bImg, { x, y, width: cardW, height: cardH });
+      }
+
+      const bytes = await pdf.save();
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      let name = (document.getElementById("pdfName").value || "ID-Card-A4").trim();
+      if (!name.toLowerCase().endsWith(".pdf")) name += ".pdf";
+
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      status.innerText = "PDF डाउनलोड हो गई है!";
+    } catch (e) {
+      status.innerText = "PDF बनाने में दिक्कत आई।";
+      console.error(e);
+    }
+  }
+</script>
+</body>
+</html>
