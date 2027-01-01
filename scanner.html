@@ -28,7 +28,17 @@
     margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.08);
     border: 1px solid #e2e8f0;
   }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px;
+  }
   .card h3 { color: #1455c0; margin-bottom: 12px; font-size: 19px; }
+  .card-head h3 { margin-bottom: 0; }
+
+  .clear-all-btn {
+    width: auto !important; min-height: 40px !important; padding: 6px 14px !important;
+    font-size: 14px !important; border-radius: 10px !important; background: #dc2626 !important;
+  }
 
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   button {
@@ -82,7 +92,6 @@
     transition: transform 0.08s ease-out;
   }
 
-  /* पेपर अलाइनमेंट ग्रिड गाइड */
   .cam-grid {
     position: absolute; inset: 12% 8% 24% 8%;
     pointer-events: none; z-index: 1005;
@@ -98,14 +107,29 @@
 
   .cam-top {
     position: absolute; top: 16px; left: 16px; right: 16px;
-    display: flex; justify-content: space-between; z-index: 1010;
+    display: flex; justify-content: space-between; align-items: center; z-index: 1010; gap: 10px;
   }
-  .cam-top button {
-    width: 82px; height: 82px; min-height: 82px; border-radius: 50%; padding: 0;
-    font-size: 36px; background: rgba(0,0,0,0.68); border: 2px solid #fff;
+  .cam-top button.round {
+    width: 68px; height: 68px; min-height: 68px; border-radius: 50%; padding: 0;
+    font-size: 30px; background: rgba(0,0,0,0.68); border: 2px solid #fff; flex-shrink: 0;
+  }
+  .batch-pill {
+    width: auto !important; min-height: 48px !important; padding: 8px 16px !important;
+    border-radius: 28px !important; font-size: 16px !important;
+    background: rgba(15,23,42,0.8) !important; border: 2px solid #94a3b8 !important;
+  }
+  .batch-pill.on {
+    background: #16a34a !important; border-color: #fff !important;
   }
 
-  /* लाइव कैमरा ज़ूम स्लाइडर */
+  /* Batch Counter Badge */
+  #batchToast {
+    display: none; position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+    background: rgba(22, 163, 74, 0.92); color: #fff; padding: 8px 18px;
+    border-radius: 24px; font-size: 16px; font-weight: bold; z-index: 1020;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+
   .cam-zoom-box {
     position: absolute; bottom: 175px; left: 50%;
     transform: translateX(-50%); z-index: 1015;
@@ -151,7 +175,6 @@
   }
   .prev-image-box img { max-width: 100%; max-height: 100%; display: block; }
 
-  /* डॉक्यूमेंट फ़िल्टर और ब्राइटनेस/कॉन्ट्रास्ट */
   .filter-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
     margin-top: 8px; flex-shrink: 0;
@@ -185,30 +208,18 @@
   }
   .crop-bar { display: none; }
 
-  /* ===== क्रॉप बॉक्स की लाइनों और कोनों को मोबाइल के लिए बड़ा व आसान बनाएँ ===== */
+  /* क्रॉप बॉक्स के बड़े व मोटे हैंडल्स */
   .cropper-view-box {
     outline: 3px solid #38bdf8 !important;
     outline-color: rgba(56, 189, 248, 0.95) !important;
   }
-  .cropper-line {
-    background-color: #38bdf8 !important;
-    opacity: 0.75 !important;
-  }
-  .cropper-line.line-n, .cropper-line.line-s {
-    height: 10px !important;
-    margin-top: -5px !important;
-  }
-  .cropper-line.line-e, .cropper-line.line-w {
-    width: 10px !important;
-    margin-left: -5px !important;
-  }
+  .cropper-line { background-color: #38bdf8 !important; opacity: 0.75 !important; }
+  .cropper-line.line-n, .cropper-line.line-s { height: 10px !important; margin-top: -5px !important; }
+  .cropper-line.line-e, .cropper-line.line-w { width: 10px !important; margin-left: -5px !important; }
   .cropper-point {
-    width: 24px !important;
-    height: 24px !important;
-    background-color: #2563eb !important;
-    border: 3px solid #ffffff !important;
-    border-radius: 50% !important;
-    opacity: 1 !important;
+    width: 24px !important; height: 24px !important;
+    background-color: #2563eb !important; border: 3px solid #ffffff !important;
+    border-radius: 50% !important; opacity: 1 !important;
   }
   .cropper-point.point-n, .cropper-point.point-s { margin-left: -12px !important; }
   .cropper-point.point-n { top: -12px !important; }
@@ -227,7 +238,7 @@
 
 <div class="header">
   <h1>📑 Document Maker</h1>
-  <a href="index.html#home" class="back-btn">← Home</a>
+  <a href="index.html" class="back-btn">← Home</a>
 </div>
 
 <div class="container">
@@ -241,7 +252,10 @@
   </div>
 
   <div class="card">
-    <h3>📄 आपके पेज (<span id="pageCount">0</span>)</h3>
+    <div class="card-head">
+      <h3>📄 आपके पेज (<span id="pageCount">0</span>)</h3>
+      <button class="clear-all-btn" onclick="clearAllPages()">🗑️ Clear All</button>
+    </div>
     <div id="pagesGrid" class="pages-grid">
       <p style="color:#64748b; grid-column:1/-1;">अभी कोई फोटो नहीं जोड़ी गई है।</p>
     </div>
@@ -272,12 +286,13 @@
 <div id="cameraView">
   <video id="video" autoplay playsinline muted></video>
   <div class="cam-grid"></div>
+  <div id="batchToast">✓ पेज जुड़ गया!</div>
   <div class="cam-top">
-    <button onclick="closeCamera()">✕</button>
-    <button onclick="toggleFlash()" id="flashBtn">⚡</button>
+    <button class="round" onclick="closeCamera()">✕</button>
+    <button class="batch-pill" id="batchBtn" onclick="toggleBatchMode()">⚡ Batch: OFF</button>
+    <button class="round" onclick="toggleFlash()" id="flashBtn">⚡</button>
   </div>
 
-  <!-- लाइव कैमरा ज़ूम स्लाइडर -->
   <div class="cam-zoom-box" id="camZoomBox">
     <span>🔍</span>
     <input type="range" id="camZoomSlider" min="1" max="4" step="0.1" value="1" oninput="applyCameraZoom(this.value)">
@@ -302,7 +317,6 @@
     <img id="previewImg" alt="Preview">
   </div>
 
-  <!-- डॉक्यूमेंट फ़िल्टर -->
   <div id="filterBar" class="filter-bar">
     <button id="f-original" class="active" onclick="setFilter('original')">Original</button>
     <button id="f-magic" onclick="setFilter('magic')">✨ Magic</button>
@@ -310,7 +324,6 @@
     <button id="f-bw" onclick="setFilter('bw')">B&W</button>
   </div>
 
-  <!-- ब्राइटनेस और कॉन्ट्रास्ट -->
   <div id="adjustBar" class="adjust-bar">
     <label>☀️ Brightness (<span id="brightVal">100</span>%)
       <input type="range" id="brightSlider" min="50" max="160" value="100" oninput="updateLiveAdjust()">
@@ -320,25 +333,21 @@
     </label>
   </div>
 
-  <!-- क्रॉप मोड ज़ूम -->
   <div id="zoomBar" class="zoom-bar">
     <button onclick="zoomCrop(0.2)">➕ ज़ूम इन</button>
     <button onclick="zoomCrop(-0.2)">➖ ज़ूम आउट</button>
   </div>
 
-  <!-- सामान्य बटन -->
   <div id="toolsBar" class="tools-bar">
     <button onclick="startCrop()">✂️ Crop</button>
     <button onclick="rotatePreview()">↻ Rotate</button>
   </div>
 
-  <!-- क्रॉप मोड के बटन -->
   <div id="cropBar" class="crop-bar">
     <button class="btn-green" onclick="applyCrop()">✓ Crop लागू करें</button>
     <button class="btn-gray" onclick="cancelCrop()">वापस जाएँ</button>
   </div>
 
-  <!-- मुख्य बटन -->
   <div id="actionBar" class="action-bar">
     <button class="btn-orange" onclick="closePreview()">🔄 दोबारा फोटो</button>
     <button class="btn-green" onclick="usePhoto()">✓ Use Photo</button>
@@ -358,6 +367,7 @@
   let editingPageIndex = null;
   let currentCamZoom = 1;
   let usingHardwareZoom = false;
+  let batchMode = false;
 
   let activeFilter = "original";
   let lastPdfBlob = null;
@@ -375,6 +385,21 @@
     closeCamera();
   });
 
+  function toggleBatchMode() {
+    batchMode = !batchMode;
+    const btn = document.getElementById("batchBtn");
+    btn.classList.toggle("on", batchMode);
+    btn.innerText = batchMode ? `📚 Batch: ON (${pages.length})` : "⚡ Batch: OFF";
+  }
+
+  function showBatchToast(msg) {
+    const t = document.getElementById("batchToast");
+    t.innerText = msg;
+    t.style.display = "block";
+    clearTimeout(window._batchTimer);
+    window._batchTimer = setTimeout(() => { t.style.display = "none"; }, 1400);
+  }
+
   async function openCamera() {
     closeCamera();
     currentCamZoom = 1;
@@ -382,6 +407,10 @@
     document.getElementById("camZoomSlider").value = 1;
     document.getElementById("camZoomText").innerText = "1.0x";
     document.getElementById("video").style.transform = "scale(1)";
+
+    if (batchMode) {
+      document.getElementById("batchBtn").innerText = `📚 Batch: ON (${pages.length})`;
+    }
 
     document.getElementById("cameraView").style.display = "flex";
     try {
@@ -464,11 +493,28 @@
 
     c.toBlob(blob => {
       if (!blob) return;
-      editingPageIndex = null;
-      currentBlob = blob;
-      resetFilters();
-      showPreview(blob);
+      if (batchMode) {
+        pages.push({ blob: blob, url: URL.createObjectURL(blob) });
+        renderPages();
+        document.getElementById("batchBtn").innerText = `📚 Batch: ON (${pages.length})`;
+        showBatchToast(`✓ पेज ${pages.length} जुड़ गया!`);
+      } else {
+        editingPageIndex = null;
+        currentBlob = blob;
+        resetFilters();
+        showPreview(blob);
+      }
     }, "image/jpeg", 0.95);
+  }
+
+  function clearAllPages() {
+    if (!pages.length) return;
+    if (!confirm("क्या आप वाकई सभी पेज एक साथ हटाना चाहते हैं?")) return;
+    pages.forEach(p => URL.revokeObjectURL(p.url));
+    pages = [];
+    document.getElementById("pdfResultBox").style.display = "none";
+    document.getElementById("status").innerText = "सभी पेज साफ़ कर दिए गए हैं।";
+    renderPages();
   }
 
   function resetFilters() {
@@ -737,7 +783,7 @@
     }
   }
 
-  // ===== फोटो ऑटो-सेव (IndexedDB: Refresh होने पर भी फोटो सुरक्षित रहें) =====
+  // IndexedDB ऑटो-सेव
   const DB_NAME = "SmartToolsScannerDB";
   const STORE_NAME = "pagesStore";
 
