@@ -551,7 +551,7 @@ font-weight: bold;
 }
 
 /* =====================================
-GPS CAMERA
+GPS CAMERA - FIXED DESIGN
 ===================================== */
 
 #gps-tools {
@@ -584,146 +584,21 @@ color: #1455c0;
 margin-bottom: 15px;
 }
 
-#gps-tools select {
-margin-bottom: 15px;
-}
-
-#gpsVideo {
-display: block;
-width: 100%;
-max-height: 480px;
-object-fit: contain;
-background: #111;
-border-radius: 14px;
+#gps-tools .gps-start-panel {
+background: white;
+padding: 25px 15px;
 margin: 15px auto;
+border-radius: 15px;
 }
 
-#gpsCanvas {
-display: block;
-width: 100%;
-height: auto;
-max-height: 600px;
-object-fit: contain;
-background: #edf4ff;
-border-radius: 14px;
-margin: 18px auto;
+#gps-tools .gps-start-panel button {
+width: auto;
+padding: 14px 25px;
+background: #1455c0;
+color: white;
 }
 
-#gps-tools button {
-margin: 6px 4px;
-}
-
-#gps-tools #gpsStatus {
-background: #edf4ff;
-color: #1455c0;
-padding: 13px;
-margin: 15px 0;
-border-radius: 10px;
-font-weight: bold;
-overflow-wrap: anywhere;
-line-height: 1.7;
-}
-
-#gps-tools .gps-note {
-color: #68778d;
-font-size: 13px;
-line-height: 1.7;
-margin-top: 15px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (min-width: 700px) {
-
-.tools-grid {
-grid-template-columns: repeat(4, 1fr);
-}
-
-.hero h1 {
-font-size: 40px;
-}
-
-.calculator-section {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 20px;
-}
-
-.calculator-section > h2 {
-grid-column: 1 / -1;
-}
-
-.pdf-grid {
-grid-template-columns: repeat(3, 1fr);
-}
-
-#ai-tools .ai-card {
-padding: 28px;
-}
-
-}
-
-@media (max-width: 420px) {
-
-.logo {
-font-size: 20px;
-}
-
-.hero {
-padding: 40px 12px;
-}
-
-.hero h1 {
-font-size: 25px;
-}
-
-.hero p {
-font-size: 15px;
-}
-
-.calculator-box {
-padding: 18px;
-}
-
-.pdf-grid {
-gap: 10px;
-}
-
-.pdf-card {
-padding: 15px 10px;
-}
-
-.bottom-nav button {
-padding: 5px 8px;
-}
-
-#poster-tools,
-#ai-tools {
-padding: 25px 12px;
-}
-
-#ai-tools .ai-card,
-#poster-tools .poster-preview {
-padding: 16px;
-}
-
-#gps-tools {
-padding: 25px 12px;
-}
-
-#gps-tools .gps-card {
-padding: 15px;
-}
-
-#gps-tools button {
-width: 100%;
-margin: 6px 0;
-}
-
-}
-/* =====================================
-GPS CAMERA - FULL SCREEN DESIGN
-===================================== */
+/* FULL SCREEN CAMERA */
 
 #gps-tools .gps-camera-view {
 display: none;
@@ -735,40 +610,58 @@ height: 100dvh;
 background: #000;
 z-index: 10000;
 overflow: hidden;
+padding: 0;
+margin: 0;
+border-radius: 0;
 }
 
 #gps-tools .gps-camera-view video {
 position: absolute;
 inset: 0;
+display: block;
 width: 100%;
 height: 100%;
+max-height: none;
 object-fit: cover;
 background: #000;
+border-radius: 0;
+margin: 0;
 }
 
-.gps-camera-top {
+/* CAMERA TOP BUTTONS */
+
+#gps-tools .gps-camera-top {
 position: absolute;
 top: max(15px, env(safe-area-inset-top));
 left: 0;
 right: 0;
 display: flex;
 justify-content: space-between;
+align-items: center;
 padding: 0 20px;
-z-index: 2;
+z-index: 5;
 }
 
-.gps-round-btn {
-width: 48px;
+#gps-tools .gps-round-btn {
+display: flex;
+justify-content: center;
+align-items: center;
+width: 48px !important;
+min-width: 48px;
 height: 48px;
+padding: 0;
+margin: 0;
 border: 2px solid white;
 border-radius: 50%;
-background: rgba(0,0,0,0.55);
+background: rgba(0,0,0,0.65);
 color: white;
 font-size: 23px;
-cursor: pointer;
+box-shadow: none;
 }
 
-.gps-camera-bottom {
+/* CAMERA BOTTOM */
+
+#gps-tools .gps-camera-bottom {
 position: absolute;
 bottom: max(25px, env(safe-area-inset-bottom));
 left: 0;
@@ -778,36 +671,50 @@ flex-direction: column;
 align-items: center;
 gap: 12px;
 color: white;
-z-index: 2;
+z-index: 5;
+padding: 0 12px;
 }
 
-#gpsStatus {
-background: rgba(0,0,0,0.65);
+#gps-tools #gpsStatus {
+display: inline-block;
+width: auto;
+max-width: 90%;
+background: rgba(0,0,0,0.72);
 color: white;
 padding: 10px 15px;
+margin: 0;
 border-radius: 20px;
 text-align: center;
-max-width: 90%;
 font-size: 14px;
+font-weight: normal;
+overflow-wrap: anywhere;
+line-height: 1.5;
 }
 
-.gps-capture-btn {
-width: 76px;
+#gps-tools .gps-capture-btn {
+display: flex;
+justify-content: center;
+align-items: center;
+width: 76px !important;
+min-width: 76px;
 height: 76px;
+padding: 0;
+margin: 0;
 border: 5px solid white;
 border-radius: 50%;
-background: #fff;
+background: white;
+color: #1455c0;
 box-shadow: 0 0 0 5px rgba(255,255,255,0.35);
 font-size: 30px;
-cursor: pointer;
 }
 
-.gps-camera-bottom span {
+#gps-tools .gps-camera-bottom span {
+color: white;
 font-size: 15px;
 font-weight: bold;
 }
 
-/* GPS PHOTO PREVIEW FULL SCREEN */
+/* GPS PHOTO PREVIEW */
 
 #gps-tools .gps-preview-view {
 display: none;
@@ -822,26 +729,29 @@ color: white;
 z-index: 10001;
 padding: max(20px, env(safe-area-inset-top)) 15px max(25px, env(safe-area-inset-bottom));
 text-align: center;
-box-sizing: border-box;
+border-radius: 0;
+margin: 0;
 }
 
-.gps-preview-view h3 {
+#gps-tools .gps-preview-view h3 {
+color: white;
 margin: 15px 0 20px;
 font-size: 21px;
 }
 
-.gps-preview-view canvas {
+#gps-tools .gps-preview-view canvas {
 display: block;
 width: 100%;
 max-width: 600px;
 max-height: 68vh;
+height: auto;
 object-fit: contain;
 margin: 0 auto 20px;
 background: #000;
 border-radius: 10px;
 }
 
-.gps-preview-buttons {
+#gps-tools .gps-preview-buttons {
 display: flex;
 flex-wrap: wrap;
 justify-content: center;
@@ -850,51 +760,115 @@ max-width: 600px;
 margin: 0 auto;
 }
 
-.gps-preview-buttons button {
+#gps-tools .gps-preview-buttons button {
+width: auto;
 flex: 1 1 140px;
 padding: 13px 12px;
+margin: 0;
 border: none;
 border-radius: 10px;
 background: #1769e0;
 color: white;
 font-size: 14px;
 font-weight: bold;
-cursor: pointer;
 }
 
-.gps-preview-buttons button:active,
-.gps-capture-btn:active,
-.gps-round-btn:active {
+/* GPS BUTTON EFFECTS */
+
+#gps-tools .gps-round-btn:active,
+#gps-tools .gps-capture-btn:active {
 transform: scale(0.95);
 }
 
-/* GPS START BUTTON */
+/* RESPONSIVE DESIGN */
 
-.gps-start-panel {
-text-align: center;
-padding: 25px 15px;
-margin: 15px auto;
-background: white;
-border-radius: 15px;
+@media (min-width: 700px) {
+
+.tools-grid {
+    grid-template-columns: repeat(4, 1fr);
 }
 
-.gps-start-panel button {
-padding: 14px 25px;
-border: none;
-border-radius: 10px;
-background: #1455c0;
-color: white;
-font-size: 16px;
-font-weight: bold;
-cursor: pointer;
+.hero h1 {
+    font-size: 40px;
+}
+
+.calculator-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.calculator-section > h2 {
+    grid-column: 1 / -1;
+}
+
+.pdf-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#ai-tools .ai-card {
+    padding: 28px;
+}
+
 }
 
 @media (max-width: 480px) {
-.gps-preview-buttons {
-flex-direction: column;
+
+.logo {
+    font-size: 20px;
 }
 
-.gps-preview-buttons button {
+.hero {
+    padding: 40px 12px;
+}
+
+.hero h1 {
+    font-size: 25px;
+}
+
+.hero p {
+    font-size: 15px;
+}
+
+.calculator-box {
+    padding: 18px;
+}
+
+.pdf-grid {
+    gap: 10px;
+}
+
+.pdf-card {
+    padding: 15px 10px;
+}
+
+.bottom-nav button {
+    padding: 5px 8px;
+}
+
+#poster-tools,
+#ai-tools {
+    padding: 25px 12px;
+}
+
+#ai-tools .ai-card,
+#poster-tools .poster-preview {
+    padding: 16px;
+}
+
+#gps-tools {
+    padding: 25px 12px;
+}
+
+#gps-tools .gps-card {
+    padding: 15px;
+}
+
+#gps-tools .gps-preview-buttons {
+    flex-direction: column;
+}
+
+#gps-tools .gps-preview-buttons button {
     width: 100%;
     flex: auto;
 }
