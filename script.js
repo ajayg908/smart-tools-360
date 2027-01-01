@@ -2821,8 +2821,461 @@ setTimeout(() => {
 async function shareGPSPhoto() {
 
 if (!gpsCapturedBlob) {
+// ============================================
+// GPS CAMERA - FULL SCREEN VERSION
+// ============================================
 
-    alert("पहले फोटो कैप्चर करें।");
+let gpsCameraStream = null;
+let gpsCapturedBlob = null;
+let gpsCurrentLocation = null;
+let gpsFacingMode = "environment";
+let gpsPlaceName = "Location unavailable";
+
+// GET GPS LOCATION
+function getGPSPosition() {
+
+return new Promise(resolve => {
+
+    const status = document.getElementById("gpsStatus");
+
+    if (!navigator.geolocation) {
+        resolve(null);
+        return;
+    }
+
+    if (status) {
+        status.innerText = "GPS लोकेशन प्राप्त हो रही है...";
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        position => {
+
+            gpsCurrentLocation = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+                accuracy: position.coords.accuracy
+            };
+
+            resolve(gpsCurrentLocation);
+
+        },
+
+        error => {
+
+            gpsCurrentLocation = null;
+            resolve(null);
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0
+        }
+
+    );
+
+});
+
+}
+
+// GET PLACE NAME
+async function getGPSPlaceName(latitude, longitude) {
+
+gpsPlaceName = "Place name unavailable";
+
+try {
+
+    const url =
+        "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+        encodeURIComponent(latitude) +
+        "&lon=" +
+        encodeURIComponent(longitude);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Location service error");
+    }
+
+    const data = await response.json();
+    const address = data.address || {};
+
+    const place =
+        address.village ||
+        address.town ||
+        address.city ||
+        address.suburb ||
+        address.hamlet ||
+        address.locality ||
+        address.county ||
+        "";
+
+    const district =
+        address.state_district ||
+        address.district ||
+        "";
+
+    const state = address.state || "";
+
+    const parts = [place, district, state]
+        .filter((value, index, array) =>
+            value && array.indexOf(value) === index
+        );
+
+    gpsPlaceName = parts.length
+        ? parts.join(", ")
+        : (data.display_name || "Place name unavailable");
+
+    return gpsPlaceName;
+
+} catch (error) {
+
+    console.log("Place name error:", error);
+
+    return gpsPlaceName;
+
+}
+
+}
+
+// START CAMERA
+async function startGPSCamera() {
+
+const video = document.getElementById("gpsVideo");
+const cameraView = document.getElementById("gpsCameraView");
+const previewView = document.getElementById("gpsPreviewView");
+const startPanel = document.getElementById("gpsStartPanel");
+const status = document.getElementById("gpsStatus");
+
+if (!video) return;
+
+if (!navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia) {
+
+    alert("Camera के लिए HTTPS वेबसाइट खोलें।");
+    return;
+
+}
+
+try {
+
+    stopGPSCamera();
+
+    gpsCapturedBlob = null;
+
+    if (previewView) previewView.style.display = "none";
+    if (startPanel) startPanel.style.display = "none";
+    if (cameraView) cameraView.style.display = "block";
+
+    gpsCameraStream =
+        await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: {
+                    ideal: gpsFacingMode
+                }
+            },
+
+            audio: false
+
+        });
+
+    video.srcObject = gpsCameraStream;
+
+    await video.play();
+
+    if (status) {
+        status.innerText = "कैमरा चालू है। GPS प्राप्त हो रहा है...";
+    }
+
+    getGPSPosition().then(async location => {
+
+        if (location) {
+
+            await getGPSPlaceName(
+                location.latitude,
+                location.longitude
+            );
+
+            if (status && gpsCameraStream) {
+
+                status.innerText =
+                    "📍 " + gpsPlaceName +
+                    "\nGPS तैयार है।";
+
+            }
+
+        } else if (status) {
+
+            status.innerText =
+                "कैमरा चालू है। GPS उपलब्ध नहीं है।";
+
+        }
+
+    });
+
+} catch (error) {
+
+    console.error(error);
+
+    if (cameraView) cameraView.style.display = "none";
+    if (startPanel) startPanel.style.display = "block";
+
+    alert("कैमरा शुरू नहीं हुआ। Camera Permission Allow करें।");
+
+}
+
+}
+
+// SWITCH FRONT / BACK CAMERA
+async function switchGPSCamera() {
+
+if (!gpsCameraStream) {
+    alert("पहले कैमरा चालू करें।");
+    return;
+}
+
+gpsFacingMode =
+    gpsFacingMode === "environment"
+        ? "user"
+        : "environment";
+
+await startGPSCamera();
+
+}
+
+// STOP CAMERA
+function stopGPSCamera() {
+
+if (gpsCameraStream) {
+
+    gpsCameraStream.getTracks().forEach(track => {
+        track.stop();
+    });
+
+    gpsCameraStream = null;
+
+}
+
+const video = document.getElementById("gpsVideo");
+
+if (video) {
+    video.srcObject = null;
+}
+
+}
+
+// CLOSE CAMERA
+function closeGPSCamera() {
+
+stopGPSCamera();
+
+const cameraView = document.getElementById("gpsCameraView");
+const previewView = document.getElementById("gpsPreviewView");
+const startPanel = document.getElementById("gpsStartPanel");
+
+if (cameraView) cameraView.style.display = "none";
+if (previewView) previewView.style.display = "none";
+if (startPanel) startPanel.style.display = "block";
+
+}
+
+// CAPTURE PHOTO
+async function captureGPSPhoto() {
+
+const video = document.getElementById("gpsVideo");
+const canvas = document.getElementById("gpsCanvas");
+const status = document.getElementById("gpsStatus");
+
+if (!video || !canvas || !video.videoWidth) {
+
+    alert("पहले कैमरा चालू करें।");
+    return;
+
+}
+
+if (status) {
+    status.innerText = "फोटो और GPS तैयार हो रहे हैं...";
+}
+
+const location = await getGPSPosition();
+
+if (location) {
+
+    await getGPSPlaceName(
+        location.latitude,
+        location.longitude
+    );
+
+} else {
+
+    gpsPlaceName = "Location unavailable";
+
+}
+
+const width = video.videoWidth;
+const height = video.videoHeight;
+
+canvas.width = width;
+canvas.height = height;
+
+const ctx = canvas.getContext("2d");
+
+ctx.drawImage(video, 0, 0, width, height);
+
+// PHOTO INFORMATION PANEL
+
+const stampHeight = Math.max(190, height * 0.27);
+const padding = Math.max(15, width * 0.035);
+const fontSize = Math.max(15, width * 0.025);
+
+ctx.fillStyle = "rgba(0,0,0,0.82)";
+
+ctx.fillRect(
+    0,
+    height - stampHeight,
+    width,
+    stampHeight
+);
+
+const now = new Date();
+
+const date = now.toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+});
+
+const time = now.toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+});
+
+const lines = [
+
+    "SMART TOOLS 360 | GPS CAMERA",
+
+    "Location: " + gpsPlaceName,
+
+    location
+        ? "Latitude: " + location.latitude.toFixed(6)
+        : "Latitude: GPS unavailable",
+
+    location
+        ? "Longitude: " + location.longitude.toFixed(6)
+        : "Longitude: GPS unavailable",
+
+    "Date: " + date + " | Time: " + time + " IST"
+
+];
+
+const lineGap = stampHeight / 6;
+
+ctx.textAlign = "left";
+ctx.textBaseline = "middle";
+
+lines.forEach((line, index) => {
+
+    ctx.font = index === 0
+        ? `bold ${fontSize * 1.05}px Arial`
+        : `${fontSize}px Arial`;
+
+    ctx.fillStyle = index === 0
+        ? "#ffd43b"
+        : "#ffffff";
+
+    let text = line;
+
+    while (
+        text.length > 10 &&
+        ctx.measureText(text).width > width - padding * 2
+    ) {
+        text = text.slice(0, -1);
+    }
+
+    if (text !== line) {
+        text = text.slice(0, -3) + "...";
+    }
+
+    ctx.fillText(
+        text,
+        padding,
+        height - stampHeight + lineGap * (index + 0.8)
+    );
+
+});
+
+canvas.toBlob(blob => {
+
+    if (!blob) {
+
+        if (status) status.innerText = "फोटो तैयार नहीं हुई।";
+        return;
+
+    }
+
+    gpsCapturedBlob = blob;
+
+    stopGPSCamera();
+
+    const cameraView = document.getElementById("gpsCameraView");
+    const previewView = document.getElementById("gpsPreviewView");
+
+    if (cameraView) cameraView.style.display = "none";
+    if (previewView) previewView.style.display = "block";
+
+}, "image/jpeg", 0.95);
+
+}
+
+// RETAKE PHOTO
+function retakeGPSPhoto() {
+
+gpsCapturedBlob = null;
+
+startGPSCamera();
+
+}
+
+// DOWNLOAD PHOTO
+function downloadGPSPhoto() {
+
+if (!gpsCapturedBlob) {
+
+    alert("पहले फोटो लें।");
+    return;
+
+}
+
+const url = URL.createObjectURL(gpsCapturedBlob);
+
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "GPS-Photo-" + Date.now() + ".jpg";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(() => {
+    URL.revokeObjectURL(url);
+}, 3000);
+
+}
+
+// SHARE PHOTO
+async function shareGPSPhoto() {
+
+if (!gpsCapturedBlob) {
+
+    alert("पहले फोटो लें।");
     return;
 
 }
@@ -2830,9 +3283,7 @@ if (!gpsCapturedBlob) {
 const file = new File(
     [gpsCapturedBlob],
     "GPS-Photo.jpg",
-    {
-        type: "image/jpeg"
-    }
+    { type: "image/jpeg" }
 );
 
 try {
@@ -2840,22 +3291,22 @@ try {
     if (
         navigator.share &&
         navigator.canShare &&
-        navigator.canShare({
-            files: [file]
-        })
+        navigator.canShare({ files: [file] })
     ) {
 
         await navigator.share({
+
             files: [file],
             title: "GPS Camera Photo",
-            text: "Photo captured using Smart Tools 360"
+            text: "Smart Tools 360 GPS Camera"
+
         });
 
     } else {
 
         downloadGPSPhoto();
 
-        alert("फोटो डाउनलोड हो गई है। अब इसे शेयर कर सकते हैं।");
+        alert("फोटो डाउनलोड हो गई है।");
 
     }
 
