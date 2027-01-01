@@ -146,6 +146,73 @@
     margin-top: 8px; flex-shrink: 0;
   }
   .crop-bar { display: none; }
+/* ===== सभी बटन और ज़ूम स्लाइडर को दोगुना बड़ा व साफ़ करें ===== */
+
+/* 1. सामान्य बटन (Crop, Rotate, दोबारा फोटो, Use Photo, Zoom +/-, PDF) */
+button {
+  min-height: 76px !important;
+  padding: 18px 20px !important;
+  font-size: 24px !important;
+  border-radius: 16px !important;
+  line-height: 1.2 !important;
+}
+
+/* 2. कैमरा के ऊपर वाले बटन (✕ और ⚡) */
+.cam-top button {
+  width: 82px !important;
+  height: 82px !important;
+  min-height: 82px !important;
+  font-size: 36px !important;
+}
+
+/* 3. कैमरा के नीचे वाले साइड बटन (Gallery और Switch Camera) */
+.cam-bottom .side-btn {
+  width: 96px !important;
+  height: 96px !important;
+  min-height: 96px !important;
+  font-size: 44px !important;
+}
+
+/* 4. बीच वाला बड़ा शटर बटन (फोटो खींचने वाला) */
+.cam-bottom .shutter {
+  width: 128px !important;
+  height: 128px !important;
+  min-height: 128px !important;
+  font-size: 56px !important;
+  border-width: 8px !important;
+}
+
+/* 5. लाइव कैमरा ज़ूम स्लाइडर को बड़ा और पकड़ने में आसान बनाएँ */
+.cam-zoom-box {
+  bottom: 175px !important;
+  padding: 14px 22px !important;
+  font-size: 22px !important;
+  gap: 14px !important;
+  border-width: 2px !important;
+}
+.cam-zoom-box input[type="range"] {
+  width: 210px !important;
+  height: 28px !important;
+}
+
+/* 6. प्रीव्यू का '✕' बंद करने वाला बटन */
+.prev-header {
+  font-size: 24px !important;
+  padding: 10px 6px 14px !important;
+}
+.prev-header button {
+  width: 70px !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  font-size: 32px !important;
+}
+
+/* 7. क्रॉप के ➕ ज़ूम इन / ➖ ज़ूम आउट बटन */
+.zoom-bar button {
+  min-height: 68px !important;
+  font-size: 22px !important;
+}
+
 </style>
 </head>
 <body>
