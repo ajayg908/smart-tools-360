@@ -2302,4 +2302,318 @@ function getGPSPosition() {
                     longitude: position.coords.longitude
                 };
 
-                resolve(
+                resolve(gpsPosition);
+            },
+
+            error => reject(error),
+
+            {
+                enableHighAccuracy: true,
+                timeout: 20000,
+                maximumAge: 0
+            }
+        );
+    });
+}
+
+
+async function getGPSPlaceName(latitude, longitude) {
+
+    try {
+
+        const url =
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;
+
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        if (data && data.address) {
+
+            const a = data.address;
+
+            return [
+                a.village || a.town || a.city || a.suburb || "",
+                a.county || a.district || "",
+                a.state || ""
+            ].filter(Boolean).join(", ") || data.display_name;
+        }
+
+        return "स्थान का नाम उपलब्ध नहीं";
+
+    } catch (error) {
+
+        console.error("Place name error:", error);
+
+        return "स्थान का नाम उपलब्ध नहीं";
+    }
+}
+
+
+async function startGPSCamera() {
+
+    const video = document.getElementById("gpsVideo");
+    const cameraView = document.getElementById("gpsCameraView");
+    const startPanel = document.getElementById("gpsStartPanel");
+    const preview = document.getElementById("gpsPreviewView");
+    const status = document.getElementById("gpsStatus");
+
+    try {
+
+        status.innerText = "कैमरा और GPS शुरू हो रहे हैं...";
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            status.innerText = "इस ब्राउज़र में कैमरा उपलब्ध नहीं है। HTTPS पर खोलें।";
+            return;
+        }
+
+        gpsStream = await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: gpsFacingMode,
+                width: { ideal: 1920 },
+                height: { ideal: 1080 }
+            },
+
+            audio: false
+        });
+
+        video.srcObject = gpsStream;
+
+        await video.play();
+
+        cameraView.style.display = "block";
+        startPanel.style.display = "none";
+        preview.style.display = "none";
+
+        status.innerText = "GPS Location प्राप्त की जा रही है...";
+
+        try {
+
+            await getGPSPosition();
+
+            status.innerText = "GPS तैयार है। फोटो खींचें।";
+
+        } catch (error) {
+
+            status.innerText = "Location अनुमति दें या GPS चालू करें।";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.innerText = "कैमरा शुरू नहीं हुआ। कैमरा अनुमति दें।";
+    }
+}
+
+
+async function switchGPSCamera() {
+
+    gpsFacingMode = gpsFacingMode === "environment" ? "user" : "environment";
+
+    if (gpsStream) {
+        stopGPSCamera();
+    }
+
+    await startGPSCamera();
+}
+
+
+function stopGPSCamera() {
+
+    if (gpsStream) {
+
+        gpsStream.getTracks().forEach(track => track.stop());
+
+        gpsStream = null;
+    }
+
+    const video = document.getElementById("gpsVideo");
+
+    if (video) {
+        video.pause();
+        video.srcObject = null;
+    }
+}
+
+
+function closeGPSCamera() {
+
+    stopGPSCamera();
+
+    document.getElementById("gpsCameraView").style.display = "none";
+    document.getElementById("gpsPreviewView").style.display = "none";
+    document.getElementById("gpsStartPanel").style.display = "block";
+}
+
+
+async function captureGPSPhoto() {
+
+    const video = document.getElementById("gpsVideo");
+    const canvas = document.getElementById("gpsCanvas");
+    const status = document.getElementById("gpsStatus");
+
+    if (!gpsStream || !video.videoWidth) {
+        status.innerText = "कैमरा चालू नहीं है।";
+        return;
+    }
+
+    status.innerText = "GPS जानकारी प्राप्त हो रही है...";
+
+    try {
+
+        if (!gpsPosition) {
+            await getGPSPosition();
+        }
+
+        gpsPlaceName = await getGPSPlaceName(
+            gpsPosition.latitude,
+            gpsPosition.longitude
+        );
+
+        const width = video.videoWidth;
+        const height = video.videoHeight;
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(video, 0, 0, width, height);
+
+        const boxHeight = Math.max(160, height * 0.17);
+
+        ctx.fillStyle = "rgba(0,0,0,0.70)";
+        ctx.fillRect(0, height - boxHeight, width, boxHeight);
+
+        const now = new Date();
+
+        const date = now.toLocaleDateString("en-IN", {
+            timeZone: "Asia/Kolkata"
+        });
+
+        const time = now.toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour12: true
+        });
+
+        const fontSize = Math.max(22, width * 0.025);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "left";
+        ctx.font = `bold ${fontSize}px Arial`;
+
+        const left = width * 0.035;
+
+        let y = height - boxHeight + fontSize * 1.5;
+
+        ctx.fillText("📍 " + gpsPlaceName, left, y, width * 0.92);
+
+        y += fontSize * 1.5;
+
+        ctx.font = `${fontSize * 0.85}px Arial`;
+
+        ctx.fillText(
+            "Latitude: " + gpsPosition.latitude.toFixed(6),
+            left,
+            y
+        );
+
+        y += fontSize * 1.3;
+
+        ctx.fillText(
+            "Longitude: " + gpsPosition.longitude.toFixed(6),
+            left,
+            y
+        );
+
+        y += fontSize * 1.3;
+
+        ctx.fillText("Date: " + date + "   Time: " + time, left, y);
+
+        canvas.toBlob(blob => {
+
+            if (!blob) {
+                status.innerText = "फोटो तैयार नहीं हो सकी।";
+                return;
+            }
+
+            gpsPhotoBlob = blob;
+
+            document.getElementById("gpsCameraView").style.display = "none";
+            document.getElementById("gpsPreviewView").style.display = "block";
+
+            stopGPSCamera();
+
+        }, "image/jpeg", 0.95);
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.innerText = "GPS Location नहीं मिल सकी। Location अनुमति जाँचें।";
+    }
+}
+
+
+function retakeGPSPhoto() {
+
+    gpsPhotoBlob = null;
+
+    document.getElementById("gpsPreviewView").style.display = "none";
+
+    startGPSCamera();
+}
+
+
+function downloadGPSPhoto() {
+
+    if (!gpsPhotoBlob) {
+        alert("पहले फोटो खींचें।");
+        return;
+    }
+
+    downloadImageBlob(gpsPhotoBlob, "GPS-Location-Photo.jpg");
+}
+
+
+async function shareGPSPhoto() {
+
+    if (!gpsPhotoBlob) {
+        alert("पहले फोटो खींचें।");
+        return;
+    }
+
+    const file = new File(
+        [gpsPhotoBlob],
+        "GPS-Location-Photo.jpg",
+        { type: "image/jpeg" }
+    );
+
+    try {
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+
+            await navigator.share({
+                files: [file],
+                title: "GPS Camera Photo"
+            });
+
+        } else {
+
+            downloadGPSPhoto();
+
+            alert("फोटो डाउनलोड हो गई है। अब इसे शेयर कर सकते हैं।");
+        }
+
+    } catch (error) {
+
+        console.error(error);
+    }
+}
+
+
+// ============================================
+// END OF SMART TOOLS 360
+// ============================================
