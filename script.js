@@ -1577,6 +1577,1060 @@ async function createDocumentPDF() {
 function saveDocumentPDF() {
 
     const blob = window.generatedDocumentPDF;
+// ============================================
+// 10. DOCUMENT MAKER - ADVANCED CAMERA EDITION
+// ============================================
+
+let documentPages = [];
+let documentCameraStream = null;
+let documentFacingMode = "environment";
+let documentCropper = null;
+let documentPreviewURL = null;
+let documentPageCounter = 0;
+let draggedDocumentIndex = null;
+
+let capturedDocumentBlob = null;
+let documentTorchOn = false;
+let documentCropMode = false;
+
+
+// ADD PAGE
+
+function addDocumentPage(blob, name) {
+
+    if (!blob) return;
+
+    const page = {
+        id: ++documentPageCounter,
+        blob,
+        name: name || "Document Page",
+        rotation: 0,
+        objectURL: URL.createObjectURL(blob)
+    };
+
+    documentPages.push(page);
+    renderDocumentPages();
+}
+
+
+// OPEN GALLERY
+
+function openDocumentGallery() {
+
+    const input = document.getElementById("documentGalleryInput");
+
+    if (input) input.click();
+}
+
+
+// GALLERY FILES
+
+async function handleDocumentGallery(event) {
+
+    const files = Array.from(event.target.files || []);
+    const status = document.getElementById("documentStatus");
+
+    if (!files.length) return;
+
+    if (status) status.innerText = "फोटो जोड़ी जा रही हैं...";
+
+    for (const file of files) {
+
+        if (file.type.startsWith("image/")) {
+            addDocumentPage(file, file.name);
+        }
+    }
+
+    event.target.value = "";
+
+    renderDocumentPages();
+
+    if (status) {
+        status.innerText = `${documentPages.length} पेज तैयार हैं।`;
+    }
+}
+
+
+// CAMERA SOUND
+
+function playDocumentShutterSound() {
+
+    try {
+
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        const audio = new AudioContextClass();
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(1200, audio.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(
+            500,
+            audio.currentTime + 0.12
+        );
+
+        gain.gain.setValueAtTime(0.25, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + 0.15
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start();
+        oscillator.stop(audio.currentTime + 0.15);
+
+        oscillator.onended = () => audio.close();
+
+    } catch (error) {
+        console.log("Shutter sound unavailable");
+    }
+}
+
+
+// SCREEN FLASH EFFECT
+
+function showDocumentFlashEffect() {
+
+    const cameraView = document.getElementById("documentCameraView");
+
+    if (!cameraView) return;
+
+    const flash = document.createElement("div");
+
+    flash.className = "document-screen-flash";
+
+    cameraView.appendChild(flash);
+
+    setTimeout(() => flash.remove(), 250);
+}
+
+
+// CREATE CAMERA PREVIEW INTERFACE
+
+function createDocumentCameraPreview() {
+
+    const cameraView = document.getElementById("documentCameraView");
+
+    if (!cameraView) return;
+
+    let preview = document.getElementById("documentCapturePreview");
+
+    if (preview) return;
+
+    preview = document.createElement("div");
+
+    preview.id = "documentCapturePreview";
+    preview.className = "document-capture-preview";
+
+    preview.innerHTML = `
+        <div class="document-capture-header">
+            <span>📷 फोटो का Preview</span>
+            <button type="button" id="documentPreviewClose">✕</button>
+        </div>
+
+        <div class="document-capture-image-area">
+            <img id="documentCapturedImage" alt="Captured Photo">
+        </div>
+
+        <div class="document-edit-tools" id="documentEditTools">
+
+            <button type="button" id="documentCropButton">
+                ✂️ Crop
+            </button>
+
+            <button type="button" id="documentRotateButton">
+                ↻ Rotate
+            </button>
+
+        </div>
+
+        <div class="document-crop-actions" id="documentCropActions">
+
+            <button type="button" id="documentSaveCrop">
+                ✓ Crop लागू करें
+            </button>
+
+            <button type="button" id="documentCancelCrop">
+                वापस जाएँ
+            </button>
+
+        </div>
+
+        <div class="document-capture-actions">
+
+            <button type="button" id="documentRetakeButton">
+                🔄 दोबारा फोटो
+            </button>
+
+            <button type="button" id="documentUsePhotoButton">
+                ✓ Use Photo
+            </button>
+
+        </div>
+    `;
+
+    cameraView.appendChild(preview);
+
+    document.getElementById("documentPreviewClose").onclick =
+        hideDocumentCapturePreview;
+
+    document.getElementById("documentRetakeButton").onclick =
+        hideDocumentCapturePreview;
+
+    document.getElementById("documentUsePhotoButton").onclick =
+        useCapturedDocumentPhoto;
+
+    document.getElementById("documentRotateButton").onclick =
+        rotateCapturedDocumentPhoto;
+
+    document.getElementById("documentCropButton").onclick =
+        startCapturedDocumentCrop;
+
+    document.getElementById("documentSaveCrop").onclick =
+        saveCapturedDocumentCrop;
+
+    document.getElementById("documentCancelCrop").onclick =
+        cancelCapturedDocumentCrop;
+}
+
+
+// CAMERA START
+
+async function openDocumentCamera() {
+
+    const cameraView = document.getElementById("documentCameraView");
+    const video = document.getElementById("documentVideo");
+
+    if (!cameraView || !video) {
+        alert("Camera HTML उपलब्ध नहीं है।");
+        return;
+    }
+
+    closeDocumentCamera();
+
+    try {
+
+        cameraView.style.display = "flex";
+
+        createDocumentCameraPreview();
+        setupDocumentCameraButtons();
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+
+            throw new Error("Camera API unavailable");
+        }
+
+        documentCameraStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: {
+                    facingMode: { ideal: documentFacingMode },
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 }
+                },
+
+                audio: false
+            });
+
+        video.srcObject = documentCameraStream;
+
+        await video.play();
+
+        documentTorchOn = false;
+        updateDocumentFlashButton();
+
+    } catch (error) {
+
+        console.error(error);
+
+        cameraView.style.display = "none";
+
+        alert(
+            "कैमरा शुरू नहीं हुआ। कैमरा अनुमति दें और HTTPS वेबसाइट खोलें।"
+        );
+    }
+}
+
+
+// CREATE / UPDATE CAMERA BUTTONS
+
+function setupDocumentCameraButtons() {
+
+    const top = document.querySelector(".document-camera-top");
+    const controls = document.querySelector(".document-camera-controls");
+
+    if (top && !document.getElementById("documentFlashButton")) {
+
+        const flashButton = document.createElement("button");
+
+        flashButton.id = "documentFlashButton";
+        flashButton.type = "button";
+        flashButton.className = "document-camera-btn";
+        flashButton.innerHTML = "⚡";
+        flashButton.title = "Flash ON/OFF";
+
+        flashButton.onclick = toggleDocumentFlash;
+
+        top.appendChild(flashButton);
+    }
+
+    if (controls) {
+
+        const buttons = controls.querySelectorAll("button");
+
+        buttons.forEach(button => {
+            button.classList.add("document-camera-btn-large");
+        });
+    }
+}
+
+
+// FLASH BUTTON
+
+function updateDocumentFlashButton() {
+
+    const button = document.getElementById("documentFlashButton");
+
+    if (!button) return;
+
+    button.innerHTML = documentTorchOn ? "⚡ ON" : "⚡ OFF";
+    button.classList.toggle("flash-active", documentTorchOn);
+}
+
+
+// FLASH ON / OFF
+
+async function toggleDocumentFlash() {
+
+    if (!documentCameraStream) return;
+
+    const track = documentCameraStream.getVideoTracks()[0];
+
+    if (!track) return;
+
+    try {
+
+        const capabilities = track.getCapabilities
+            ? track.getCapabilities()
+            : {};
+
+        if (!capabilities.torch) {
+
+            alert(
+                "इस मोबाइल कैमरे या ब्राउज़र में Flash Torch सपोर्ट उपलब्ध नहीं है।"
+            );
+
+            return;
+        }
+
+        documentTorchOn = !documentTorchOn;
+
+        await track.applyConstraints({
+            advanced: [{ torch: documentTorchOn }]
+        });
+
+        updateDocumentFlashButton();
+
+    } catch (error) {
+
+        documentTorchOn = false;
+        updateDocumentFlashButton();
+
+        alert("Flash चालू नहीं हो सका।");
+        console.error(error);
+    }
+}
+
+
+// CLOSE CAMERA
+
+function closeDocumentCamera() {
+
+    if (documentCameraStream) {
+
+        documentCameraStream.getTracks().forEach(track => {
+            try {
+                track.stop();
+            } catch (error) {}
+        });
+
+        documentCameraStream = null;
+    }
+
+    documentTorchOn = false;
+
+    const video = document.getElementById("documentVideo");
+
+    if (video) {
+        video.pause();
+        video.srcObject = null;
+    }
+
+    const cameraView = document.getElementById("documentCameraView");
+
+    if (cameraView) {
+        cameraView.style.display = "none";
+    }
+
+    hideDocumentCapturePreview();
+}
+
+
+// SWITCH CAMERA
+
+async function switchDocumentCamera() {
+
+    documentFacingMode =
+        documentFacingMode === "environment"
+            ? "user"
+            : "environment";
+
+    await openDocumentCamera();
+}
+
+
+// CAPTURE PHOTO
+
+function captureDocumentPhoto() {
+
+    const video = document.getElementById("documentVideo");
+
+    if (!documentCameraStream || !video || !video.videoWidth) {
+
+        alert("कैमरा अभी तैयार नहीं है।");
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    playDocumentShutterSound();
+    showDocumentFlashEffect();
+
+    canvas.toBlob(blob => {
+
+        if (!blob) {
+            alert("फोटो कैप्चर नहीं हो सकी।");
+            return;
+        }
+
+        capturedDocumentBlob = blob;
+
+        showDocumentCapturePreview(blob);
+
+    }, "image/jpeg", 0.95);
+}
+
+
+// SHOW CAPTURED PHOTO
+
+function showDocumentCapturePreview(blob) {
+
+    createDocumentCameraPreview();
+
+    const preview = document.getElementById("documentCapturePreview");
+    const image = document.getElementById("documentCapturedImage");
+
+    if (documentPreviewURL) {
+        URL.revokeObjectURL(documentPreviewURL);
+    }
+
+    documentPreviewURL = URL.createObjectURL(blob);
+
+    image.src = documentPreviewURL;
+
+    preview.style.display = "flex";
+
+    image.style.display = "block";
+
+    document.getElementById("documentEditTools").style.display = "flex";
+
+    document.getElementById("documentCropActions").style.display = "none";
+
+    documentCropMode = false;
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+}
+
+
+// HIDE CAPTURE PREVIEW
+
+function hideDocumentCapturePreview() {
+
+    const preview = document.getElementById("documentCapturePreview");
+
+    if (preview) preview.style.display = "none";
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+
+    documentCropMode = false;
+
+    if (capturedDocumentBlob && documentPreviewURL) {
+        URL.revokeObjectURL(documentPreviewURL);
+        documentPreviewURL = null;
+    }
+
+    capturedDocumentBlob = null;
+}
+
+
+// USE PHOTO
+
+function useCapturedDocumentPhoto() {
+
+    if (!capturedDocumentBlob) {
+        alert("पहले फोटो खींचें।");
+        return;
+    }
+
+    addDocumentPage(
+        capturedDocumentBlob,
+        `Camera Page ${documentPages.length + 1}`
+    );
+
+    hideDocumentCapturePreview();
+
+    const status = document.getElementById("documentStatus");
+
+    if (status) {
+        status.innerText = "फोटो डॉक्यूमेंट में जोड़ दी गई है।";
+    }
+}
+
+
+// ROTATE CAPTURED PHOTO
+
+async function rotateCapturedDocumentPhoto() {
+
+    if (!capturedDocumentBlob) return;
+
+    try {
+
+        const image = await loadImage(capturedDocumentBlob);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = image.height;
+        canvas.height = image.width;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI / 2);
+
+        ctx.drawImage(
+            image,
+            -image.width / 2,
+            -image.height / 2
+        );
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/jpeg", 0.95);
+        });
+
+        if (blob) {
+            capturedDocumentBlob = blob;
+            showDocumentCapturePreview(blob);
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        alert("फोटो Rotate नहीं हो सकी।");
+    }
+}
+
+
+// START CROP
+
+function startCapturedDocumentCrop() {
+
+    const image = document.getElementById("documentCapturedImage");
+
+    if (!image || !capturedDocumentBlob) return;
+
+    if (typeof Cropper === "undefined") {
+        alert("Crop सुविधा लोड नहीं हुई।");
+        return;
+    }
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+
+    documentCropMode = true;
+
+    document.getElementById("documentEditTools").style.display = "none";
+    document.getElementById("documentCropActions").style.display = "flex";
+
+    documentCropper = new Cropper(image, {
+        viewMode: 1,
+        autoCropArea: 1,
+        responsive: true,
+        background: false
+    });
+}
+
+
+// SAVE CROP
+
+function saveCapturedDocumentCrop() {
+
+    if (!documentCropper) return;
+
+    const canvas = documentCropper.getCroppedCanvas({
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "high"
+    });
+
+    if (!canvas) return;
+
+    canvas.toBlob(blob => {
+
+        if (!blob) return;
+
+        capturedDocumentBlob = blob;
+
+        if (documentCropper) {
+            documentCropper.destroy();
+            documentCropper = null;
+        }
+
+        showDocumentCapturePreview(blob);
+
+    }, "image/jpeg", 0.95);
+}
+
+
+// CANCEL CROP
+
+function cancelCapturedDocumentCrop() {
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+
+    documentCropMode = false;
+
+    const image = document.getElementById("documentCapturedImage");
+
+    if (image && capturedDocumentBlob) {
+        showDocumentCapturePreview(capturedDocumentBlob);
+    }
+}
+
+
+// RENDER PAGE THUMBNAILS
+
+function renderDocumentPages() {
+
+    const grid = document.getElementById("documentPagesGrid");
+    const count = document.getElementById("documentPageCount");
+
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    if (count) {
+        count.innerText = `${documentPages.length} Pages`;
+    }
+
+    if (!documentPages.length) {
+
+        grid.innerHTML = `
+            <div class="document-empty">
+                अभी कोई फोटो नहीं जोड़ी गई है।
+            </div>
+        `;
+
+        return;
+    }
+
+    documentPages.forEach((page, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "document-page-card";
+        card.draggable = true;
+        card.dataset.index = index;
+
+        const img = document.createElement("img");
+
+        img.src = page.objectURL;
+        img.alt = `Page ${index + 1}`;
+        img.className = "document-thumbnail";
+        img.style.transform = `rotate(${page.rotation}deg)`;
+
+        const title = document.createElement("div");
+
+        title.className = "document-page-title";
+        title.innerText = `Page ${index + 1}`;
+
+        const controls = document.createElement("div");
+
+        controls.className = "document-page-controls";
+
+        controls.innerHTML = `
+            <button type="button" onclick="moveDocumentPage(${index},-1)">↑</button>
+            <button type="button" onclick="moveDocumentPage(${index},1)">↓</button>
+            <button type="button" onclick="rotateDocumentPage(${index})">↻</button>
+            <button type="button" onclick="cropDocumentPage(${index})">✂️</button>
+            <button type="button" onclick="deleteDocumentPage(${index})">✕</button>
+        `;
+
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(controls);
+
+        card.addEventListener("dragstart", function (event) {
+            draggedDocumentIndex = index;
+            event.dataTransfer.effectAllowed = "move";
+        });
+
+        card.addEventListener("dragover", function (event) {
+            event.preventDefault();
+            card.classList.add("drag-over");
+        });
+
+        card.addEventListener("dragleave", function () {
+            card.classList.remove("drag-over");
+        });
+
+        card.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+            card.classList.remove("drag-over");
+
+            if (draggedDocumentIndex === null ||
+                draggedDocumentIndex === index) return;
+
+            const moved = documentPages.splice(
+                draggedDocumentIndex,
+                1
+            )[0];
+
+            documentPages.splice(index, 0, moved);
+
+            draggedDocumentIndex = null;
+
+            renderDocumentPages();
+        });
+
+        card.addEventListener("dragend", function () {
+
+            draggedDocumentIndex = null;
+
+            document.querySelectorAll(".document-page-card")
+                .forEach(item => item.classList.remove("drag-over"));
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+
+// MOVE PAGE
+
+function moveDocumentPage(index, direction) {
+
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= documentPages.length) return;
+
+    const temp = documentPages[index];
+
+    documentPages[index] = documentPages[newIndex];
+    documentPages[newIndex] = temp;
+
+    renderDocumentPages();
+}
+
+
+// ROTATE PAGE
+
+function rotateDocumentPage(index) {
+
+    const page = documentPages[index];
+
+    if (!page) return;
+
+    page.rotation = (page.rotation + 90) % 360;
+
+    renderDocumentPages();
+}
+
+
+// DELETE PAGE
+
+function deleteDocumentPage(index) {
+
+    if (!documentPages[index]) return;
+
+    if (!confirm("क्या आप यह पेज हटाना चाहते हैं?")) return;
+
+    URL.revokeObjectURL(documentPages[index].objectURL);
+
+    documentPages.splice(index, 1);
+
+    renderDocumentPages();
+}
+
+
+// CROP EXISTING PAGE
+
+async function cropDocumentPage(index) {
+
+    const page = documentPages[index];
+
+    if (!page) return;
+
+    const modal = document.getElementById("documentCropModal");
+    const image = document.getElementById("documentCropImage");
+
+    if (!modal || !image) {
+        alert("Crop सुविधा उपलब्ध नहीं है।");
+        return;
+    }
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+
+    image.onload = function () {
+
+        if (typeof Cropper === "undefined") {
+            alert("Cropper Library लोड नहीं हुई।");
+            return;
+        }
+
+        documentCropper = new Cropper(image, {
+            viewMode: 1,
+            autoCropArea: 1
+        });
+    };
+
+    image.src = page.objectURL;
+
+    modal.style.display = "flex";
+
+    window.currentDocumentCropIndex = index;
+}
+
+
+// SAVE EXISTING PAGE CROP
+
+function saveDocumentCrop() {
+
+    if (!documentCropper) {
+        alert("पहले Crop क्षेत्र चुनें।");
+        return;
+    }
+
+    const index = window.currentDocumentCropIndex;
+
+    const canvas = documentCropper.getCroppedCanvas();
+
+    if (!canvas) return;
+
+    canvas.toBlob(blob => {
+
+        if (!blob) return;
+
+        const page = documentPages[index];
+
+        if (!page) return;
+
+        URL.revokeObjectURL(page.objectURL);
+
+        page.blob = blob;
+        page.objectURL = URL.createObjectURL(blob);
+        page.rotation = 0;
+
+        closeDocumentCrop();
+
+        renderDocumentPages();
+
+    }, "image/jpeg", 0.95);
+}
+
+
+// CLOSE EXISTING PAGE CROP
+
+function closeDocumentCrop() {
+
+    if (documentCropper) {
+        documentCropper.destroy();
+        documentCropper = null;
+    }
+
+    const modal = document.getElementById("documentCropModal");
+
+    if (modal) modal.style.display = "none";
+}
+
+
+function cancelDocumentCrop() {
+    closeDocumentCrop();
+}
+
+
+// CREATE PDF
+
+async function createDocumentPDF() {
+
+    const status = document.getElementById("documentStatus");
+
+    if (!documentPages.length) {
+        if (status) status.innerText = "पहले फोटो जोड़ें।";
+        return;
+    }
+
+    if (typeof PDFLib === "undefined") {
+        if (status) status.innerText = "PDF Library उपलब्ध नहीं है।";
+        return;
+    }
+
+    try {
+
+        if (status) status.innerText = "PDF बनाई जा रही है...";
+
+        const pdf = await PDFLib.PDFDocument.create();
+
+        const pageSize =
+            document.getElementById("documentPageSize")?.value || "A4";
+
+        const quality =
+            Number(document.getElementById("documentQuality")?.value || 0.92);
+
+        const A4_WIDTH = 595.28;
+        const A4_HEIGHT = 841.89;
+
+        for (const pageData of documentPages) {
+
+            const image = await loadImage(pageData.blob);
+
+            const rotation = pageData.rotation || 0;
+
+            const canvas = document.createElement("canvas");
+
+            const sideways = rotation === 90 || rotation === 270;
+
+            canvas.width = sideways ? image.height : image.width;
+            canvas.height = sideways ? image.width : image.height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(rotation * Math.PI / 180);
+
+            ctx.drawImage(image, -image.width / 2, -image.height / 2);
+
+            const convertedBlob = await new Promise(resolve => {
+                canvas.toBlob(resolve, "image/jpeg", quality);
+            });
+
+            if (!convertedBlob) {
+                throw new Error("Image conversion failed");
+            }
+
+            const embedded = await pdf.embedJpg(
+                await convertedBlob.arrayBuffer()
+            );
+
+            let pageWidth = A4_WIDTH;
+            let pageHeight = A4_HEIGHT;
+
+            if (pageSize === "Original") {
+                pageWidth = embedded.width;
+                pageHeight = embedded.height;
+            }
+
+            const pdfPage = pdf.addPage([pageWidth, pageHeight]);
+
+            const margin = pageSize === "Original" ? 0 : 20;
+
+            const maxWidth = pageWidth - margin * 2;
+            const maxHeight = pageHeight - margin * 2;
+
+            const scale = Math.min(
+                maxWidth / embedded.width,
+                maxHeight / embedded.height
+            );
+
+            const drawWidth = embedded.width * scale;
+            const drawHeight = embedded.height * scale;
+
+            pdfPage.drawImage(embedded, {
+                x: (pageWidth - drawWidth) / 2,
+                y: (pageHeight - drawHeight) / 2,
+                width: drawWidth,
+                height: drawHeight
+            });
+        }
+
+        const bytes = await pdf.save();
+
+        const blob = new Blob([bytes], {
+            type: "application/pdf"
+        });
+
+        if (documentPreviewURL) {
+            URL.revokeObjectURL(documentPreviewURL);
+        }
+
+        documentPreviewURL = URL.createObjectURL(blob);
+
+        const frame = document.getElementById("documentPreviewFrame");
+        const modal = document.getElementById("documentPreviewModal");
+
+        if (frame) frame.src = documentPreviewURL;
+        if (modal) modal.style.display = "flex";
+
+        window.generatedDocumentPDF = blob;
+
+        if (status) status.innerText = "PDF तैयार है।";
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (status) {
+            status.innerText = "PDF नहीं बन सकी। कृपया दूसरी फोटो से प्रयास करें।";
+        }
+    }
+}
+
+
+// SAVE PDF
+
+function saveDocumentPDF() {
+
+    const blob = window.generatedDocumentPDF;
 
     if (!blob) {
         alert("पहले PDF बनाएं।");
@@ -1584,7 +2638,8 @@ function saveDocumentPDF() {
     }
 
     let filename =
-        document.getElementById("documentPdfName")?.value.trim() || "My-Document";
+        document.getElementById("documentPdfName")?.value.trim()
+        || "My-Document";
 
     filename = filename.replace(/[\\/:*?"<>|]/g, "-");
 
@@ -1604,13 +2659,10 @@ function closeDocumentPreview() {
     const frame = document.getElementById("documentPreviewFrame");
 
     if (modal) modal.style.display = "none";
-
     if (frame) frame.src = "about:blank";
 
     if (documentPreviewURL) {
-
         URL.revokeObjectURL(documentPreviewURL);
-
         documentPreviewURL = null;
     }
 }
