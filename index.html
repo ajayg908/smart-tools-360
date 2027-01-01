@@ -907,4 +907,105 @@ alt="Crop Page">
 
 <div id="gpsCameraView" class="gps-camera-view">
 
-<video
+<video id="gpsVideo" autoplay playsinline muted></video>
+
+<div class="gps-camera-top">
+
+<button type="button" class="gps-round-btn gps-exit-btn" onclick="closeGPSCamera()">✕</button>
+
+<button type="button" class="gps-round-btn gps-switch-button" onclick="switchGPSCamera()">🔄</button>
+
+</div>
+
+<div class="gps-camera-bottom">
+
+<p id="gpsStatus">कैमरा शुरू करने के लिए बटन दबाएँ।</p>
+
+<button type="button" class="gps-capture-btn" onclick="captureGPSPhoto()">📸</button>
+
+<span>फोटो खींचें</span>
+
+</div>
+
+</div>
+
+<div id="gpsPreviewView" class="gps-preview-view" style="display:none;">
+
+<h3>📸 आपकी GPS फोटो</h3>
+
+<canvas id="gpsCanvas"></canvas>
+
+<div class="gps-preview-buttons">
+
+<button onclick="retakeGPSPhoto()">🔄 दोबारा फोटो लें</button>
+
+<button onclick="downloadGPSPhoto()">⬇️ डाउनलोड करें</button>
+
+<button onclick="shareGPSPhoto()">📤 शेयर करें</button>
+
+</div>
+
+</div>
+
+<div id="gpsStartPanel" class="gps-start-panel">
+
+<p>कैमरा और Location की अनुमति दें।</p>
+
+<button onclick="startGPSCamera()">📷 Start GPS Camera</button>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="about-section">
+
+<h2>About Smart Tools 360</h2>
+
+<p>Smart Tools 360 is an all-in-one digital tools platform.</p>
+
+<p>यहाँ आपको PDF, Photo, QR, Calculator, Text, Document Maker, AI और GPS Camera Tools एक ही जगह मिलते हैं।</p>
+
+<p>हमारा उद्देश्य डिजिटल कामों को आसान बनाना है।</p>
+
+<p>One App. All Digital Solutions.</p>
+
+</section>
+
+<!-- BACK BUTTON -->
+
+<button id="backButton" onclick="showTab('home')">
+← Back to Home
+</button>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2027 Smart Tools 360</p>
+
+<p>One App. All Digital Solutions.</p>
+
+</footer>
+
+<!-- LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script src="script.js?v=20270101-camera6"></script>
+
+</body>
+</html>
