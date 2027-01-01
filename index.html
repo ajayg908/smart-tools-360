@@ -2,1033 +2,1151 @@
 <html lang="hi">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1455c0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1455c0">
 
-    <title>Smart Tools 360 - All Digital Solutions</title>
+<title>Smart Tools 360 - All Digital Solutions</title>
 
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<style>
+.top-navigation {
+display:flex;
+align-items:center;
+gap:10px;
+}
 
-    <style>
-        .top-navigation {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.top-navigation button {
+padding:9px 15px;
+border-radius:20px;
+background:white;
+color:#1455c0;
+box-shadow:none;
+}
 
-        .top-navigation button {
-            padding: 9px 15px;
-            border-radius: 20px;
-            background: white;
-            color: #1455c0;
-            box-shadow: none;
-        }
+.top-navigation button:hover {
+background:#ffd43b;
+color:#102d58;
+transform:none;
+}
 
-        .top-navigation button:hover {
-            background: #ffd43b;
-            color: #102d58;
-            transform: none;
-        }
+.header {
+position:relative;
+z-index:100;
+}
 
-        .header {
-            position: relative;
-            z-index: 100;
-        }
+.tool-panel {
+max-width:1100px;
+margin:auto;
+padding:30px 18px;
+}
 
-        .tool-panel {
-            max-width: 1100px;
-            margin: auto;
-            padding: 30px 18px;
-        }
+.tool-panel h2 {
+text-align:center;
+color:#1455c0;
+margin-bottom:20px;
+}
 
-        .tool-panel h2 {
-            text-align: center;
-            color: #1455c0;
-            margin-bottom: 20px;
-        }
+.tool-box {
+background:white;
+padding:22px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 3px 12px rgba(0,0,0,.07);
+}
 
-        .tool-box {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.07);
-        }
+.tool-box h3 {
+color:#1455c0;
+margin-bottom:12px;
+}
 
-        .tool-box h3 {
-            color: #1455c0;
-            margin-bottom: 12px;
-        }
+.tool-box button {
+margin:5px 3px;
+}
 
-        .tool-box button {
-            margin: 5px 3px;
-        }
+.tool-result {
+margin-top:12px;
+color:#1455c0;
+overflow-wrap:anywhere;
+white-space:pre-wrap;
+}
 
-        .tool-result {
-            margin-top: 12px;
-            color: #1455c0;
-            overflow-wrap: anywhere;
-            white-space: pre-wrap;
-        }
+.ai-output {
+background:#edf4ff;
+padding:15px;
+border-radius:10px;
+min-height:60px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+margin-top:12px;
+}
 
-        .poster-preview {
-            display: block;
-            width: 100%;
-            max-width: 500px;
-            margin: 15px auto;
-            background: #eee;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-        }
+/* GPS CAMERA */
 
-        .ai-output {
-            background: #edf4ff;
-            padding: 15px;
-            border-radius: 10px;
-            min-height: 60px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            margin-top: 12px;
-        }
+#gps-tools {
+position:relative;
+}
 
-        /* GPS CAMERA */
+.gps-start-panel {
+background:white;
+padding:25px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 3px 12px rgba(0,0,0,.07);
+}
 
-        #gps-tools {
-            position: relative;
-        }
+.gps-camera-view {
+display:none;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+height:100dvh;
+background:#000;
+z-index:9999;
+overflow:hidden;
+}
 
-        .gps-start-panel {
-            background: white;
-            padding: 25px;
-            text-align: center;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.07);
-        }
+.gps-camera-view video {
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+background:#000;
+}
 
-        .gps-camera-view {
-            display: none;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            background: #000;
-            z-index: 9999;
-            overflow: hidden;
-        }
+.gps-camera-top {
+position:absolute;
+top:20px;
+left:0;
+right:0;
+z-index:10001;
+display:flex;
+justify-content:space-between;
+padding:0 20px;
+}
 
-        .gps-camera-view video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background: #000;
-        }
+.gps-round-btn {
+width:48px;
+height:48px;
+border-radius:50%;
+border:2px solid white;
+background:rgba(0,0,0,.6);
+color:white;
+font-size:23px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
 
-        .gps-camera-top {
-            position: absolute;
-            top: 20px;
-            left: 0;
-            right: 0;
-            z-index: 10001;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
+.gps-camera-bottom {
+position:absolute;
+bottom:25px;
+left:0;
+right:0;
+z-index:10001;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+color:white;
+text-align:center;
+padding:15px;
+background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
 
-        .gps-round-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 2px solid white;
-            background: rgba(0,0,0,.6);
-            color: white;
-            font-size: 23px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.gps-camera-bottom p {
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+max-width:95%;
+}
 
-        .gps-camera-bottom {
-            position: absolute;
-            bottom: 25px;
-            left: 0;
-            right: 0;
-            z-index: 10001;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            background: linear-gradient(transparent, rgba(0,0,0,.75));
-        }
+.gps-capture-btn {
+width:72px;
+height:72px;
+border-radius:50%;
+border:5px solid white;
+background:#1455c0;
+color:white;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
 
-        .gps-camera-bottom p {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            max-width: 95%;
-        }
+.gps-preview-view {
+background:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
 
-        .gps-capture-btn {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            border: 5px solid white;
-            background: #1455c0;
-            color: white;
-            font-size: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.gps-preview-view canvas {
+display:block;
+width:100%;
+max-width:600px;
+height:auto;
+margin:15px auto;
+border-radius:10px;
+}
 
-        .gps-preview-view {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-        }
+.gps-preview-buttons {
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+}
 
-        .gps-preview-view canvas {
-            display: block;
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            margin: 15px auto;
-            border-radius: 10px;
-        }
+.gps-preview-buttons button {
+margin:5px;
+}
 
-        .gps-preview-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
+/* DOCUMENT CAMERA */
 
-        .gps-preview-buttons button {
-            margin: 5px;
-        }
+.document-camera-view {
+display:none;
+position:fixed;
+inset:0;
+width:100%;
+height:100dvh;
+background:#000;
+z-index:10000;
+overflow:hidden;
+}
 
-        @media(max-width:450px) {
-            .header {
-                justify-content: center;
-            }
+.document-camera-view video {
+width:100%;
+height:100%;
+object-fit:contain;
+background:#000;
+}
 
-            .top-navigation {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
+.document-camera-top {
+position:absolute;
+top:20px;
+left:0;
+right:0;
+display:flex;
+justify-content:space-between;
+padding:0 20px;
+z-index:10002;
+}
+
+.document-camera-controls {
+position:absolute;
+bottom:25px;
+left:0;
+right:0;
+display:flex;
+align-items:center;
+justify-content:space-evenly;
+padding:15px;
+background:linear-gradient(transparent,rgba(0,0,0,.75));
+z-index:10002;
+}
+
+.document-camera-btn {
+width:55px;
+height:55px;
+border-radius:50%;
+border:2px solid white;
+background:rgba(0,0,0,.55);
+color:white;
+font-size:25px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.document-shutter {
+width:78px;
+height:78px;
+border-radius:50%;
+border:6px solid white;
+background:#1455c0;
+color:white;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.document-camera-label {
+position:absolute;
+bottom:125px;
+width:100%;
+text-align:center;
+color:white;
+z-index:10002;
+}
+
+.document-page-card {
+background:white;
+border:1px solid #ddd;
+border-radius:12px;
+padding:10px;
+margin:8px;
+width:140px;
+display:inline-block;
+vertical-align:top;
+}
+
+.document-page-card img {
+width:100%;
+height:150px;
+object-fit:contain;
+background:#f1f1f1;
+border-radius:6px;
+}
+
+.document-page-actions {
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:3px;
+}
+
+.document-page-actions button {
+padding:6px;
+font-size:12px;
+margin:2px;
+}
+
+.document-preview-modal,
+.document-crop-modal {
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+z-index:11000;
+padding:15px;
+overflow:auto;
+}
+
+.document-modal-content {
+background:white;
+max-width:900px;
+margin:20px auto;
+padding:15px;
+border-radius:12px;
+}
+
+.document-preview-frame {
+width:100%;
+height:70vh;
+border:1px solid #ddd;
+}
+
+.document-crop-image {
+max-width:100%;
+display:block;
+}
+
+@media(max-width:450px) {
+.header {
+justify-content:center;
+}
+.top-navigation {
+width:100%;
+justify-content:center;
+}
+}
+</style>
 
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<!-- HEADER -->
 
-    <header class="header">
+<header class="header">
 
-        <div class="logo">
-            Smart Tools <span>360</span>
-        </div>
+<div class="logo">
+Smart Tools <span>360</span>
+</div>
 
-        <nav class="top-navigation">
+<nav class="top-navigation">
 
-            <button onclick="showTab('home')">
-                🏠 Home
-            </button>
+<button onclick="showTab('home')">🏠 Home</button>
 
-            <button onclick="showTab('about')">
-                ℹ️ About
-            </button>
+<button onclick="showTab('about')">ℹ️ About</button>
 
-        </nav>
+</nav>
 
-    </header>
+</header>
 
-    <!-- HOME HERO -->
+<!-- HOME HERO -->
 
-    <section class="hero">
+<section class="hero">
 
-        <h1>Smart Tools 360</h1>
+<h1>Smart Tools 360</h1>
 
-        <p>
-            All Digital Solutions in One Place<br>
-            सभी डिजिटल टूल्स एक ही जगह
-        </p>
+<p>
+All Digital Solutions in One Place<br>
+सभी डिजिटल टूल्स एक ही जगह
+</p>
 
-        <input
-            type="text"
-            placeholder="Search Tools / टूल खोजें..."
-            aria-label="Search Tools">
+<input type="text" placeholder="Search Tools / टूल खोजें..." aria-label="Search Tools">
 
-    </section>
+</section>
 
-    <!-- HOME CONTAINER -->
+<!-- HOME -->
 
-    <main class="container">
+<main class="container">
 
-        <h2>Explore Tools | टूल्स एक्सप्लोर करें</h2>
+<h2>Explore Tools | टूल्स एक्सप्लोर करें</h2>
 
-        <div class="tools-grid">
+<div class="tools-grid">
 
-            <div class="tool-card" onclick="showTab('pdf')">
-                <div class="icon">📄</div>
-                <h3>PDF Tools</h3>
-                <p>PDF Merge, Split, Compress</p>
-            </div>
+<div class="tool-card" onclick="showTab('pdf')">
+<div class="icon">📄</div>
+<h3>PDF Tools</h3>
+<p>PDF Merge, Split, Compress</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('photo')">
-                <div class="icon">🖼️</div>
-                <h3>Photo Tools</h3>
-                <p>Compress, Resize, Crop</p>
-            </div>
+<div class="tool-card" onclick="showTab('photo')">
+<div class="icon">🖼️</div>
+<h3>Photo Tools</h3>
+<p>Compress, Resize, Crop</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('passport')">
-                <div class="icon">📸</div>
-                <h3>Passport Photo</h3>
-                <p>Passport Size Photo Maker</p>
-            </div>
+<div class="tool-card" onclick="showTab('passport')">
+<div class="icon">📸</div>
+<h3>Passport Photo</h3>
+<p>Passport Size Photo Maker</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('qr')">
-                <div class="icon">🔳</div>
-                <h3>QR Tools</h3>
-                <p>QR Generate and Scan</p>
-            </div>
+<div class="tool-card" onclick="showTab('qr')">
+<div class="icon">🔳</div>
+<h3>QR Tools</h3>
+<p>QR Generate and Scan</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('calculators')">
-                <div class="icon">🧮</div>
-                <h3>Calculators</h3>
-                <p>Age, GST, EMI, Percentage</p>
-            </div>
+<div class="tool-card" onclick="showTab('calculators')">
+<div class="icon">🧮</div>
+<h3>Calculators</h3>
+<p>Age, GST, EMI, Percentage</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('text')">
-                <div class="icon">📝</div>
-                <h3>Text Tools</h3>
-                <p>Text Editor and Converter</p>
-            </div>
+<div class="tool-card" onclick="showTab('text')">
+<div class="icon">📝</div>
+<h3>Text Tools</h3>
+<p>Text Editor and Converter</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('poster')">
-                <div class="icon">🎨</div>
-                <h3>Poster Maker</h3>
-                <p>Create Beautiful Posters</p>
-            </div>
+<div class="tool-card" onclick="showTab('document')">
+<div class="icon">📑</div>
+<h3>Document Maker</h3>
+<p>Photo to PDF Scanner</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('ai')">
-                <div class="icon">🤖</div>
-                <h3>AI Tools</h3>
-                <p>Smart Writing and Text Tools</p>
-            </div>
+<div class="tool-card" onclick="showTab('ai')">
+<div class="icon">🤖</div>
+<h3>AI Tools</h3>
+<p>Smart Writing and Text Tools</p>
+</div>
 
-            <div class="tool-card" onclick="showTab('gps')">
-                <div class="icon">📍</div>
-                <h3>GPS Camera</h3>
-                <p>Location, Date & Time Photo</p>
-            </div>
+<div class="tool-card" onclick="showTab('gps')">
+<div class="icon">📍</div>
+<h3>GPS Camera</h3>
+<p>Location, Date & Time Photo</p>
+</div>
 
-        </div>
+</div>
 
-    </main>
+</main>
 
-    <!-- CALCULATORS -->
+<!-- CALCULATORS -->
 
-    <section id="calculators" class="calculator-section">
+<section id="calculators" class="calculator-section">
 
-        <h2>Smart Calculators | स्मार्ट कैलकुलेटर</h2>
+<h2>Smart Calculators | स्मार्ट कैलकुलेटर</h2>
 
-        <div class="calculator-box">
+<div class="calculator-box">
 
-            <h3>🎂 Age Calculator | आयु कैलकुलेटर</h3>
+<h3>🎂 Age Calculator | आयु कैलकुलेटर</h3>
 
-            <input type="date" id="dob">
+<input type="date" id="dob">
 
-            <button onclick="calculateAge()">Calculate Age</button>
+<button onclick="calculateAge()">Calculate Age</button>
 
-            <p id="ageResult"></p>
+<p id="ageResult"></p>
 
-        </div>
+</div>
 
-        <div class="calculator-box">
+<div class="calculator-box">
 
-            <h3>📊 Percentage Calculator | प्रतिशत</h3>
+<h3>📊 Percentage Calculator | प्रतिशत</h3>
 
-            <input type="number" id="obtained" placeholder="Obtained Marks">
+<input type="number" id="obtained" placeholder="Obtained Marks">
 
-            <input type="number" id="total" placeholder="Total Marks">
+<input type="number" id="total" placeholder="Total Marks">
 
-            <button onclick="calculatePercentage()">Calculate Percentage</button>
+<button onclick="calculatePercentage()">Calculate Percentage</button>
 
-            <p id="percentageResult"></p>
+<p id="percentageResult"></p>
 
-        </div>
+</div>
 
-        <div class="calculator-box">
+<div class="calculator-box">
 
-            <h3>💰 GST Calculator | जीएसटी</h3>
+<h3>💰 GST Calculator | जीएसटी</h3>
 
-            <input type="number" id="amount" placeholder="Enter Amount">
+<input type="number" id="amount" placeholder="Enter Amount">
 
-            <select id="gstRate">
-                <option value="5">GST 5%</option>
-                <option value="12">GST 12%</option>
-                <option value="18" selected>GST 18%</option>
-                <option value="28">GST 28%</option>
-            </select>
+<select id="gstRate">
+<option value="5">GST 5%</option>
+<option value="12">GST 12%</option>
+<option value="18" selected>GST 18%</option>
+<option value="28">GST 28%</option>
+</select>
 
-            <button onclick="calculateGST()">Calculate GST</button>
+<button onclick="calculateGST()">Calculate GST</button>
 
-            <p id="gstResult"></p>
+<p id="gstResult"></p>
 
-        </div>
+</div>
 
-        <div class="calculator-box">
+<div class="calculator-box">
 
-            <h3>🏦 EMI Calculator | ईएमआई</h3>
+<h3>🏦 EMI Calculator | ईएमआई</h3>
 
-            <input type="number" id="loan" placeholder="Loan Amount">
+<input type="number" id="loan" placeholder="Loan Amount">
 
-            <input type="number" id="interest" placeholder="Annual Interest Rate (%)">
+<input type="number" id="interest" placeholder="Annual Interest Rate (%)">
 
-            <input type="number" id="years" placeholder="Loan Duration (Years)">
+<input type="number" id="years" placeholder="Loan Duration (Years)">
 
-            <button onclick="calculateEMI()">Calculate EMI</button>
+<button onclick="calculateEMI()">Calculate EMI</button>
 
-            <p id="emiResult"></p>
+<p id="emiResult"></p>
 
-        </div>
+</div>
 
-    </section>
+</section>
 
-    <!-- PDF TOOLS -->
+<!-- PDF TOOLS -->
 
-    <section id="pdf-tools" class="pdf-section">
+<section id="pdf-tools" class="pdf-section">
 
-        <h2>PDF Tools | पीडीएफ टूल्स</h2>
+<h2>PDF Tools | पीडीएफ टूल्स</h2>
 
-        <p class="section-subtitle">Manage your PDF files easily</p>
+<p class="section-subtitle">Manage your PDF files easily</p>
 
-        <div class="pdf-grid">
+<div class="pdf-grid">
 
-            <div class="pdf-card">
+<div class="pdf-card">
+<h3>📑 Merge PDF</h3>
+<p>Combine multiple PDF files.</p>
+<input type="file" id="mergeFiles" accept=".pdf" multiple>
+<button onclick="mergePDF()">Merge PDF</button>
+<p id="mergeResult"></p>
+</div>
 
-                <h3>📑 Merge PDF</h3>
+<div class="pdf-card">
+<h3>✂️ Split PDF</h3>
+<p>Extract a page from PDF.</p>
+<input type="file" id="splitFile" accept=".pdf">
+<input type="number" id="splitPage" placeholder="Page Number" min="1">
+<button onclick="splitPDF()">Split PDF</button>
+<p id="splitResult"></p>
+</div>
 
-                <p>Combine multiple PDF files.</p>
+<div class="pdf-card">
+<h3>📦 Compress PDF</h3>
+<p>Optimize your PDF file.</p>
+<input type="file" id="compressFile" accept=".pdf">
+<button onclick="compressPDF()">Compress PDF</button>
+<p id="compressResult"></p>
+</div>
 
-                <input type="file" id="mergeFiles" accept=".pdf" multiple>
+<div class="pdf-card">
+<h3>🖼️ PDF to Image</h3>
+<p>Convert PDF pages into images.</p>
+<input type="file" id="pdfImageFile" accept=".pdf">
+<button onclick="pdfToImage()">Convert to Image</button>
+<p id="pdfImageResult"></p>
+</div>
 
-                <button onclick="mergePDF()">Merge PDF</button>
+<div class="pdf-card">
+<h3>📄 Image to PDF</h3>
+<p>Convert images into PDF.</p>
+<input type="file" id="imageFiles" accept="image/*" multiple>
+<button onclick="imageToPDF()">Convert to PDF</button>
+<p id="imagePDFResult"></p>
+</div>
 
-                <p id="mergeResult"></p>
+</div>
 
-            </div>
+</section>
 
-            <div class="pdf-card">
+<!-- PHOTO TOOLS -->
 
-                <h3>✂️ Split PDF</h3>
+<section id="photo-tools" class="tool-panel">
 
-                <p>Extract a page from PDF.</p>
+<h2>Photo Tools | फोटो टूल्स</h2>
 
-                <input type="file" id="splitFile" accept=".pdf">
+<div class="tool-box">
 
-                <input type="number" id="splitPage" placeholder="Page Number" min="1">
+<h3>📉 Photo Compressor</h3>
 
-                <button onclick="splitPDF()">Split PDF</button>
+<input type="file" id="compressImage" accept="image/*">
 
-                <p id="splitResult"></p>
+<button onclick="compressPhoto()">Compress Photo</button>
 
-            </div>
+</div>
 
-            <div class="pdf-card">
+<div class="tool-box">
 
-                <h3>📦 Compress PDF</h3>
+<h3>📐 Photo Resizer</h3>
 
-                <p>Optimize your PDF file.</p>
+<input type="file" id="resizeImage" accept="image/*">
 
-                <input type="file" id="compressFile" accept=".pdf">
+<input type="number" id="resizeWidth" placeholder="Width in pixels">
 
-                <button onclick="compressPDF()">Compress PDF</button>
+<input type="number" id="resizeHeight" placeholder="Height in pixels">
 
-                <p id="compressResult"></p>
+<button onclick="resizePhoto()">Resize Photo</button>
 
-            </div>
+</div>
 
-            <div class="pdf-card">
+<div class="tool-box">
 
-                <h3>🖼️ PDF to Image</h3>
+<h3>✂️ Photo Cropper</h3>
 
-                <p>Convert PDF pages into images.</p>
+<input type="file" id="cropImage" accept="image/*">
 
-                <input type="file" id="pdfImageFile" accept=".pdf">
+<select id="cropRatio">
+<option value="NaN">Free</option>
+<option value="1">1:1</option>
+<option value="1.5">3:2</option>
+<option value="1.3333">4:3</option>
+<option value="0.75">3:4</option>
+</select>
 
-                <button onclick="pdfToImage()">Convert to Image</button>
+<div>
+<img id="cropPreview" style="max-width:100%;display:none;" alt="Crop Preview">
+</div>
 
-                <p id="pdfImageResult"></p>
+<button onclick="cropPhoto()">Crop Photo</button>
 
-            </div>
+</div>
 
-            <div class="pdf-card">
+<div class="tool-box">
 
-                <h3>📄 Image to PDF</h3>
+<h3>🔄 Image Converter</h3>
 
-                <p>Convert images into PDF.</p>
+<input type="file" id="convertImage" accept="image/*">
 
-                <input type="file" id="imageFiles" accept="image/*" multiple>
+<select id="convertFormat">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WEBP</option>
+</select>
 
-                <button onclick="imageToPDF()">Convert to PDF</button>
+<button onclick="convertImage()">Convert Image</button>
 
-                <p id="imagePDFResult"></p>
+</div>
 
-            </div>
+</section>
 
-        </div>
+<!-- PASSPORT PHOTO -->
 
-    </section>
+<section id="passport-tools" class="tool-panel">
 
-    <!-- PHOTO TOOLS -->
+<h2>Passport Photo Maker</h2>
 
-    <section id="photo-tools" class="tool-panel">
+<div class="tool-box">
 
-        <h2>Photo Tools | फोटो टूल्स</h2>
+<h3>📸 Upload Your Photo</h3>
 
-        <div class="tool-box">
+<input type="file" id="passportImage" accept="image/*">
 
-            <h3>📉 Photo Compressor</h3>
+<h3>Select Photo Size</h3>
 
-            <input type="file" id="compressImage" accept="image/*">
+<select id="passportSize">
+<option value="3.5x4.5">3.5 x 4.5 cm</option>
+<option value="2x2">2 x 2 inch</option>
+<option value="3x4">3 x 4 cm</option>
+<option value="4x6">4 x 6 cm</option>
+</select>
 
-            <button onclick="compressPhoto()">Compress Photo</button>
+<h3>Select Background</h3>
 
-        </div>
+<select id="passportBg">
+<option value="white">White</option>
+<option value="blue">Blue</option>
+<option value="red">Red</option>
+</select>
 
-        <div class="tool-box">
+<h3>Photo Sheet</h3>
 
-            <h3>📐 Photo Resizer</h3>
+<select id="passportSheet">
+<option value="4x6">4 x 6 Sheet</option>
+<option value="A4">A4 Sheet</option>
+<option value="single">Single Photo</option>
+</select>
 
-            <input type="file" id="resizeImage" accept="image/*">
+<button onclick="makePassportPhoto()">Create Passport Photo</button>
 
-            <input type="number" id="resizeWidth" placeholder="Width in pixels">
+<p id="passportStatus"></p>
 
-            <input type="number" id="resizeHeight" placeholder="Height in pixels">
+</div>
 
-            <button onclick="resizePhoto()">Resize Photo</button>
+</section>
 
-        </div>
+<!-- QR TOOLS -->
 
-        <div class="tool-box">
+<section id="qr-tools" class="tool-panel">
 
-            <h3>✂️ Photo Cropper</h3>
+<h2>QR Tools | क्यूआर टूल्स</h2>
 
-            <input type="file" id="cropImage" accept="image/*">
+<div class="tool-box">
 
-            <select id="cropRatio">
-                <option value="NaN">Free</option>
-                <option value="1">1:1</option>
-                <option value="1.5">3:2</option>
-                <option value="1.3333">4:3</option>
-                <option value="0.75">3:4</option>
-            </select>
+<h3>🔳 QR Code Generator</h3>
 
-            <div>
-                <img
-                    id="cropPreview"
-                    style="max-width:100%;display:none;"
-                    alt="Crop Preview">
-            </div>
+<input type="text" id="qrText" placeholder="Enter Text or URL">
 
-            <button onclick="cropPhoto()">Crop Photo</button>
+<button onclick="generateQR()">Generate QR</button>
 
-        </div>
+<div id="qrResult"></div>
 
-        <div class="tool-box">
+<button onclick="downloadQR()">Download QR</button>
 
-            <h3>🔄 Image Converter</h3>
+</div>
 
-            <input type="file" id="convertImage" accept="image/*">
+<div class="tool-box">
 
-            <select id="convertFormat">
-                <option value="image/jpeg">JPG</option>
-                <option value="image/png">PNG</option>
-                <option value="image/webp">WEBP</option>
-            </select>
+<h3>📷 QR Code Scanner</h3>
 
-            <button onclick="convertImage()">Convert Image</button>
+<button onclick="startQRScanner()">Start Scanner</button>
 
-        </div>
+<button onclick="stopQRScanner()">Stop Scanner</button>
 
-    </section>
+<div id="qr-reader" style="width:100%;max-width:400px;margin-top:15px;"></div>
 
-    <!-- PASSPORT PHOTO -->
+<h3 id="qrScanResult"></h3>
 
-    <section id="passport-tools" class="tool-panel">
+</div>
 
-        <h2>Passport Photo Maker</h2>
+</section>
 
-        <div class="tool-box">
+<!-- TEXT TOOLS -->
 
-            <h3>📸 Upload Your Photo</h3>
+<section id="text-tools" class="tool-panel">
 
-            <input type="file" id="passportImage" accept="image/*">
+<h2>Text Tools | टेक्स्ट टूल्स</h2>
 
-            <h3>Select Photo Size</h3>
+<div class="tool-box">
 
-            <select id="passportSize">
-                <option value="3.5x4.5">3.5 x 4.5 cm</option>
-                <option value="2x2">2 x 2 inch</option>
-                <option value="3x4">3 x 4 cm</option>
-                <option value="4x6">4 x 6 cm</option>
-            </select>
+<h3>📝 Text Editor</h3>
 
-            <h3>Select Background</h3>
+<textarea id="textInput" placeholder="यहाँ हिंदी या English में अपना टेक्स्ट लिखें..."></textarea>
 
-            <select id="passportBg">
-                <option value="white">White</option>
-                <option value="blue">Blue</option>
-                <option value="red">Red</option>
-            </select>
+<p id="textStats">Words: 0 | Characters: 0</p>
 
-            <h3>Photo Sheet</h3>
+<button onclick="convertUppercase()">UPPERCASE</button>
 
-            <select id="passportSheet">
-                <option value="4x6">4 x 6 Sheet</option>
-                <option value="A4">A4 Sheet</option>
-                <option value="single">Single Photo</option>
-            </select>
+<button onclick="convertLowercase()">lowercase</button>
 
-            <button onclick="makePassportPhoto()">Create Passport Photo</button>
+<button onclick="removeExtraSpaces()">Remove Extra Spaces</button>
 
-            <p id="passportStatus"></p>
+<button onclick="clearText()">Clear Text</button>
 
-        </div>
+<button onclick="downloadTextPDF()">Download PDF</button>
 
-    </section>
+</div>
 
-    <!-- QR TOOLS -->
+</section>
 
-    <section id="qr-tools" class="tool-panel">
+<!-- DOCUMENT MAKER -->
 
-        <h2>QR Tools | क्यूआर टूल्स</h2>
+<section id="document-tools" class="tool-panel">
 
-        <div class="tool-box">
+<h2>📑 Document Maker | डॉक्यूमेंट मेकर</h2>
 
-            <h3>🔳 QR Code Generator</h3>
+<div class="tool-box">
 
-            <input type="text" id="qrText" placeholder="Enter Text or URL">
+<h3>📸 दस्तावेज की फोटो लें</h3>
 
-            <button onclick="generateQR()">Generate QR</button>
+<p>कैमरे से पेज की फोटो लें या मोबाइल गैलरी से फोटो चुनें।</p>
 
-            <div id="qrResult"></div>
+<button onclick="openDocumentCamera()">📷 Open Camera</button>
 
-            <button onclick="downloadQR()">Download QR</button>
+<button onclick="openDocumentGallery()">🖼️ Choose from Gallery</button>
 
-        </div>
+<input
+type="file"
+id="documentGalleryInput"
+accept="image/*"
+multiple
+hidden
+>
 
-        <div class="tool-box">
+</div>
 
-            <h3>📷 QR Code Scanner</h3>
+<div class="tool-box">
 
-            <button onclick="startQRScanner()">Start Scanner</button>
+<h3>📄 आपके पेज</h3>
 
-            <button onclick="stopQRScanner()">Stop Scanner</button>
+<p id="documentPageCount">कुल पेज: 0</p>
 
-            <div id="qr-reader" style="width:100%;max-width:400px;margin-top:15px;"></div>
+<div id="documentPagesGrid"></div>
 
-            <h3 id="qrScanResult"></h3>
+</div>
 
-        </div>
+<div class="tool-box">
 
-    </section>
+<h3>⚙️ PDF सेटिंग</h3>
 
-    <!-- TEXT TOOLS -->
+<label>PDF का नाम</label>
 
-    <section id="text-tools" class="tool-panel">
+<input
+type="text"
+id="documentPdfName"
+value="My-Document"
+placeholder="PDF का नाम लिखें"
+>
 
-        <h2>Text Tools | टेक्स्ट टूल्स</h2>
+<label>पेज का आकार</label>
 
-        <div class="tool-box">
+<select id="documentPageSize">
+<option value="A4">A4 Page</option>
+<option value="original">Original Image Size</option>
+</select>
 
-            <h3>📝 Text Editor</h3>
+<label>PDF Quality</label>
 
-            <textarea
-                id="textInput"
-                placeholder="यहाँ हिंदी या English में अपना टेक्स्ट लिखें..."></textarea>
+<select id="documentQuality">
+<option value="high">High Quality</option>
+<option value="medium">Medium Quality</option>
+<option value="low">Small File Size</option>
+</select>
 
-            <p id="textStats">Words: 0 | Characters: 0</p>
+<button onclick="createDocumentPDF()">📄 Create PDF</button>
 
-            <button onclick="convertUppercase()">UPPERCASE</button>
+<p id="documentStatus" class="tool-result">
+पहले फोटो जोड़ें।
+</p>
 
-            <button onclick="convertLowercase()">lowercase</button>
+</div>
 
-            <button onclick="removeExtraSpaces()">Remove Extra Spaces</button>
+<!-- DOCUMENT CAMERA -->
 
-            <button onclick="clearText()">Clear Text</button>
+<div id="documentCameraView" class="document-camera-view">
 
-            <button onclick="downloadTextPDF()">Download PDF</button>
+<video id="documentVideo" autoplay playsinline muted></video>
 
-        </div>
+<div class="document-camera-top">
 
-    </section>
+<button
+class="document-camera-btn"
+onclick="closeDocumentCamera()">✕</button>
 
-    <!-- POSTER MAKER -->
+</div>
 
-    <section id="poster-tools" class="tool-panel">
+<div class="document-camera-label">
+फोटो खींचने के लिए बीच का बटन दबाएँ
+</div>
 
-        <h2>🎨 Poster Maker | पोस्टर मेकर</h2>
+<div class="document-camera-controls">
 
-        <div class="tool-box">
+<button
+class="document-camera-btn"
+onclick="openDocumentGallery()"
+title="Gallery">🖼️</button>
 
-            <h3>1. पोस्टर का आकार चुनें</h3>
+<button
+class="document-shutter"
+onclick="captureDocumentPhoto()">●</button>
 
-            <select id="posterSize">
-                <option value="1080x1080">Square Post (1080 × 1080)</option>
-                <option value="1080x1350">Portrait Post (1080 × 1350)</option>
-                <option value="1080x1920">Story Status (1080 × 1920)</option>
-                <option value="1200x628">Landscape Post (1200 × 628)</option>
-            </select>
+<button
+class="document-camera-btn"
+onclick="switchDocumentCamera()"
+title="Switch Camera">🔄</button>
 
-            <h3>2. फोटो अपलोड करें</h3>
+</div>
 
-            <input type="file" id="posterImage" accept="image/*">
+</div>
 
-            <h3>3. शीर्षक लिखें</h3>
+<!-- DOCUMENT PREVIEW -->
 
-            <input type="text" id="posterTitle" placeholder="जैसे: शुभ दीपावली">
+<div id="documentPreviewModal" class="document-preview-modal">
 
-            <h3>4. मुख्य संदेश लिखें</h3>
+<div class="document-modal-content">
 
-            <textarea id="posterMessage" placeholder="यहाँ अपना संदेश लिखें..."></textarea>
+<h3>📄 PDF Preview</h3>
 
-            <h3>5. अपना नाम / संस्था</h3>
+<iframe
+id="documentPreviewFrame"
+class="document-preview-frame"
+title="PDF Preview"></iframe>
 
-            <input type="text" id="posterName" placeholder="आपका नाम">
+<button onclick="saveDocumentPDF()">⬇️ Save PDF</button>
 
-            <h3>6. पोस्टर का बैकग्राउंड</h3>
+<button onclick="closeDocumentPreview()">Close</button>
 
-            <select id="posterBackground">
-                <option value="#1455c0">Blue</option>
-                <option value="#13865c">Green</option>
-                <option value="#7b2cbf">Purple</option>
-                <option value="#d9480f">Orange</option>
-                <option value="#172b4d">Dark</option>
-                <option value="#ffffff">White</option>
-            </select>
+</div>
 
-            <button onclick="createPoster()">✨ Create Poster</button>
+</div>
 
-            <button onclick="downloadPoster()">⬇️ Download Poster</button>
+<!-- DOCUMENT CROP -->
 
-            <canvas
-                id="posterCanvas"
-                class="poster-preview"
-                width="1080"
-                height="1080"></canvas>
+<div id="documentCropModal" class="document-crop-modal">
 
-            <p id="posterStatus" class="tool-result">
-                अपना पोस्टर तैयार करने के लिए जानकारी भरें।
-            </p>
+<div class="document-modal-content">
 
-        </div>
+<h3>✂️ Crop Page</h3>
 
-    </section>
+<img
+id="documentCropImage"
+class="document-crop-image"
+alt="Crop Page">
 
-    <!-- AI TOOLS -->
+<button onclick="saveDocumentCrop()">Save Crop</button>
 
-    <section id="ai-tools" class="tool-panel">
+<button onclick="cancelDocumentCrop()">Cancel</button>
 
-        <h2>🤖 Smart AI Tools | स्मार्ट AI टूल्स</h2>
+</div>
 
-        <div class="tool-box">
+</div>
 
-            <h3>✍️ Smart Writer | लेखन सहायक</h3>
+</section>
 
-            <select id="writerType">
-                <option value="application">Application / प्रार्थना पत्र</option>
-                <option value="letter">Letter / पत्र</option>
-                <option value="essay">Essay / निबंध</option>
-                <option value="speech">Speech / भाषण</option>
-                <option value="paragraph">Paragraph / अनुच्छेद</option>
-            </select>
+<!-- AI TOOLS -->
 
-            <select id="writerLanguage">
-                <option value="hi">हिंदी</option>
-                <option value="en">English</option>
-            </select>
+<section id="ai-tools" class="tool-panel">
 
-            <input
-                type="text"
-                id="writerTopic"
-                placeholder="विषय लिखें, जैसे अवकाश हेतु आवेदन">
+<h2>🤖 Smart AI Tools | स्मार्ट AI टूल्स</h2>
 
-            <textarea
-                id="writerDetails"
-                placeholder="नाम, कारण या अन्य जरूरी जानकारी लिखें..."></textarea>
+<div class="tool-box">
 
-            <button onclick="generateWriting()">Generate Writing</button>
+<h3>✍️ Smart Writer | लेखन सहायक</h3>
 
-            <div id="writerOutput" class="ai-output">
-                आपका तैयार लेख यहाँ दिखाई देगा।
-            </div>
+<select id="writerType">
+<option value="application">Application / प्रार्थना पत्र</option>
+<option value="letter">Letter / पत्र</option>
+<option value="essay">Essay / निबंध</option>
+<option value="speech">Speech / भाषण</option>
+<option value="paragraph">Paragraph / अनुच्छेद</option>
+</select>
 
-            <button onclick="copyAIOutput('writerOutput')">Copy Text</button>
+<select id="writerLanguage">
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select>
 
-        </div>
+<input type="text" id="writerTopic" placeholder="विषय लिखें, जैसे अवकाश हेतु आवेदन">
 
-        <div class="tool-box">
+<textarea id="writerDetails" placeholder="नाम, कारण या अन्य जरूरी जानकारी लिखें..."></textarea>
 
-            <h3>📝 Text Summarizer | सारांश बनाएँ</h3>
+<button onclick="generateWriting()">Generate Writing</button>
 
-            <textarea
-                id="summaryInput"
-                placeholder="लंबा टेक्स्ट यहाँ पेस्ट करें..."></textarea>
+<div id="writerOutput" class="ai-output">आपका तैयार लेख यहाँ दिखाई देगा।</div>
 
-            <select id="summaryLength">
-                <option value="short">Short Summary</option>
-                <option value="medium">Medium Summary</option>
-                <option value="long">Long Summary</option>
-            </select>
+<button onclick="copyAIOutput('writerOutput')">Copy Text</button>
 
-            <button onclick="summarizeText()">Summarize Text</button>
+</div>
 
-            <div id="summaryOutput" class="ai-output">
-                सारांश यहाँ दिखाई देगा।
-            </div>
+<div class="tool-box">
 
-            <button onclick="copyAIOutput('summaryOutput')">Copy Summary</button>
+<h3>📝 Text Summarizer | सारांश बनाएँ</h3>
 
-        </div>
+<textarea id="summaryInput" placeholder="लंबा टेक्स्ट यहाँ पेस्ट करें..."></textarea>
 
-        <div class="tool-box">
+<select id="summaryLength">
+<option value="short">Short Summary</option>
+<option value="medium">Medium Summary</option>
+<option value="long">Long Summary</option>
+</select>
 
-            <h3>📢 Caption Generator | कैप्शन बनाएँ</h3>
+<button onclick="summarizeText()">Summarize Text</button>
 
-            <input
-                type="text"
-                id="captionTopic"
-                placeholder="विषय, जैसे जन्मदिन, स्कूल कार्यक्रम">
+<div id="summaryOutput" class="ai-output">सारांश यहाँ दिखाई देगा।</div>
 
-            <select id="captionLanguage">
-                <option value="hi">हिंदी</option>
-                <option value="en">English</option>
-            </select>
+<button onclick="copyAIOutput('summaryOutput')">Copy Summary</button>
 
-            <select id="captionStyle">
-                <option value="simple">Simple</option>
-                <option value="professional">Professional</option>
-                <option value="celebration">Celebration</option>
-            </select>
+</div>
 
-            <button onclick="generateCaption()">Generate Caption</button>
+<div class="tool-box">
 
-            <div id="captionOutput" class="ai-output">
-                कैप्शन यहाँ दिखाई देगा।
-            </div>
+<h3>📢 Caption Generator | कैप्शन बनाएँ</h3>
 
-            <button onclick="copyAIOutput('captionOutput')">Copy Caption</button>
+<input type="text" id="captionTopic" placeholder="विषय, जैसे जन्मदिन, स्कूल कार्यक्रम">
 
-        </div>
+<select id="captionLanguage">
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select>
 
-        <div class="tool-box">
+<select id="captionStyle">
+<option value="simple">Simple</option>
+<option value="professional">Professional</option>
+<option value="celebration">Celebration</option>
+</select>
 
-            <h3>💡 AI Prompt Helper | प्रॉम्प्ट सहायक</h3>
+<button onclick="generateCaption()">Generate Caption</button>
 
-            <textarea
-                id="promptTopic"
-                placeholder="आप AI से क्या काम करवाना चाहते हैं?"></textarea>
+<div id="captionOutput" class="ai-output">कैप्शन यहाँ दिखाई देगा।</div>
 
-            <select id="promptLanguage">
-                <option value="hi">हिंदी</option>
-                <option value="en">English</option>
-            </select>
+<button onclick="copyAIOutput('captionOutput')">Copy Caption</button>
 
-            <button onclick="generatePrompt()">Create Prompt</button>
+</div>
 
-            <div id="promptOutput" class="ai-output">
-                आपका Prompt यहाँ दिखाई देगा।
-            </div>
+<div class="tool-box">
 
-            <button onclick="copyAIOutput('promptOutput')">Copy Prompt</button>
+<h3>💡 AI Prompt Helper | प्रॉम्प्ट सहायक</h3>
 
-        </div>
+<textarea id="promptTopic" placeholder="आप AI से क्या काम करवाना चाहते हैं?"></textarea>
 
-        <div class="tool-box">
+<select id="promptLanguage">
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select>
 
-            <h3>🌐 Hindi-English Translator</h3>
+<button onclick="generatePrompt()">Create Prompt</button>
 
-            <p>यह सुविधा ऑनलाइन अनुवाद सेवा खोलेगी।</p>
+<div id="promptOutput" class="ai-output">आपका Prompt यहाँ दिखाई देगा।</div>
 
-            <textarea
-                id="translateInput"
-                placeholder="अनुवाद के लिए टेक्स्ट लिखें..."></textarea>
+<button onclick="copyAIOutput('promptOutput')">Copy Prompt</button>
 
-            <select id="translateDirection">
-                <option value="hi|en">Hindi to English</option>
-                <option value="en|hi">English to Hindi</option>
-            </select>
+</div>
 
-            <button onclick="openTranslator()">Open Translator</button>
+<div class="tool-box">
 
-        </div>
+<h3>🌐 Hindi-English Translator</h3>
 
-        <p class="tool-result">
-            नोट: Writer, Summary, Caption और Prompt Helper ब्राउज़र में काम करते हैं।
-            ये वास्तविक generative AI सेवा नहीं हैं।
-            वास्तविक AI उत्तर के लिए सुरक्षित AI API जोड़ना होगा।
-        </p>
+<p>यह सुविधा ऑनलाइन अनुवाद सेवा खोलेगी।</p>
 
-    </section>
+<textarea id="translateInput" placeholder="अनुवाद के लिए टेक्स्ट लिखें..."></textarea>
 
-    <!-- GPS CAMERA - SEPARATE SECTION -->
+<select id="translateDirection">
+<option value="hi|en">Hindi to English</option>
+<option value="en|hi">English to Hindi</option>
+</select>
 
-    <section id="gps-tools" class="tool-panel">
+<button onclick="openTranslator()">Open Translator</button>
 
-        <h2>📍 GPS Camera | लोकेशन कैमरा</h2>
+</div>
 
-        <div id="gpsCameraView" class="gps-camera-view">
+<p class="tool-result">
+नोट: Writer, Summary, Caption और Prompt Helper ब्राउज़र में काम करते हैं।
+ये वास्तविक generative AI सेवा नहीं हैं।
+वास्तविक AI उत्तर के लिए सुरक्षित AI API जोड़ना होगा।
+</p>
 
-            <video id="gpsVideo" autoplay playsinline muted></video>
+</section>
 
-            <div class="gps-camera-top">
+<!-- GPS CAMERA -->
 
-                <button
-                    type="button"
-                    class="gps-round-btn gps-exit-btn"
-                    onclick="closeGPSCamera()">✕</button>
+<section id="gps-tools" class="tool-panel">
 
-                <button
-                    type="button"
-                    class="gps-round-btn gps-switch-button"
-                    onclick="switchGPSCamera()">🔄</button>
+<h2>📍 GPS Camera | लोकेशन कैमरा</h2>
 
-            </div>
+<div id="gpsCameraView" class="gps-camera-view">
 
-            <div class="gps-camera-bottom">
+<video id="gpsVideo" autoplay playsinline muted></video>
 
-                <p id="gpsStatus">
-                    कैमरा शुरू करने के लिए बटन दबाएँ।
-                </p>
+<div class="gps-camera-top">
 
-                <button
-                    type="button"
-                    class="gps-capture-btn"
-                    onclick="captureGPSPhoto()">📸</button>
+<button type="button" class="gps-round-btn gps-exit-btn" onclick="closeGPSCamera()">✕</button>
 
-                <span>फोटो खींचें</span>
+<button type="button" class="gps-round-btn gps-switch-button" onclick="switchGPSCamera()">🔄</button>
 
-            </div>
+</div>
 
-        </div>
+<div class="gps-camera-bottom">
 
-        <!-- GPS PHOTO PREVIEW -->
+<p id="gpsStatus">कैमरा शुरू करने के लिए बटन दबाएँ।</p>
 
-        <div
-            id="gpsPreviewView"
-            class="gps-preview-view"
-            style="display:none;">
+<button type="button" class="gps-capture-btn" onclick="captureGPSPhoto()">📸</button>
 
-            <h3>📸 आपकी GPS फोटो</h3>
+<span>फोटो खींचें</span>
 
-            <canvas id="gpsCanvas"></canvas>
+</div>
 
-            <div class="gps-preview-buttons">
+</div>
 
-                <button onclick="retakeGPSPhoto()">
-                    🔄 दोबारा फोटो लें
-                </button>
+<div id="gpsPreviewView" class="gps-preview-view" style="display:none;">
 
-                <button onclick="downloadGPSPhoto()">
-                    ⬇️ डाउनलोड करें
-                </button>
+<h3>📸 आपकी GPS फोटो</h3>
 
-                <button onclick="shareGPSPhoto()">
-                    📤 शेयर करें
-                </button>
+<canvas id="gpsCanvas"></canvas>
 
-            </div>
+<div class="gps-preview-buttons">
 
-        </div>
+<button onclick="retakeGPSPhoto()">🔄 दोबारा फोटो लें</button>
 
-        <!-- GPS START PANEL -->
+<button onclick="downloadGPSPhoto()">⬇️ डाउनलोड करें</button>
 
-        <div id="gpsStartPanel" class="gps-start-panel">
+<button onclick="shareGPSPhoto()">📤 शेयर करें</button>
 
-            <p>कैमरा और Location की अनुमति दें।</p>
+</div>
 
-            <button onclick="startGPSCamera()">
-                📷 Start GPS Camera
-            </button>
+</div>
 
-        </div>
+<div id="gpsStartPanel" class="gps-start-panel">
 
-    </section>
+<p>कैमरा और Location की अनुमति दें।</p>
 
-    <!-- ABOUT -->
+<button onclick="startGPSCamera()">📷 Start GPS Camera</button>
 
-    <section id="about" class="about-section">
+</div>
 
-        <h2>About Smart Tools 360</h2>
+</section>
 
-        <p>
-            Smart Tools 360 is an all-in-one digital tools platform.
-        </p>
+<!-- ABOUT -->
 
-        <p>
-            यहाँ आपको PDF, Photo, QR, Calculator, Text, Poster,
-            AI और GPS Camera Tools एक ही जगह मिलते हैं।
-        </p>
+<section id="about" class="about-section">
 
-        <p>
-            हमारा उद्देश्य डिजिटल कामों को आसान बनाना है।
-        </p>
+<h2>About Smart Tools 360</h2>
 
-        <p>
-            One App. All Digital Solutions.
-        </p>
+<p>Smart Tools 360 is an all-in-one digital tools platform.</p>
 
-    </section>
+<p>यहाँ आपको PDF, Photo, QR, Calculator, Text, Document Maker, AI और GPS Camera Tools एक ही जगह मिलते हैं।</p>
 
-    <!-- BACK BUTTON -->
+<p>हमारा उद्देश्य डिजिटल कामों को आसान बनाना है।</p>
 
-    <button
-        id="backButton"
-        onclick="showTab('home')">
-        ← Back to Home
-    </button>
+<p>One App. All Digital Solutions.</p>
 
-    <!-- FOOTER -->
+</section>
 
-    <footer>
+<!-- BACK BUTTON -->
 
-        <p>© 2026 Smart Tools 360</p>
+<button id="backButton" onclick="showTab('home')">
+← Back to Home
+</button>
 
-        <p>One App. All Digital Solutions.</p>
+<!-- FOOTER -->
 
-    </footer>
+<footer>
 
-    <!-- LIBRARIES -->
+<p>© 2027 Smart Tools 360</p>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<p>One App. All Digital Solutions.</p>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<!-- LIBRARIES -->
 
-    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 
-    <script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
-    <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script src="script.js"></script>
 
 </body>
 </html>
