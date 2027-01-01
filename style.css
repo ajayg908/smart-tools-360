@@ -356,9 +356,7 @@ overflow-wrap: anywhere;
 margin: 5px 3px;
 }
 
-/* =====================================
-POSTER MAKER
-===================================== */
+/* POSTER MAKER */
 
 #poster-tools {
 max-width: 1100px;
@@ -410,9 +408,7 @@ font-weight: bold;
 overflow-wrap: anywhere;
 }
 
-/* =====================================
-AI TOOLS
-===================================== */
+/* AI TOOLS */
 
 #ai-tools {
 max-width: 1100px;
@@ -554,78 +550,174 @@ font-size: 11px;
 font-weight: bold;
 }
 
+/* =====================================
+GPS CAMERA
+===================================== */
+
+#gps-tools {
+max-width: 850px;
+margin: auto;
+padding: 35px 18px;
+text-align: center;
+}
+
+#gps-tools h2 {
+color: #1455c0;
+font-size: 27px;
+margin-bottom: 12px;
+}
+
+#gps-tools .section-subtitle {
+line-height: 1.7;
+}
+
+#gps-tools .gps-card {
+background: white;
+padding: 22px;
+margin: 20px auto;
+border-radius: 18px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#gps-tools h3 {
+color: #1455c0;
+margin-bottom: 15px;
+}
+
+#gps-tools select {
+margin-bottom: 15px;
+}
+
+#gpsVideo {
+display: block;
+width: 100%;
+max-height: 480px;
+object-fit: contain;
+background: #111;
+border-radius: 14px;
+margin: 15px auto;
+}
+
+#gpsCanvas {
+display: block;
+width: 100%;
+height: auto;
+max-height: 600px;
+object-fit: contain;
+background: #edf4ff;
+border-radius: 14px;
+margin: 18px auto;
+}
+
+#gps-tools button {
+margin: 6px 4px;
+}
+
+#gps-tools #gpsStatus {
+background: #edf4ff;
+color: #1455c0;
+padding: 13px;
+margin: 15px 0;
+border-radius: 10px;
+font-weight: bold;
+overflow-wrap: anywhere;
+line-height: 1.7;
+}
+
+#gps-tools .gps-note {
+color: #68778d;
+font-size: 13px;
+line-height: 1.7;
+margin-top: 15px;
+}
+
 /* RESPONSIVE DESIGN */
 
 @media (min-width: 700px) {
+
 .tools-grid {
 grid-template-columns: repeat(4, 1fr);
 }
 
 .hero h1 {
-    font-size: 40px;
+font-size: 40px;
 }
 
 .calculator-section {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
 }
 
 .calculator-section > h2 {
-    grid-column: 1 / -1;
+grid-column: 1 / -1;
 }
 
 .pdf-grid {
-    grid-template-columns: repeat(3, 1fr);
+grid-template-columns: repeat(3, 1fr);
 }
 
 #ai-tools .ai-card {
-    padding: 28px;
+padding: 28px;
 }
 
 }
 
 @media (max-width: 420px) {
+
 .logo {
 font-size: 20px;
 }
 
 .hero {
-    padding: 40px 12px;
+padding: 40px 12px;
 }
 
 .hero h1 {
-    font-size: 25px;
+font-size: 25px;
 }
 
 .hero p {
-    font-size: 15px;
+font-size: 15px;
 }
 
 .calculator-box {
-    padding: 18px;
+padding: 18px;
 }
 
 .pdf-grid {
-    gap: 10px;
+gap: 10px;
 }
 
 .pdf-card {
-    padding: 15px 10px;
+padding: 15px 10px;
 }
 
 .bottom-nav button {
-    padding: 5px 8px;
+padding: 5px 8px;
 }
 
 #poster-tools,
 #ai-tools {
-    padding: 25px 12px;
+padding: 25px 12px;
 }
 
 #ai-tools .ai-card,
 #poster-tools .poster-preview {
-    padding: 16px;
+padding: 16px;
+}
+
+#gps-tools {
+padding: 25px 12px;
+}
+
+#gps-tools .gps-card {
+padding: 15px;
+}
+
+#gps-tools button {
+width: 100%;
+margin: 6px 0;
 }
 
 }
