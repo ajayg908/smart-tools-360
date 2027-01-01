@@ -721,3 +721,182 @@ margin: 6px 0;
 }
 
 }
+/* =====================================
+GPS CAMERA - FULL SCREEN DESIGN
+===================================== */
+
+#gps-tools .gps-camera-view {
+display: none;
+position: fixed;
+inset: 0;
+width: 100vw;
+height: 100vh;
+height: 100dvh;
+background: #000;
+z-index: 10000;
+overflow: hidden;
+}
+
+#gps-tools .gps-camera-view video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+background: #000;
+}
+
+.gps-camera-top {
+position: absolute;
+top: max(15px, env(safe-area-inset-top));
+left: 0;
+right: 0;
+display: flex;
+justify-content: space-between;
+padding: 0 20px;
+z-index: 2;
+}
+
+.gps-round-btn {
+width: 48px;
+height: 48px;
+border: 2px solid white;
+border-radius: 50%;
+background: rgba(0,0,0,0.55);
+color: white;
+font-size: 23px;
+cursor: pointer;
+}
+
+.gps-camera-bottom {
+position: absolute;
+bottom: max(25px, env(safe-area-inset-bottom));
+left: 0;
+right: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+color: white;
+z-index: 2;
+}
+
+#gpsStatus {
+background: rgba(0,0,0,0.65);
+color: white;
+padding: 10px 15px;
+border-radius: 20px;
+text-align: center;
+max-width: 90%;
+font-size: 14px;
+}
+
+.gps-capture-btn {
+width: 76px;
+height: 76px;
+border: 5px solid white;
+border-radius: 50%;
+background: #fff;
+box-shadow: 0 0 0 5px rgba(255,255,255,0.35);
+font-size: 30px;
+cursor: pointer;
+}
+
+.gps-camera-bottom span {
+font-size: 15px;
+font-weight: bold;
+}
+
+/* GPS PHOTO PREVIEW FULL SCREEN */
+
+#gps-tools .gps-preview-view {
+display: none;
+position: fixed;
+inset: 0;
+width: 100vw;
+height: 100vh;
+height: 100dvh;
+overflow-y: auto;
+background: #101820;
+color: white;
+z-index: 10001;
+padding: max(20px, env(safe-area-inset-top)) 15px max(25px, env(safe-area-inset-bottom));
+text-align: center;
+box-sizing: border-box;
+}
+
+.gps-preview-view h3 {
+margin: 15px 0 20px;
+font-size: 21px;
+}
+
+.gps-preview-view canvas {
+display: block;
+width: 100%;
+max-width: 600px;
+max-height: 68vh;
+object-fit: contain;
+margin: 0 auto 20px;
+background: #000;
+border-radius: 10px;
+}
+
+.gps-preview-buttons {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px;
+max-width: 600px;
+margin: 0 auto;
+}
+
+.gps-preview-buttons button {
+flex: 1 1 140px;
+padding: 13px 12px;
+border: none;
+border-radius: 10px;
+background: #1769e0;
+color: white;
+font-size: 14px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.gps-preview-buttons button:active,
+.gps-capture-btn:active,
+.gps-round-btn:active {
+transform: scale(0.95);
+}
+
+/* GPS START BUTTON */
+
+.gps-start-panel {
+text-align: center;
+padding: 25px 15px;
+margin: 15px auto;
+background: white;
+border-radius: 15px;
+}
+
+.gps-start-panel button {
+padding: 14px 25px;
+border: none;
+border-radius: 10px;
+background: #1455c0;
+color: white;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+}
+
+@media (max-width: 480px) {
+.gps-preview-buttons {
+flex-direction: column;
+}
+
+.gps-preview-buttons button {
+    width: 100%;
+    flex: auto;
+}
+
+}
