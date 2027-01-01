@@ -527,76 +527,69 @@
     नोट: इन सुविधाओं में से Writer, Summary, Caption और Prompt Helper ब्राउज़र में काम करते हैं। ये वास्तविक generative AI सेवा नहीं हैं। वास्तविक AI उत्तर के लिए सुरक्षित AI API जोड़ना होगा।
 </p>
 
-<!-- GPS CAMERA TOOL --><section id="gps-tools" class="tool-panel"><h2>📍 GPS Camera | लोकेशन कैमरा</h2>
+<!-- FULL SCREEN GPS CAMERA --><section id="gps-tools" class="tool-panel"><h2>📍 GPS Camera | लोकेशन कैमरा</h2>
 
-<p class="section-subtitle">
-    फोटो के साथ लोकेशन, तारीख और समय अपने आप जोड़ें।
-</p>
+<div id="gpsCameraView" class="gps-camera-view">
 
-<div class="gps-camera-box">
+    <video id="gpsVideo" autoplay playsinline muted></video>
 
-    <h3>📷 GPS Camera</h3>
+    <div class="gps-camera-top">
+
+        <button type="button"
+                class="gps-round-btn gps-exit-btn"
+                onclick="closeGPSCamera()">✕</button>
+
+        <button type="button"
+                class="gps-round-btn gps-switch-button"
+                onclick="switchGPSCamera()">🔄</button>
+
+    </div>
+
+    <div class="gps-camera-bottom">
+
+        <p id="gpsStatus">कैमरा शुरू करने के लिए बटन दबाएँ।</p>
+
+        <button type="button"
+                class="gps-capture-btn"
+                onclick="captureGPSPhoto()">
+            📸
+        </button>
+
+        <span>फोटो खींचें</span>
+
+    </div>
+
+</div>
+
+<!-- PHOTO PREVIEW -->
+
+<div id="gpsPreviewView" class="gps-preview-view" style="display:none;">
+
+    <h3>📸 आपकी GPS फोटो</h3>
+
+    <canvas id="gpsCanvas"></canvas>
+
+    <div class="gps-preview-buttons">
+
+        <button onclick="retakeGPSPhoto()">🔄 दोबारा फोटो लें</button>
+
+        <button onclick="downloadGPSPhoto()">⬇️ डाउनलोड करें</button>
+
+        <button onclick="shareGPSPhoto()">📤 शेयर करें</button>
+
+    </div>
+
+</div>
+
+<div id="gpsStartPanel" class="gps-start-panel">
 
     <p>कैमरा और Location की अनुमति दें।</p>
 
-    <div class="gps-video-wrapper">
+    <button onclick="startGPSCamera()">📷 Start GPS Camera</button>
 
-        <video id="gpsVideo" autoplay playsinline muted></video>
+</div>
 
-        <!-- ROUND CAMERA SWITCH BUTTON -->
-        <button
-            type="button"
-            id="gpsSwitchButton"
-            class="gps-switch-button"
-            onclick="switchGPSCamera()"
-            title="Switch Camera">
-            🔄
-        </button>
-
-    </div>
-
-    <div class="gps-controls">
-
-        <button onclick="startGPSCamera()">
-            📷 Start Camera
-        </button>
-
-        <button onclick="stopGPSCamera()">
-            ⏹️ Stop Camera
-        </button>
-
-        <button onclick="captureGPSPhoto()">
-            📸 Capture Photo
-        </button>
-
-    </div>
-
-    <h3>📍 Location Information</h3>
-
-    <p id="gpsStatus" class="gps-status">
-        कैमरा शुरू करने के बाद GPS लोकेशन प्राप्त होगी।
-    </p>
-
-    <h3>📸 Captured Photo</h3>
-
-    <canvas id="gpsCanvas" style="display:none;"></canvas>
-
-    <div class="gps-controls">
-
-        <button onclick="downloadGPSPhoto()">
-            ⬇️ Download Photo
-        </button>
-
-        <button onclick="shareGPSPhoto()">
-            📤 Share Photo
-        </button>
-
-    </div>
-
-    <p class="gps-note">
-        नोट: GPS के लिए मोबाइल की Location चालू रखें।
-        जगह का नाम प्राप्त करने के लिए इंटरनेट जरूरी है।
-    </p>
+</section>
 
 </div>
 
