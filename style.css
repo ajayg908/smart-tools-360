@@ -560,3 +560,21 @@ footer { background: #102d58; color: white; text-align: center; padding: 25px 10
     background: #16a34a !important;
     color: #ffffff !important;
 }
+/* ============================================================
+   V6 FIX: 6 BUTTONS OVERLAP + PINCH ZOOM ENABLED
+============================================================ */
+
+/* 1. सामान्य प्रीव्यू में 'Crop लागू करें' और 'वापस जाएँ' को छिपा कर रखें
+      (ताकि नीचे एक साथ 6 बटन न दिखें) */
+#documentCapturePreview .document-crop-actions {
+    display: none;
+}
+
+/* 2. फोटो पर ज़ूम इन / ज़ूम आउट वापस चालू करें */
+#documentCapturePreview {
+    touch-action: pan-x pan-y !important;
+}
+
+#documentCapturePreview .document-capture-image-area {
+    touch-action: pinch-zoom pan-x pan-y !important;
+}
