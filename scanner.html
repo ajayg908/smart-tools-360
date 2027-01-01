@@ -32,9 +32,9 @@
 
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   button {
-    width: 100%; border: none; border-radius: 14px; padding: 16px 18px;
-    min-height: 68px; font-size: 20px; font-weight: bold; color: #fff;
-    cursor: pointer; background: #1455c0;
+    width: 100%; border: none; border-radius: 16px; padding: 18px 20px;
+    min-height: 72px; font-size: 22px; font-weight: bold; color: #fff;
+    cursor: pointer; background: #1455c0; line-height: 1.2;
     transition: transform 0.08s ease, opacity 0.15s ease;
   }
   button:active { transform: scale(0.97); opacity: 0.92; }
@@ -59,11 +59,11 @@
   }
   .page-card img {
     width: 100%; height: 150px; object-fit: contain;
-    background: #e2e8f0; border-radius: 8px;
+    background: #e2e8f0; border-radius: 8px; cursor: pointer;
   }
   .page-card .p-title { font-size: 14px; font-weight: bold; margin: 6px 0; }
   .page-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
-  .page-actions button { min-height: 44px; padding: 6px; font-size: 16px; border-radius: 8px; }
+  .page-actions button { min-height: 46px; padding: 6px; font-size: 17px; border-radius: 8px; }
 
   .pdf-result-box {
     display: none; margin-top: 14px; padding: 12px;
@@ -101,21 +101,21 @@
     display: flex; justify-content: space-between; z-index: 1010;
   }
   .cam-top button {
-    width: 74px; height: 74px; min-height: 74px; border-radius: 50%; padding: 0;
-    font-size: 32px; background: rgba(0,0,0,0.68); border: 2px solid #fff;
+    width: 82px; height: 82px; min-height: 82px; border-radius: 50%; padding: 0;
+    font-size: 36px; background: rgba(0,0,0,0.68); border: 2px solid #fff;
   }
 
   /* लाइव कैमरा ज़ूम स्लाइडर */
   .cam-zoom-box {
-    position: absolute; bottom: 160px; left: 50%;
+    position: absolute; bottom: 175px; left: 50%;
     transform: translateX(-50%); z-index: 1015;
     background: rgba(0, 0, 0, 0.72);
-    padding: 12px 20px; border-radius: 30px;
-    display: flex; align-items: center; gap: 12px;
-    color: #fff; font-size: 20px; font-weight: bold;
+    padding: 14px 22px; border-radius: 30px;
+    display: flex; align-items: center; gap: 14px;
+    color: #fff; font-size: 22px; font-weight: bold;
     border: 2px solid rgba(255,255,255,0.55);
   }
-  .cam-zoom-box input[type="range"] { width: 185px; height: 26px; accent-color: #3b82f6; }
+  .cam-zoom-box input[type="range"] { width: 205px; height: 28px; accent-color: #3b82f6; }
 
   .cam-bottom {
     position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px 28px;
@@ -123,12 +123,12 @@
     background: linear-gradient(transparent, rgba(0,0,0,0.88)); z-index: 1010;
   }
   .cam-bottom .side-btn {
-    width: 88px; height: 88px; min-height: 88px; border-radius: 50%; padding: 0;
-    font-size: 40px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
+    width: 96px; height: 96px; min-height: 96px; border-radius: 50%; padding: 0;
+    font-size: 44px; background: rgba(15,23,42,0.85); border: 2px solid #fff;
   }
   .cam-bottom .shutter {
-    width: 118px; height: 118px; min-height: 118px; border-radius: 50%; padding: 0;
-    font-size: 50px; background: #1455c0; border: 7px solid #fff;
+    width: 128px; height: 128px; min-height: 128px; border-radius: 50%; padding: 0;
+    font-size: 56px; background: #1455c0; border: 8px solid #fff;
   }
 
   /* FULLSCREEN PREVIEW, FILTERS & CROP */
@@ -139,11 +139,11 @@
   }
   .prev-header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 4px 4px 8px; font-size: 20px; font-weight: bold; flex-shrink: 0;
+    padding: 8px 6px 12px; font-size: 22px; font-weight: bold; flex-shrink: 0;
   }
   .prev-header button {
-    width: 58px; height: 58px; min-height: 58px;
-    border-radius: 50%; padding: 0; font-size: 26px;
+    width: 66px; height: 66px; min-height: 66px;
+    border-radius: 50%; padding: 0; font-size: 30px;
   }
   .prev-image-box {
     flex: 1 1 0; min-height: 160px; background: #000; border-radius: 12px;
@@ -151,13 +151,13 @@
   }
   .prev-image-box img { max-width: 100%; max-height: 100%; display: block; }
 
-  /* फ़िल्टर और ब्राइटनेस/कॉन्ट्रास्ट कंट्रोल */
+  /* डॉक्यूमेंट फ़िल्टर और ब्राइटनेस/कॉन्ट्रास्ट */
   .filter-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
     margin-top: 8px; flex-shrink: 0;
   }
   .filter-bar button {
-    min-height: 48px; padding: 8px 4px; font-size: 14px;
+    min-height: 52px; padding: 8px 4px; font-size: 15px;
     border-radius: 10px; background: #334155;
   }
   .filter-bar button.active { background: #2563eb; border: 2px solid #93c5fd; }
@@ -165,7 +165,7 @@
   .adjust-bar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     margin-top: 8px; background: #1e293b; padding: 8px 12px;
-    border-radius: 10px; font-size: 13px; flex-shrink: 0;
+    border-radius: 10px; font-size: 14px; flex-shrink: 0;
   }
   .adjust-bar label { display: flex; flex-direction: column; gap: 4px; }
   .adjust-bar input[type="range"] { width: 100%; accent-color: #3b82f6; }
@@ -174,14 +174,14 @@
     display: none; grid-template-columns: 1fr 1fr; gap: 8px;
     margin-top: 8px; flex-shrink: 0;
   }
-  .zoom-bar button { min-height: 58px; font-size: 20px; background: #334155; }
+  .zoom-bar button { min-height: 64px; font-size: 21px; background: #334155; }
 
   .tools-bar, .crop-bar, .action-bar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     margin-top: 8px; flex-shrink: 0;
   }
   .tools-bar button, .crop-bar button, .action-bar button {
-    min-height: 64px; font-size: 20px; padding: 12px;
+    min-height: 68px; font-size: 21px; padding: 12px;
   }
   .crop-bar { display: none; }
 </style>
@@ -318,8 +318,7 @@
   let currentBlob = null;
   let previewURL = null;
   let cropper = null;
-   let editingPageIndex = null;
-
+  let editingPageIndex = null;
   let currentCamZoom = 1;
   let usingHardwareZoom = false;
 
@@ -428,6 +427,7 @@
 
     c.toBlob(blob => {
       if (!blob) return;
+      editingPageIndex = null;
       currentBlob = blob;
       resetFilters();
       showPreview(blob);
@@ -516,7 +516,7 @@
     document.getElementById("actionBar").style.display = "grid";
   }
 
-   function closePreview() {
+  function closePreview() {
     destroyCropper();
     document.getElementById("previewModal").style.display = "none";
     currentBlob = null;
@@ -527,12 +527,10 @@
     if (!currentBlob) return;
     renderFilteredBlob(currentBlob, (finalBlob) => {
       if (editingPageIndex !== null && pages[editingPageIndex]) {
-        // पुरानी फोटो को उसी जगह अपडेट करें
         URL.revokeObjectURL(pages[editingPageIndex].url);
         pages[editingPageIndex] = { blob: finalBlob, url: URL.createObjectURL(finalBlob) };
         document.getElementById("status").innerText = `Page ${editingPageIndex + 1} अपडेट हो गया है।`;
       } else {
-        // नई फोटो जोड़ें
         pages.push({ blob: finalBlob, url: URL.createObjectURL(finalBlob) });
         document.getElementById("status").innerText = "फोटो जुड़ गई है।";
       }
@@ -540,7 +538,6 @@
       closePreview();
     });
   }
- 
 
   function rotatePreview() {
     if (!currentBlob) return;
@@ -597,11 +594,12 @@
   function cancelCrop() { if (currentBlob) showPreview(currentBlob); }
   function destroyCropper() { if (cropper) { cropper.destroy(); cropper = null; } }
 
-    function renderPages() {
+  function renderPages(autoSave = true) {
     const grid = document.getElementById("pagesGrid");
     document.getElementById("pageCount").innerText = pages.length;
     if (!pages.length) {
       grid.innerHTML = `<p style="color:#64748b; grid-column:1/-1;">अभी कोई फोटो नहीं जोड़ी गई है।</p>`;
+      if (autoSave) savePagesToDB();
       return;
     }
     grid.innerHTML = "";
@@ -609,7 +607,7 @@
       const div = document.createElement("div");
       div.className = "page-card";
       div.innerHTML = `
-        <img src="${p.url}" onclick="editPage(${i})" style="cursor:pointer;" title="एडिट करने के लिए टैप करें">
+        <img src="${p.url}" onclick="editPage(${i})" title="एडिट करने के लिए टैप करें">
         <div class="p-title">Page ${i + 1}</div>
         <div class="page-actions">
           <button onclick="movePage(${i}, -1)">↑</button>
@@ -619,6 +617,7 @@
       `;
       grid.appendChild(div);
     });
+    if (autoSave) savePagesToDB();
   }
 
   function editPage(i) {
@@ -627,7 +626,6 @@
     resetFilters();
     showPreview(currentBlob);
   }
-
 
   function movePage(i, dir) {
     const j = i + dir;
@@ -697,6 +695,54 @@
       alert("इस ब्राउज़र में सीधी शेयरिंग सपोर्ट नहीं है। कृपया Download बटन का उपयोग करें।");
     }
   }
+
+  // ===== फोटो ऑटो-सेव (IndexedDB: Refresh होने पर भी फोटो सुरक्षित रहें) =====
+  const DB_NAME = "SmartToolsScannerDB";
+  const STORE_NAME = "pagesStore";
+
+  function openScannerDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function savePagesToDB() {
+    try {
+      const db = await openScannerDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      store.clear();
+      pages.forEach((p, idx) => store.put({ id: idx, blob: p.blob }));
+    } catch (e) { console.error("Save error:", e); }
+  }
+
+  async function loadPagesFromDB() {
+    try {
+      const db = await openScannerDB();
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => {
+        const items = (req.result || []).sort((a, b) => a.id - b.id);
+        if (items.length > 0) {
+          pages = items.map(item => ({
+            blob: item.blob,
+            url: URL.createObjectURL(item.blob)
+          }));
+          renderPages(false);
+        }
+      };
+    } catch (e) { console.error("Load error:", e); }
+  }
+
+  window.addEventListener("DOMContentLoaded", loadPagesFromDB);
 </script>
 </body>
 </html>
