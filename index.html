@@ -299,64 +299,88 @@ body.dark-mode .c-cyan   { background: rgba(8,145,178,0.22);  color: #22d3ee; }
   background:#000;
 }
 
+.gps-start-panel button {
+  padding: 16px 28px !important;
+  font-size: 19px !important;
+  font-weight: bold !important;
+  border-radius: 14px !important;
+  margin-top: 12px !important;
+  min-height: 58px !important;
+}
+
 .gps-camera-top {
-  position:absolute;
-  top:20px;
-  left:0;
-  right:0;
-  z-index:10001;
-  display:flex;
-  justify-content:space-between;
-  padding:0 20px;
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 10001;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
 }
 
 .gps-round-btn {
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  border:2px solid white;
-  background:rgba(0,0,0,.6);
-  color:white;
-  font-size:23px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+  border-radius: 50% !important;
+  border: 3px solid #ffffff !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+  color: #ffffff !important;
+  font-size: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
 }
 
 .gps-camera-bottom {
-  position:absolute;
-  bottom:25px;
-  left:0;
-  right:0;
-  z-index:10001;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  color:white;
-  text-align:center;
-  padding:15px;
-  background:linear-gradient(transparent,rgba(0,0,0,.75));
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 15px 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
 }
 
 .gps-camera-bottom p {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  max-width:95%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 95%;
+  font-size: 17px !important;
+  font-weight: bold;
+}
+
+.gps-camera-bottom span {
+  font-size: 18px !important;
+  font-weight: bold;
 }
 
 .gps-capture-btn {
-  width:72px;
-  height:72px;
-  border-radius:50%;
-  border:5px solid white;
-  background:#1455c0;
-  color:white;
-  font-size:30px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width: 98px !important;
+  height: 98px !important;
+  min-width: 98px !important;
+  min-height: 98px !important;
+  border-radius: 50% !important;
+  border: 6px solid #ffffff !important;
+  background: #1455c0 !important;
+  color: #ffffff !important;
+  font-size: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
+
 
 .gps-preview-view {
   background:white;
