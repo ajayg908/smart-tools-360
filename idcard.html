@@ -51,11 +51,26 @@
     background: var(--card); color: var(--text);
   }
 
+  .check-row {
+    display: flex; align-items: center; gap: 10px;
+    margin: 6px 0 14px; font-size: 15px; font-weight: bold;
+  }
+  .check-row input { width: 20px; height: 20px; accent-color: #1455c0; }
+
   button.main-btn {
     width: 100%; border: none; border-radius: 14px; padding: 16px;
     font-size: 18px; font-weight: bold; color: #fff; cursor: pointer;
     background: #16a34a; margin-top: 8px;
   }
+  .result-row {
+    display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+  }
+  .result-row button {
+    border: none; border-radius: 12px; padding: 14px; font-size: 16px;
+    font-weight: bold; color: #fff; cursor: pointer;
+  }
+  .btn-blue { background: #1455c0; }
+  .btn-purple { background: #7c3aed; }
   #status { margin-top: 10px; font-weight: bold; color: #1455c0; text-align: center; }
 </style>
 </head>
@@ -94,11 +109,21 @@
       <option value="horizontal">अगल - बगल (Side by Side)</option>
     </select>
 
+    <label class="check-row">
+      <input type="checkbox" id="borderCheck" checked>
+      कार्ड के चारों ओर कटिंग लाइन (Border) जोड़ें
+    </label>
+
     <label>PDF का नाम</label>
     <input type="text" id="pdfName" value="ID-Card-A4">
 
-    <button class="main-btn" onclick="generateIDCardPDF()">📄 A4 PDF बनाएँ और डाउनलोड करें</button>
+    <button class="main-btn" onclick="generateIDCardPDF()">📄 A4 PDF बनाएँ</button>
     <p id="status"></p>
+
+    <div class="result-row" id="resultRow">
+      <button class="btn-blue" onclick="downloadIDPDF()">⬇️ Download PDF</button>
+      <button class="btn-purple" onclick="shareIDPDF()">📤 Share PDF</button>
+    </div>
   </div>
 </div>
 
@@ -108,6 +133,8 @@
 
   let frontBlob = null;
   let backBlob = null;
+  let lastPdfBlob = null;
+  let lastPdfName = "ID-Card-A4.pdf";
 
   document.getElementById("frontInput").addEventListener("change", (e) => {
     const f = e.target.files[0];
@@ -147,18 +174,21 @@
 
   async function generateIDCardPDF() {
     const status = document.getElementById("status");
+    const resultRow = document.getElementById("resultRow");
     if (!frontBlob && !backBlob) {
       status.innerText = "कृपया पहले कम से कम 1 फोटो चुनें।";
+      resultRow.style.display = "none";
       return;
     }
     status.innerText = "A4 PDF तैयार की जा रही है...";
     try {
       const pdf = await PDFLib.PDFDocument.create();
-      const page = pdf.addPage([595.28, 841.89]); // A4 in points
+      const page = pdf.addPage([595.28, 841.89]); // A4
       const layout = document.getElementById("layoutSelect").value;
+      const addBorder = document.getElementById("borderCheck").checked;
 
-      const cardW = 242; // standard ID card width ~85.6mm
-      const cardH = 153; // standard ID card height ~54mm
+      const cardW = 242;
+      const cardH = 153;
 
       if (frontBlob) {
         const fBytes = await fileToJpgBytes(frontBlob);
@@ -166,6 +196,14 @@
         const x = layout === "vertical" ? (595.28 - cardW) / 2 : 45;
         const y = layout === "vertical" ? 610 : 580;
         page.drawImage(fImg, { x, y, width: cardW, height: cardH });
+        if (addBorder) {
+          page.drawRectangle({
+            x: x - 2, y: y - 2, width: cardW + 4, height: cardH + 4,
+            borderColor: PDFLib.rgb(0.35, 0.35, 0.35),
+            borderWidth: 1,
+            borderDashArray: [4, 3]
+          });
+        }
       }
 
       if (backBlob) {
@@ -174,21 +212,45 @@
         const x = layout === "vertical" ? (595.28 - cardW) / 2 : 308;
         const y = layout === "vertical" ? 410 : 580;
         page.drawImage(bImg, { x, y, width: cardW, height: cardH });
+        if (addBorder) {
+          page.drawRectangle({
+            x: x - 2, y: y - 2, width: cardW + 4, height: cardH + 4,
+            borderColor: PDFLib.rgb(0.35, 0.35, 0.35),
+            borderWidth: 1,
+            borderDashArray: [4, 3]
+          });
+        }
       }
 
       const bytes = await pdf.save();
-      const blob = new Blob([bytes], { type: "application/pdf" });
+      lastPdfBlob = new Blob([bytes], { type: "application/pdf" });
       let name = (document.getElementById("pdfName").value || "ID-Card-A4").trim();
       if (!name.toLowerCase().endsWith(".pdf")) name += ".pdf";
+      lastPdfName = name;
 
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.click();
-      status.innerText = "PDF डाउनलोड हो गई है!";
+      status.innerText = "PDF तैयार है! नीचे से Download या Share करें।";
+      resultRow.style.display = "grid";
     } catch (e) {
       status.innerText = "PDF बनाने में दिक्कत आई।";
       console.error(e);
+    }
+  }
+
+  function downloadIDPDF() {
+    if (!lastPdfBlob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(lastPdfBlob);
+    a.download = lastPdfName;
+    a.click();
+  }
+
+  async function shareIDPDF() {
+    if (!lastPdfBlob) return;
+    const file = new File([lastPdfBlob], lastPdfName, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ title: lastPdfName, files: [file] }); } catch (e) {}
+    } else {
+      alert("इस ब्राउज़र में सीधी शेयरिंग सपोर्ट नहीं है। कृपया Download बटन का उपयोग करें।");
     }
   }
 </script>
