@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Unit Converter - Smart Tools 360</title>
+<style>
+  :root {
+    --bg: #eef3fb; --card: #fff; --text: #172b4d; --muted: #475569; --border: #cbd5e1;
+  }
+  body.dark-mode {
+    --bg: #0b1120; --card: #111827; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+  .header {
+    background: linear-gradient(135deg, #1455c0, #0d3b8c);
+    color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header h1 { font-size: 19px; }
+  .back-btn {
+    background: #fff; color: #1455c0; padding: 8px 16px;
+    border-radius: 22px; font-weight: bold; font-size: 14px; text-decoration: none;
+  }
+
+  .container { max-width: 720px; margin: auto; padding: 16px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  .card h3 { color: #1455c0; margin-bottom: 12px; font-size: 18px; }
+  body.dark-mode .card h3 { color: #60a5fa; }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 12px 6px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold;
+    background: #e2e8f0; color: #1e293b; cursor: pointer;
+  }
+  .tab-btn.active { background: #1455c0; color: #fff; }
+
+  label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 4px; color: var(--muted); }
+  input, select {
+    width: 100%; padding: 13px; margin-bottom: 12px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-size: 17px; background: var(--card); color: var(--text);
+  }
+
+  .result-box {
+    background: #eff6ff; border: 2px solid #93c5fd; color: #1e3a8a;
+    border-radius: 14px; padding: 16px; text-align: center;
+    font-size: 22px; font-weight: bold; margin-top: 8px;
+  }
+  body.dark-mode .result-box {
+    background: rgba(37,99,235,0.18); border-color: #3b82f6; color: #93c5fd;
+  }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔄 Unit Converter</h1>
+  <a href="index.html" class="back-btn">← Home</a>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setCat('area', this)">क्षेत्रफल (Area)</button>
+    <button class="tab-btn" onclick="setCat('length', this)">लंबाई (Length)</button>
+    <button class="tab-btn" onclick="setCat('weight', this)">वज़न (Weight)</button>
+  </div>
+
+  <div class="card">
+    <h3 id="catTitle">क्षेत्रफल / ज़मीन माप कन्वर्टर</h3>
+
+    <label>मान लिखें (Value)</label>
+    <input type="number" id="valInput" value="1" oninput="convert()">
+
+    <label>से (From)</label>
+    <select id="fromUnit" onchange="convert()"></select>
+
+    <label>में (To)</label>
+    <select id="toUnit" onchange="convert()"></select>
+
+    <div class="result-box" id="resultBox">1</div>
+    <p class="note" id="areaNote">नोट: बीघा और बिस्वा के मान उत्तर प्रदेश (सामान्य मानक: 1 बीघा = 20 बिस्वा ≈ 27,225 वर्ग फुट) के आधार पर लिए गए हैं, ये जिले के अनुसार थोड़े बदल सकते हैं।</p>
+  </div>
+</div>
+
+<script>
+  if (localStorage.getItem("st360_theme") === "dark") document.body.classList.add("dark-mode");
+
+  // Base unit: area = sq meter, length = meter, weight = gram
+  const units = {
+    area: {
+      title: "क्षेत्रफल / ज़मीन माप कन्वर्टर",
+      note: true,
+      list: {
+        "sqm":    { name: "वर्ग मीटर (Sq. Meter)", factor: 1 },
+        "sqft":   { name: "वर्ग फुट (Sq. Feet)", factor: 0.092903 },
+        "bigha":  { name: "बीघा (Bigha - UP सामान्य)", factor: 2529.285 },
+        "biswa":  { name: "बिस्वा (Biswa)", factor: 126.464 },
+        "acre":   { name: "एकड़ (Acre)", factor: 4046.856 },
+        "hectare":{ name: "हेक्टेयर (Hectare)", factor: 10000 }
+      }
+    },
+    length: {
+      title: "लंबाई (Length) कन्वर्टर",
+      note: false,
+      list: {
+        "m":  { name: "मीटर (Meter)", factor: 1 },
+        "km": { name: "किलोमीटर (Kilometer)", factor: 1000 },
+        "cm": { name: "सेंटीमीटर (Centimeter)", factor: 0.01 },
+        "ft": { name: "फुट (Feet)", factor: 0.3048 },
+        "in": { name: "इंच (Inch)", factor: 0.0254 },
+        "yd": { name: "गज (Yard)", factor: 0.9144 }
+      }
+    },
+    weight: {
+      title: "वज़न (Weight) कन्वर्टर",
+      note: false,
+      list: {
+        "kg":      { name: "किलोग्राम (Kilogram)", factor: 1000 },
+        "g":       { name: "ग्राम (Gram)", factor: 1 },
+        "quintal": { name: "क्विंटल (Quintal)", factor: 100000 },
+        "ton":     { name: "मीट्रिक टन (Ton)", factor: 1000000 },
+        "lb":      { name: "पाउंड (Pound)", factor: 453.592 }
+      }
+    }
+  };
+
+  let currentCat = "area";
+
+  function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("catTitle").innerText = units[cat].title;
+    document.getElementById("areaNote").style.display = units[cat].note ? "block" : "none";
+
+    const from = document.getElementById("fromUnit");
+    const to = document.getElementById("toUnit");
+    from.innerHTML = "";
+    to.innerHTML = "";
+
+    const keys = Object.keys(units[cat].list);
+    keys.forEach((k, i) => {
+      from.add(new Option(units[cat].list[k].name, k));
+      to.add(new Option(units[cat].list[k].name, k));
+    });
+    if (keys.length > 1) to.selectedIndex = 1;
+    convert();
+  }
+
+  function convert() {
+    const val = parseFloat(document.getElementById("valInput").value);
+    const fromKey = document.getElementById("fromUnit").value;
+    const toKey = document.getElementById("toUnit").value;
+    const box = document.getElementById("resultBox");
+
+    if (isNaN(val)) {
+      box.innerText = "कृपया सही संख्या लिखें";
+      return;
+    }
+    const baseVal = val * units[currentCat].list[fromKey].factor;
+    const out = baseVal / units[currentCat].list[toKey].factor;
+    box.innerText = `${Number(out.toFixed(4))} ${units[currentCat].list[toKey].name}`;
+  }
+
+  setCat("area", document.querySelector(".tab-btn"));
+</script>
+</body>
+</html>
