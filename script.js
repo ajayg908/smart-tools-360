@@ -3,12 +3,22 @@
 // ============================================
 
 // ============================================
-// 1. HOME NAVIGATION
+// 1. HOME NAVIGATION WITH REFRESH MEMORY
 // ============================================
 
 let currentTab = "home";
 
-function showTab(tab) {
+const validTabs = [
+    "home", "pdf", "photo", "passport", "qr",
+    "gps", "calculators", "text", "poster", "ai", "about"
+];
+
+function showTab(tab, updateURL = true) {
+
+    if (!validTabs.includes(tab)) {
+        tab = "home";
+    }
+
     const header = document.querySelector(".header");
     const hero = document.querySelector(".hero");
     const home = document.querySelector(".container");
@@ -33,12 +43,15 @@ function showTab(tab) {
     });
 
     if (tab === "home") {
+
         if (header) header.style.display = "flex";
         if (hero) hero.style.display = "block";
         if (home) home.style.display = "block";
         if (footer) footer.style.display = "block";
         if (backButton) backButton.style.display = "none";
+
     } else {
+
         if (header) header.style.display = "flex";
         if (hero) hero.style.display = "none";
         if (home) home.style.display = "none";
@@ -55,30 +68,48 @@ function showTab(tab) {
     }
 
     currentTab = tab;
+
+    // Save current page in URL
+    if (updateURL) {
+        history.replaceState(null, "", "#" + tab);
+    }
+
     window.scrollTo(0, 0);
 }
 
 
 // ============================================
-// 2. SEARCH TOOLS
+// 2. SEARCH TOOLS AND PAGE RESTORE
 // ============================================
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const searchBox = document.querySelector(".hero input");
 
     if (searchBox) {
         searchBox.addEventListener("input", function () {
+
             const searchText = searchBox.value.toLowerCase().trim();
 
             document.querySelectorAll(".tools-grid .tool-card").forEach(card => {
+
                 card.style.display = card.innerText.toLowerCase().includes(searchText)
                     ? ""
                     : "none";
+
             });
         });
     }
 
-    showTab("home");
+    // Restore last opened page after refresh
+    let savedTab = window.location.hash.replace("#", "").toLowerCase();
+
+    if (!validTabs.includes(savedTab)) {
+        savedTab = "home";
+    }
+
+    showTab(savedTab, false);
+
     updateTextStats();
 });
 
@@ -88,6 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // ============================================
 
 function calculateAge() {
+
     const dob = document.getElementById("dob").value;
     const result = document.getElementById("ageResult");
 
@@ -121,7 +153,9 @@ function calculateAge() {
     result.innerText = `${years} वर्ष ${months} महीने ${days} दिन`;
 }
 
+
 function calculatePercentage() {
+
     const obtained = Number(document.getElementById("obtained").value);
     const total = Number(document.getElementById("total").value);
     const result = document.getElementById("percentageResult");
@@ -134,7 +168,9 @@ function calculatePercentage() {
     result.innerText = "Percentage: " + ((obtained / total) * 100).toFixed(2) + "%";
 }
 
+
 function calculateGST() {
+
     const amount = Number(document.getElementById("amount").value);
     const rate = Number(document.getElementById("gstRate").value);
     const result = document.getElementById("gstResult");
@@ -145,11 +181,14 @@ function calculateGST() {
     }
 
     const gst = amount * rate / 100;
+
     result.innerText =
         `GST: ₹${gst.toFixed(2)} | कुल राशि: ₹${(amount + gst).toFixed(2)}`;
 }
 
+
 function calculateEMI() {
+
     const principal = Number(document.getElementById("loan").value);
     const annualRate = Number(document.getElementById("interest").value);
     const years = Number(document.getElementById("years").value);
@@ -182,11 +221,15 @@ function calculateEMI() {
 // ============================================
 
 if (typeof pdfjsLib !== "undefined") {
+
     pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
 }
 
+
 function downloadPDF(bytes, filename) {
+
     const blob = new Blob([bytes], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -198,7 +241,9 @@ function downloadPDF(bytes, filename) {
     URL.revokeObjectURL(url);
 }
 
+
 async function mergePDF() {
+
     const files = document.getElementById("mergeFiles").files;
     const result = document.getElementById("mergeResult");
 
@@ -208,26 +253,35 @@ async function mergePDF() {
     }
 
     try {
+
         result.innerText = "PDF जोड़ी जा रही हैं...";
 
         const merged = await PDFLib.PDFDocument.create();
 
         for (const file of files) {
+
             const bytes = await file.arrayBuffer();
             const pdf = await PDFLib.PDFDocument.load(bytes);
             const pages = await merged.copyPages(pdf, pdf.getPageIndices());
+
             pages.forEach(page => merged.addPage(page));
         }
 
         downloadPDF(await merged.save(), "merged.pdf");
+
         result.innerText = "PDF सफलतापूर्वक Merge हो गई।";
+
     } catch (error) {
+
         result.innerText = "PDF Merge नहीं हो सकी।";
         console.error(error);
+
     }
 }
 
+
 async function splitPDF() {
+
     const file = document.getElementById("splitFile").files[0];
     const pageNumber = Number(document.getElementById("splitPage").value);
     const result = document.getElementById("splitResult");
@@ -238,6 +292,7 @@ async function splitPDF() {
     }
 
     try {
+
         const source = await PDFLib.PDFDocument.load(await file.arrayBuffer());
         const total = source.getPageCount();
 
@@ -247,18 +302,26 @@ async function splitPDF() {
         }
 
         const output = await PDFLib.PDFDocument.create();
+
         const [page] = await output.copyPages(source, [pageNumber - 1]);
+
         output.addPage(page);
 
         downloadPDF(await output.save(), "split-page.pdf");
+
         result.innerText = "पेज सफलतापूर्वक अलग हो गया।";
+
     } catch (error) {
+
         result.innerText = "PDF Split नहीं हो सकी।";
         console.error(error);
+
     }
 }
 
+
 async function compressPDF() {
+
     const file = document.getElementById("compressFile").files[0];
     const result = document.getElementById("compressResult");
 
@@ -268,22 +331,29 @@ async function compressPDF() {
     }
 
     try {
+
         result.innerText = "PDF Optimize हो रही है...";
 
         const pdf = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+
         const bytes = await pdf.save({ useObjectStreams: true });
 
         downloadPDF(bytes, "optimized.pdf");
 
         result.innerText =
             `Optimize पूरी हुई। मूल आकार: ${(file.size / 1024).toFixed(1)} KB`;
+
     } catch (error) {
+
         result.innerText = "PDF Optimize नहीं हो सकी।";
         console.error(error);
+
     }
 }
 
+
 async function pdfToImage() {
+
     const file = document.getElementById("pdfImageFile").files[0];
     const result = document.getElementById("pdfImageResult");
 
@@ -293,13 +363,16 @@ async function pdfToImage() {
     }
 
     try {
+
         const pdf = await pdfjsLib.getDocument({
             data: await file.arrayBuffer()
         }).promise;
 
         for (let i = 1; i <= pdf.numPages; i++) {
+
             const page = await pdf.getPage(i);
             const viewport = page.getViewport({ scale: 2 });
+
             const canvas = document.createElement("canvas");
             const context = canvas.getContext("2d");
 
@@ -312,19 +385,26 @@ async function pdfToImage() {
             }).promise;
 
             const link = document.createElement("a");
+
             link.href = canvas.toDataURL("image/png");
             link.download = `page-${i}.png`;
             link.click();
+
         }
 
         result.innerText = "PDF के पेज इमेज में बदल गए।";
+
     } catch (error) {
+
         result.innerText = "PDF Convert नहीं हो सकी।";
         console.error(error);
+
     }
 }
 
+
 async function imageToPDF() {
+
     const files = document.getElementById("imageFiles").files;
     const result = document.getElementById("imagePDFResult");
 
@@ -334,9 +414,11 @@ async function imageToPDF() {
     }
 
     try {
+
         const pdf = await PDFLib.PDFDocument.create();
 
         for (const file of files) {
+
             const bytes = await file.arrayBuffer();
             let image;
 
@@ -354,13 +436,18 @@ async function imageToPDF() {
                 width: image.width,
                 height: image.height
             });
+
         }
 
         downloadPDF(await pdf.save(), "images-to-pdf.pdf");
+
         result.innerText = "PDF बन गई।";
+
     } catch (error) {
+
         result.innerText = "इमेज से PDF नहीं बन सकी।";
         console.error(error);
+
     }
 }
 
@@ -370,7 +457,9 @@ async function imageToPDF() {
 // ============================================
 
 function loadImage(file) {
+
     return new Promise((resolve, reject) => {
+
         const image = new Image();
         const url = URL.createObjectURL(file);
 
@@ -381,10 +470,14 @@ function loadImage(file) {
 
         image.onerror = reject;
         image.src = url;
+
     });
+
 }
 
+
 function downloadImageBlob(blob, filename) {
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
@@ -393,9 +486,12 @@ function downloadImageBlob(blob, filename) {
     link.click();
 
     URL.revokeObjectURL(url);
+
 }
 
+
 async function compressPhoto() {
+
     const file = document.getElementById("compressImage").files[0];
 
     if (!file) {
@@ -414,9 +510,12 @@ async function compressPhoto() {
     canvas.toBlob(blob => {
         downloadImageBlob(blob, "compressed-photo.jpg");
     }, "image/jpeg", 0.65);
+
 }
 
+
 async function resizePhoto() {
+
     const file = document.getElementById("resizeImage").files[0];
     const width = Number(document.getElementById("resizeWidth").value);
     const height = Number(document.getElementById("resizeHeight").value);
@@ -437,41 +536,54 @@ async function resizePhoto() {
     canvas.toBlob(blob => {
         downloadImageBlob(blob, "resized-photo.jpg");
     }, "image/jpeg", 0.92);
+
 }
 
 
 // Cropper
+
 let cropper = null;
 
 const cropInput = document.getElementById("cropImage");
 
 if (cropInput) {
+
     cropInput.addEventListener("change", async function () {
+
         const file = this.files[0];
         const preview = document.getElementById("cropPreview");
 
         if (!file) return;
 
         const url = URL.createObjectURL(file);
+
         preview.src = url;
         preview.style.display = "block";
 
         preview.onload = function () {
+
             if (cropper) cropper.destroy();
 
             if (typeof Cropper !== "undefined") {
+
                 cropper = new Cropper(preview, {
                     viewMode: 1,
                     autoCropArea: 1
                 });
+
             }
 
             URL.revokeObjectURL(url);
+
         };
+
     });
+
 }
 
+
 function cropPhoto() {
+
     if (!cropper) {
         alert("पहले फोटो चुनें।");
         return;
@@ -486,9 +598,12 @@ function cropPhoto() {
     canvas.toBlob(blob => {
         downloadImageBlob(blob, "cropped-photo.jpg");
     }, "image/jpeg", 0.95);
+
 }
 
+
 async function convertImage() {
+
     const file = document.getElementById("convertImage").files[0];
     const format = document.getElementById("convertFormat").value;
 
@@ -508,6 +623,7 @@ async function convertImage() {
     canvas.toBlob(blob => {
         downloadImageBlob(blob, "converted-image." + format.split("/")[1]);
     }, format, 0.92);
+
 }
 
 
@@ -516,6 +632,7 @@ async function convertImage() {
 // ============================================
 
 async function makePassportPhoto() {
+
     const file = document.getElementById("passportImage").files[0];
     const status = document.getElementById("passportStatus");
 
@@ -525,6 +642,7 @@ async function makePassportPhoto() {
     }
 
     try {
+
         const image = await loadImage(file);
 
         const size = document.getElementById("passportSize").value;
@@ -546,6 +664,7 @@ async function makePassportPhoto() {
         }
 
         const canvas = document.createElement("canvas");
+
         canvas.width = width;
         canvas.height = height;
 
@@ -555,6 +674,7 @@ async function makePassportPhoto() {
         ctx.fillRect(0, 0, width, height);
 
         const scale = Math.max(width / image.width, height / image.height);
+
         const w = image.width * scale;
         const h = image.height * scale;
 
@@ -567,11 +687,15 @@ async function makePassportPhoto() {
         );
 
         if (sheet === "single") {
+
             canvas.toBlob(blob => {
                 downloadImageBlob(blob, "passport-photo.jpg");
             }, "image/jpeg", 0.95);
+
         } else {
+
             const sheetCanvas = document.createElement("canvas");
+
             const cols = sheet === "4x6" ? 2 : 3;
             const rows = sheet === "4x6" ? 2 : 4;
             const gap = 15;
@@ -580,29 +704,39 @@ async function makePassportPhoto() {
             sheetCanvas.height = rows * (height + gap) + gap;
 
             const sctx = sheetCanvas.getContext("2d");
+
             sctx.fillStyle = "#ffffff";
             sctx.fillRect(0, 0, sheetCanvas.width, sheetCanvas.height);
 
             for (let r = 0; r < rows; r++) {
+
                 for (let c = 0; c < cols; c++) {
+
                     sctx.drawImage(
                         canvas,
                         gap + c * (width + gap),
                         gap + r * (height + gap)
                     );
+
                 }
+
             }
 
             sheetCanvas.toBlob(blob => {
                 downloadImageBlob(blob, "passport-photo-sheet.jpg");
             }, "image/jpeg", 0.95);
+
         }
 
         status.innerText = "पासपोर्ट फोटो तैयार है।";
+
     } catch (error) {
+
         status.innerText = "फोटो तैयार नहीं हो सकी।";
         console.error(error);
+
     }
+
 }
 
 
@@ -611,6 +745,7 @@ async function makePassportPhoto() {
 // ============================================
 
 function generateQR() {
+
     const text = document.getElementById("qrText").value.trim();
     const result = document.getElementById("qrResult");
 
@@ -632,34 +767,51 @@ function generateQR() {
         height: 220,
         correctLevel: QRCode.CorrectLevel.H
     });
+
 }
 
+
 function downloadQR() {
+
     const result = document.getElementById("qrResult");
+
     const canvas = result.querySelector("canvas");
     const img = result.querySelector("img");
 
     if (canvas) {
+
         const link = document.createElement("a");
+
         link.download = "qrcode.png";
         link.href = canvas.toDataURL("image/png");
         link.click();
+
     } else if (img) {
+
         const link = document.createElement("a");
+
         link.download = "qrcode.png";
         link.href = img.src;
         link.click();
+
     } else {
+
         alert("पहले QR Code बनाएं।");
+
     }
+
 }
+
 
 let qrScanner = null;
 
+
 async function startQRScanner() {
+
     const output = document.getElementById("qrScanResult");
 
     try {
+
         if (typeof Html5Qrcode === "undefined") {
             output.innerText = "QR Scanner Library उपलब्ध नहीं है।";
             return;
@@ -672,22 +824,33 @@ async function startQRScanner() {
         await qrScanner.start(
             { facingMode: "environment" },
             { fps: 10, qrbox: 220 },
+
             decodedText => {
+
                 output.innerText = "QR Result: " + decodedText;
                 stopQRScanner();
+
             },
+
             () => {}
         );
+
     } catch (error) {
+
         output.innerText = "कैमरा शुरू नहीं हो सका। अनुमति दें।";
         console.error(error);
+
     }
+
 }
 
+
 async function stopQRScanner() {
+
     if (qrScanner && qrScanner.isScanning) {
         await qrScanner.stop();
     }
+
 }
 
 
@@ -696,6 +859,7 @@ async function stopQRScanner() {
 // ============================================
 
 function updateTextStats() {
+
     const input = document.getElementById("textInput");
     const stats = document.getElementById("textStats");
 
@@ -705,7 +869,9 @@ function updateTextStats() {
 
     stats.innerText =
         `Characters: ${text.length} | Words: ${text.trim() ? text.trim().split(/\s+/).length : 0}`;
+
 }
+
 
 const textInputElement = document.getElementById("textInput");
 
@@ -713,30 +879,51 @@ if (textInputElement) {
     textInputElement.addEventListener("input", updateTextStats);
 }
 
+
 function convertUppercase() {
+
     const input = document.getElementById("textInput");
+
     input.value = input.value.toUpperCase();
+
     updateTextStats();
+
 }
+
 
 function convertLowercase() {
+
     const input = document.getElementById("textInput");
+
     input.value = input.value.toLowerCase();
+
     updateTextStats();
+
 }
+
 
 function removeExtraSpaces() {
+
     const input = document.getElementById("textInput");
+
     input.value = input.value.replace(/\s+/g, " ").trim();
+
     updateTextStats();
+
 }
+
 
 function clearText() {
+
     document.getElementById("textInput").value = "";
+
     updateTextStats();
+
 }
 
+
 function escapeHTML(text) {
+
     return text.replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -744,9 +931,12 @@ function escapeHTML(text) {
         '"': "&quot;",
         "'": "&#039;"
     })[char]);
+
 }
 
+
 function downloadTextPDF() {
+
     const text = document.getElementById("textInput").value;
 
     if (!text.trim()) {
@@ -779,6 +969,7 @@ function downloadTextPDF() {
     `);
 
     win.document.close();
+
 }
 
 
@@ -787,6 +978,7 @@ function downloadTextPDF() {
 // ============================================
 
 async function createPoster() {
+
     const canvas = document.getElementById("posterCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -815,52 +1007,104 @@ async function createPoster() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     if (file) {
+
         const image = await loadImage(file);
-        drawImageCover(ctx, image, 0, 0, canvas.width, canvas.height * 0.55);
+
+        drawImageCover(
+            ctx,
+            image,
+            0,
+            0,
+            canvas.width,
+            canvas.height * 0.55
+        );
+
     }
 
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.font = "bold 65px Arial";
-    wrapCanvasText(ctx, title, canvas.width / 2, canvas.height * 0.68, canvas.width * 0.85, 85);
+
+    wrapCanvasText(
+        ctx,
+        title,
+        canvas.width / 2,
+        canvas.height * 0.68,
+        canvas.width * 0.85,
+        85
+    );
 
     ctx.font = "35px Arial";
-    wrapCanvasText(ctx, message, canvas.width / 2, canvas.height * 0.80, canvas.width * 0.85, 55);
+
+    wrapCanvasText(
+        ctx,
+        message,
+        canvas.width / 2,
+        canvas.height * 0.80,
+        canvas.width * 0.85,
+        55
+    );
 
     ctx.font = "bold 30px Arial";
+
     ctx.fillText(name, canvas.width / 2, canvas.height * 0.95);
 
     document.getElementById("posterStatus").innerText = "पोस्टर तैयार है।";
+
 }
 
+
 function drawImageCover(ctx, image, x, y, width, height) {
+
     const scale = Math.max(width / image.width, height / image.height);
+
     const w = image.width * scale;
     const h = image.height * scale;
 
-    ctx.drawImage(image, x + (width - w) / 2, y + (height - h) / 2, w, h);
+    ctx.drawImage(
+        image,
+        x + (width - w) / 2,
+        y + (height - h) / 2,
+        w,
+        h
+    );
+
 }
 
+
 function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+
     const words = (text || "").split(" ");
+
     let line = "";
 
     for (let i = 0; i < words.length; i++) {
+
         const testLine = line + words[i] + " ";
 
         if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+
             ctx.fillText(line, x, y);
+
             line = words[i] + " ";
+
             y += lineHeight;
+
         } else {
+
             line = testLine;
+
         }
+
     }
 
     ctx.fillText(line, x, y);
+
 }
 
+
 function downloadPoster() {
+
     const canvas = document.getElementById("posterCanvas");
 
     if (!canvas.width) {
@@ -871,6 +1115,7 @@ function downloadPoster() {
     canvas.toBlob(blob => {
         downloadImageBlob(blob, "smart-tools-poster.png");
     });
+
 }
 
 
@@ -879,6 +1124,7 @@ function downloadPoster() {
 // ============================================
 
 function generateWriting() {
+
     const type = document.getElementById("writerType").value;
     const language = document.getElementById("writerLanguage").value;
     const topic = document.getElementById("writerTopic").value.trim();
@@ -901,11 +1147,23 @@ function generateWriting() {
     };
 
     const intro = {
-        letter: hindi ? "महोदय/महोदया,\n\nसविनय निवेदन है कि " : "Respected Sir/Madam,\n\nI would like to state that ",
-        application: hindi ? "महोदय/महोदया,\n\nसविनय निवेदन है कि " : "Respected Sir/Madam,\n\nI respectfully submit that ",
+        letter: hindi
+            ? "महोदय/महोदया,\n\nसविनय निवेदन है कि "
+            : "Respected Sir/Madam,\n\nI would like to state that ",
+
+        application: hindi
+            ? "महोदय/महोदया,\n\nसविनय निवेदन है कि "
+            : "Respected Sir/Madam,\n\nI respectfully submit that ",
+
         essay: "",
-        notice: hindi ? "सभी संबंधित लोगों को सूचित किया जाता है कि " : "This is to inform everyone that ",
-        speech: hindi ? "आदरणीय अतिथिगण एवं प्रिय साथियों,\n\n" : "Respected guests and dear friends,\n\n"
+
+        notice: hindi
+            ? "सभी संबंधित लोगों को सूचित किया जाता है कि "
+            : "This is to inform everyone that ",
+
+        speech: hindi
+            ? "आदरणीय अतिथिगण एवं प्रिय साथियों,\n\n"
+            : "Respected guests and dear friends,\n\n"
     };
 
     output.value =
@@ -915,9 +1173,12 @@ function generateWriting() {
         (hindi
             ? "\n\nधन्यवाद।\nसादर।"
             : "\n\nThank you.\nRegards.");
+
 }
 
+
 function summarizeText() {
+
     const text = document.getElementById("summaryInput").value.trim();
     const length = document.getElementById("summaryLength").value;
     const output = document.getElementById("summaryOutput");
@@ -928,12 +1189,16 @@ function summarizeText() {
     }
 
     const sentences = text.match(/[^.!?।]+[.!?।]?/g) || [text];
+
     const count = length === "short" ? 2 : length === "medium" ? 4 : 6;
 
     output.value = sentences.slice(0, count).join(" ").trim();
+
 }
 
+
 function generateCaption() {
+
     const topic = document.getElementById("captionTopic").value.trim();
     const language = document.getElementById("captionLanguage").value;
     const style = document.getElementById("captionStyle").value;
@@ -945,21 +1210,28 @@ function generateCaption() {
     }
 
     if (language === "hi") {
+
         output.value = style === "funny"
             ? `${topic} के साथ थोड़ा मजाक और ढेर सारी मस्ती! 😄`
             : style === "professional"
                 ? `${topic} — मेहनत, समर्पण और सफलता की एक नई पहचान।`
                 : `${topic} के खूबसूरत पल हमेशा याद रहेंगे। ❤️`;
+
     } else {
+
         output.value = style === "funny"
             ? `A little fun and lots of memories with ${topic}! 😄`
             : style === "professional"
                 ? `${topic} — A symbol of dedication, hard work and success.`
                 : `Beautiful moments with ${topic}. Making memories! ❤️`;
+
     }
+
 }
 
+
 function generatePrompt() {
+
     const topic = document.getElementById("promptTopic").value.trim();
     const language = document.getElementById("promptLanguage").value;
     const output = document.getElementById("promptOutput");
@@ -972,9 +1244,12 @@ function generatePrompt() {
     output.value = language === "hi"
         ? `${topic} पर एक उच्च गुणवत्ता वाला, आकर्षक और विस्तृत परिणाम तैयार करें। स्पष्ट विवरण, सुंदर डिजाइन और पेशेवर प्रस्तुति का ध्यान रखें।`
         : `Create a high-quality, attractive and detailed result about ${topic}. Use clear details, beautiful design and professional presentation.`;
+
 }
 
+
 function copyAIOutput(id) {
+
     const element = document.getElementById(id);
 
     if (!element || !element.value) {
@@ -985,9 +1260,12 @@ function copyAIOutput(id) {
     navigator.clipboard.writeText(element.value)
         .then(() => alert("कॉपी हो गया।"))
         .catch(() => alert("कॉपी नहीं हो सका।"));
+
 }
 
+
 function openTranslator() {
+
     const text = document.getElementById("translateInput").value.trim();
     const direction = document.getElementById("translateDirection").value;
 
@@ -997,10 +1275,13 @@ function openTranslator() {
     }
 
     const target = direction === "hi-en" ? "en" : "hi";
-    const url = "https://translate.google.com/?sl=auto&tl=" +
+
+    const url =
+        "https://translate.google.com/?sl=auto&tl=" +
         target + "&text=" + encodeURIComponent(text) + "&op=translate";
 
     window.open(url, "_blank");
+
 }
 
 
@@ -1014,41 +1295,57 @@ let gpsPosition = null;
 let gpsPhotoBlob = null;
 let gpsPlaceName = "स्थान प्राप्त किया जा रहा है";
 
+
 function getGPSPosition() {
+
     return new Promise((resolve, reject) => {
+
         if (!navigator.geolocation) {
             reject("आपके ब्राउज़र में Location सुविधा उपलब्ध नहीं है।");
             return;
         }
 
         navigator.geolocation.getCurrentPosition(
+
             position => {
+
                 gpsPosition = {
                     latitude: position.coords.latitude,
                     longitude: position.coords.longitude
                 };
 
                 resolve(gpsPosition);
+
             },
+
             error => reject(error),
+
             {
                 enableHighAccuracy: true,
                 timeout: 20000,
                 maximumAge: 0
             }
+
         );
+
     });
+
 }
 
+
 async function getGPSPlaceName(latitude, longitude) {
+
     try {
+
         const url =
             `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;
 
         const response = await fetch(url);
+
         const data = await response.json();
 
         if (data && data.address) {
+
             const a = data.address;
 
             return [
@@ -1056,16 +1353,24 @@ async function getGPSPlaceName(latitude, longitude) {
                 a.county || a.district || "",
                 a.state || ""
             ].filter(Boolean).join(", ") || data.display_name;
+
         }
 
         return "स्थान का नाम उपलब्ध नहीं";
+
     } catch (error) {
+
         console.error("Place name error:", error);
+
         return "स्थान का नाम उपलब्ध नहीं";
+
     }
+
 }
 
+
 async function startGPSCamera() {
+
     const video = document.getElementById("gpsVideo");
     const cameraView = document.getElementById("gpsCameraView");
     const startPanel = document.getElementById("gpsStartPanel");
@@ -1073,23 +1378,31 @@ async function startGPSCamera() {
     const status = document.getElementById("gpsStatus");
 
     try {
+
         status.innerText = "कैमरा और GPS शुरू हो रहे हैं...";
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+
             status.innerText = "इस ब्राउज़र में कैमरा उपलब्ध नहीं है। HTTPS पर खोलें।";
+
             return;
+
         }
 
         gpsStream = await navigator.mediaDevices.getUserMedia({
+
             video: {
                 facingMode: gpsFacingMode,
                 width: { ideal: 1920 },
                 height: { ideal: 1080 }
             },
+
             audio: false
+
         });
 
         video.srcObject = gpsStream;
+
         await video.play();
 
         cameraView.style.display = "block";
@@ -1099,19 +1412,30 @@ async function startGPSCamera() {
         status.innerText = "GPS Location प्राप्त की जा रही है...";
 
         try {
+
             await getGPSPosition();
+
             status.innerText = "GPS तैयार है। फोटो खींचें।";
+
         } catch (error) {
+
             status.innerText = "Location अनुमति दें या GPS चालू करें।";
+
         }
 
     } catch (error) {
+
         console.error(error);
+
         status.innerText = "कैमरा शुरू नहीं हुआ। कैमरा अनुमति दें।";
+
     }
+
 }
 
+
 async function switchGPSCamera() {
+
     gpsFacingMode = gpsFacingMode === "environment"
         ? "user"
         : "environment";
@@ -1121,43 +1445,64 @@ async function switchGPSCamera() {
     }
 
     await startGPSCamera();
+
 }
 
+
 function stopGPSCamera() {
+
     if (gpsStream) {
+
         gpsStream.getTracks().forEach(track => track.stop());
+
         gpsStream = null;
+
     }
 
     const video = document.getElementById("gpsVideo");
 
     if (video) {
+
         video.pause();
+
         video.srcObject = null;
+
     }
+
 }
 
+
 function closeGPSCamera() {
+
     stopGPSCamera();
 
     document.getElementById("gpsCameraView").style.display = "none";
+
     document.getElementById("gpsPreviewView").style.display = "none";
+
     document.getElementById("gpsStartPanel").style.display = "block";
+
 }
 
+
 async function captureGPSPhoto() {
+
     const video = document.getElementById("gpsVideo");
     const canvas = document.getElementById("gpsCanvas");
     const status = document.getElementById("gpsStatus");
 
     if (!gpsStream || !video.videoWidth) {
+
         status.innerText = "कैमरा चालू नहीं है।";
+
         return;
+
     }
 
     status.innerText = "GPS जानकारी प्राप्त हो रही है...";
 
     try {
+
         if (!gpsPosition) {
             await getGPSPosition();
         }
@@ -1177,11 +1522,16 @@ async function captureGPSPhoto() {
 
         ctx.drawImage(video, 0, 0, width, height);
 
-        // Location information background
         const boxHeight = Math.max(160, height * 0.17);
 
         ctx.fillStyle = "rgba(0,0,0,0.70)";
-        ctx.fillRect(0, height - boxHeight, width, boxHeight);
+
+        ctx.fillRect(
+            0,
+            height - boxHeight,
+            width,
+            boxHeight
+        );
 
         const now = new Date();
 
@@ -1201,11 +1551,18 @@ async function captureGPSPhoto() {
         ctx.font = `bold ${fontSize}px Arial`;
 
         const left = width * 0.035;
+
         let y = height - boxHeight + fontSize * 1.5;
 
-        ctx.fillText("📍 " + gpsPlaceName, left, y, width * 0.92);
+        ctx.fillText(
+            "📍 " + gpsPlaceName,
+            left,
+            y,
+            width * 0.92
+        );
 
         y += fontSize * 1.5;
+
         ctx.font = `${fontSize * 0.85}px Arial`;
 
         ctx.fillText(
@@ -1231,39 +1588,67 @@ async function captureGPSPhoto() {
         );
 
         canvas.toBlob(blob => {
+
+            if (!blob) {
+                status.innerText = "फोटो तैयार नहीं हो सकी।";
+                return;
+            }
+
             gpsPhotoBlob = blob;
 
             document.getElementById("gpsCameraView").style.display = "none";
+
             document.getElementById("gpsPreviewView").style.display = "block";
 
             stopGPSCamera();
+
         }, "image/jpeg", 0.95);
 
     } catch (error) {
+
         console.error(error);
+
         status.innerText = "GPS Location नहीं मिल सकी। Location अनुमति जाँचें।";
+
     }
+
 }
+
 
 function retakeGPSPhoto() {
+
     gpsPhotoBlob = null;
+
     document.getElementById("gpsPreviewView").style.display = "none";
+
     startGPSCamera();
+
 }
 
+
 function downloadGPSPhoto() {
+
     if (!gpsPhotoBlob) {
+
         alert("पहले फोटो खींचें।");
+
         return;
+
     }
 
     downloadImageBlob(gpsPhotoBlob, "GPS-Location-Photo.jpg");
+
 }
 
+
 async function shareGPSPhoto() {
+
     if (!gpsPhotoBlob) {
+
         alert("पहले फोटो खींचें।");
+
         return;
+
     }
 
     const file = new File(
@@ -1273,18 +1658,28 @@ async function shareGPSPhoto() {
     );
 
     try {
+
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
+
             await navigator.share({
                 files: [file],
                 title: "GPS Camera Photo"
             });
+
         } else {
+
             downloadGPSPhoto();
+
             alert("फोटो डाउनलोड हो गई है। अब इसे शेयर कर सकते हैं।");
+
         }
+
     } catch (error) {
+
         console.error(error);
+
     }
+
 }
 
 
